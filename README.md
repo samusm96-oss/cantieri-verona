@@ -69,4 +69,5 @@ Fonte: Comune di Verona, Programma triennale dei lavori pubblici 2026/2028, 3ª 
 ## Pubblicazione
 
 A ogni push su `main`, GitHub Actions rigenera i dati, controlla che i totali tornino, lancia i test
-e pubblica la cartella `web/` su GitHub Pages (`.github/workflows/pages.yml`).
+e copia la cartella `web/` sul branch `gh-pages`, che GitHub Pages pubblica
+(`.github/workflows/pages.yml`).

@@ -7,9 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write   # serve per aggiornare il branch gh-pages
 
 concurrency:
   group: pages
@@ -31,17 +29,14 @@ jobs:
       - run: python -m pytest -q tests
 
   deploy:
+    # GitHub Pages pubblica il branch gh-pages: dopo i test ci copiamo la cartella web/
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: JamesIves/github-pages-deploy-action@v4
         with:
-          path: web
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          folder: web
+          branch: gh-pages
+          clean: true
