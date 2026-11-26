@@ -5,6 +5,8 @@ Programma triennale dei lavori pubblici 2026-2028, con costi, annualità, CUP e 
 
 Progetto indipendente, non affiliato al Comune di Verona.
 
+**Sito:** https://samusm96-oss.github.io/cantieri-verona/
+
 ## Struttura
 
 ```
@@ -57,3 +59,14 @@ Fonte: Comune di Verona, Programma triennale dei lavori pubblici 2026/2028, 3ª 
 2. **Mappa**: lanciare `scripts/geocode.py` e controllare i punti; aggiungere i luoghi mancanti in `LUOGHI`.
 3. **Storico più lungo**: aggiungere i programmi 2024-2026 e 2023-2025 (stessa struttura).
 4. **Completare OpenCUP** per i CUP mancanti.
+
+## Licenze
+
+- Codice: MIT (vedi `LICENSE`).
+- Dati: elaborazione di dati pubblici del Comune di Verona (programmi triennali dei lavori pubblici)
+  e di OpenCUP; citare le fonti originali in caso di riuso. Mappa: © OpenStreetMap contributors.
+
+## Pubblicazione
+
+A ogni push su `main`, GitHub Actions rigenera i dati, controlla che i totali tornino, lancia i test
+e pubblica la cartella `web/` su GitHub Pages (`.github/workflows/pages.yml`).

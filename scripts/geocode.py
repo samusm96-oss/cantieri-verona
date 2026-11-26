@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "web" / "data.json"
 CACHE = ROOT / "data" / "raw" / "geocache.json"
 OUT = ROOT / "data" / "geo.json"
-USER_AGENT = "cantieri-verona/0.1 (progetto civico; https://github.com/)"  # metti l'URL del tuo repository
+USER_AGENT = "cantieri-verona/0.1 (progetto civico; https://github.com/samusm96-oss/cantieri-verona)"
 VERONA_VIEWBOX = "10.88,45.50,11.12,45.38"
 
 # Interventi senza indirizzo utile su OpenCUP ma con un luogo riconoscibile nella descrizione.
