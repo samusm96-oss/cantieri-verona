@@ -11,6 +11,16 @@
   "2027": 48090593.99,
   "2028": 32065612.0
  },
+ "fonte_prec": {
+  "titolo": "Programma triennale dei lavori pubblici 2025/2027 – 5ª variazione (Scheda D)",
+  "url": "https://www.comune.verona.it/ocmultibinary/download/9466/201222/16/f1f082a0500bd23568cb74bb04913b9d.pdf/file/Programma%2Btriennale%2Bllpp%2B25%2B27%2B5%2Bvariazione.pdf",
+  "scheda_a": {
+   "2025": 15749085.16,
+   "2026": 59373692.6,
+   "2027": 59942352.4
+  }
+ },
+ "opencup_consultato": "2026-11-26",
  "interventi": [
   {
    "n": 1,
@@ -25,7 +35,23 @@
    "annualita_successive": 0.0,
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 1050000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Piazza Bra, Verona",
+    "titolo_cup": "Cinta magistrale, Porte e fortificazioni, Piazza Bra: manutenzione straordinaria AQ 2026/2028 Lotto 1"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 2,
@@ -40,7 +66,13 @@
    "annualita_successive": 0.0,
    "rup": "Formaggio Cristina",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 3,
@@ -55,7 +87,13 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 4,
@@ -70,7 +108,30 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2019,
+   "prec": {
+    "importo_totale": 1400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 1400000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202000037"
+   },
+   "delta_costo": 1000000.0,
+   "rinvio_2026": 1200000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2019,
+    "costo_cup": 1400000.0,
+    "copertura": "Statale",
+    "localizzazione": "Corso Castelvecchio 2, Verona",
+    "titolo_cup": "Restauro Torre del Mastio e fruibilità pubblica (Museo di Castelvecchio)"
+   },
+   "circ_fonte": "OpenCUP",
+   "delta_cup": 1000000.0,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 5,
@@ -85,7 +146,29 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 350000.0,
+    "anno_2025": 50000.0,
+    "anno_2026": 300000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400001"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 132753.79,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 350000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Cortile del Tribunale e Via Dante, Verona",
+    "titolo_cup": "Sostituzione vetri illuminazione naturale Scavi Scaligeri"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 6,
@@ -100,7 +183,29 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 330000.0,
+    "anno_2025": 230000.0,
+    "anno_2026": 100000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500001"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 100000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2024,
+    "costo_cup": 330000.0,
+    "copertura": "Privata",
+    "localizzazione": "Cortile del Mercato Vecchio, Verona",
+    "titolo_cup": "Restauro conservativo di Torre Mozza tramite sponsorizzazione"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 7,
@@ -115,7 +220,20 @@
    "annualita_successive": 0.0,
    "rup": "Reani Massimo",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 280000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Varie",
+    "titolo_cup": "Messa in sicurezza immobili comunali abusivamente occupati"
+   },
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 8,
@@ -130,7 +248,29 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 360000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 360000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400058"
+   },
+   "delta_costo": -60000.0,
+   "rinvio_2026": 150000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 300000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Salita Santa Lucia 21, Verona",
+    "titolo_cup": "Adeguamento antincendio nido Filastrocca"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 9,
@@ -145,7 +285,26 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 390000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 390000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400063"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 390000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Centro 207, Verona",
+    "titolo_cup": "Adeguamento antincendio La Coccinella"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 10,
@@ -160,7 +319,26 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 360000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 360000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400064"
+   },
+   "delta_costo": -60000.0,
+   "rinvio_2026": 150000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 300000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Teodolinda 3, Verona",
+    "titolo_cup": "Adeguamento antincendio nido Maggiociondolo"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 11,
@@ -176,7 +354,26 @@
    "rup": "Zavetti Alessandra",
    "categoria": "Scuole e nidi",
    "circoscrizioni": [],
-   "nota": "Il costo totale supera di € 90,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare."
+   "nota": "Il costo totale supera di € 90,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare.",
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 900000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 360000.0,
+    "anno_2027": 450000.0,
+    "cui": "L00215150236202500042"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 900000.0,
+    "copertura": "Statale, Comunale",
+    "localizzazione": "Via Emo 3, Verona",
+    "titolo_cup": "Riqualificazione energetica Scuola dell'infanzia Aquilone"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 12,
@@ -191,7 +388,20 @@
    "annualita_successive": 0.0,
    "rup": "Reani Massimo",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 1200000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Varie vie (Verona)",
+    "titolo_cup": "Manutenzione straordinaria impianti sportivi comunali 2026-2028"
+   },
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 13,
@@ -206,7 +416,26 @@
    "annualita_successive": 0.0,
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2021,
+   "prec": {
+    "importo_totale": 410000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 410000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202100087"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 360000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 410000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via F. da Levanto, Verona",
+    "titolo_cup": "Forte Procolo: restauro traverse con caponiera, fase 3"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 14,
@@ -221,7 +450,13 @@
    "annualita_successive": 0.0,
    "rup": "Aganetto Davide",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 15,
@@ -236,7 +471,20 @@
    "annualita_successive": 0.0,
    "rup": "Aganetto Davide",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 600000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Varie localizzazioni nel Comune di Verona",
+    "titolo_cup": "Adeguamento impianti elettrici impianti sportivi comunali"
+   },
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 16,
@@ -251,7 +499,26 @@
    "annualita_successive": 0.0,
    "rup": "Scavazzin Francesco",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 400000.0,
+    "cui": "L00215150236202400050"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 400000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Sogare, Verona",
+    "titolo_cup": "Finiture esterne del Parco Polisportivo della Spianà"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 17,
@@ -266,7 +533,19 @@
    "annualita_successive": 0.0,
    "rup": "Scavazzin Francesco",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 2700000.0,
+    "anno_2025": 200000.0,
+    "anno_2026": 1000000.0,
+    "anno_2027": 1000000.0,
+    "cui": "L00215150236202400044"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 700000.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 18,
@@ -281,7 +560,26 @@
    "annualita_successive": 0.0,
    "rup": "Tagliapietra Flavio",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 80000.0,
+    "anno_2026": 220000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400049"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 300000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Montorio, Verona",
+    "titolo_cup": "Gavagnin Softball - nuovi spogliatoi e servizi"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 19,
@@ -301,7 +599,21 @@
     "2",
     "3",
     "6"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 2946000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Varie scuole",
+    "titolo_cup": "Interventi straordinari non programmati - AQ 2026-2028"
+   },
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 20,
@@ -321,7 +633,21 @@
     "5",
     "7",
     "8"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 2454000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Varie scuole",
+    "titolo_cup": "Interventi straordinari non programmati - AQ 2026-2028"
+   },
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 21,
@@ -336,7 +662,24 @@
    "annualita_successive": 0.0,
    "rup": "Nicolini Sabrina",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1",
+    "3"
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 1000000.0,
+    "copertura": "Privata",
+    "localizzazione": "Circoscrizione 1 e Circoscrizione 3, Verona",
+    "titolo_cup": "Pista ciclabile Stadio - Stazione - Bra"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 22,
@@ -351,7 +694,20 @@
    "annualita_successive": 0.0,
    "rup": "Nicolini Sabrina",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 1300000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Pitagora e Archimede",
+    "titolo_cup": "Pista ciclabile con passerella sul Camuzzoni"
+   },
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 23,
@@ -367,7 +723,26 @@
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
    "circoscrizioni": [],
-   "nota": "Il costo totale supera di € 88,509.52 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare."
+   "nota": "Il costo totale supera di € 88,509.52 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare.",
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 1010000.0,
+    "anno_2025": 921490.48,
+    "anno_2026": 0.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500023"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 800000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2024,
+    "costo_cup": 2904889.0,
+    "copertura": "Comunale, Regionale",
+    "localizzazione": "Varie",
+    "titolo_cup": "Riqualificazione del percorso delle mura di Verona (POR FESR 2021-2027)"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 24,
@@ -383,7 +758,26 @@
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
    "circoscrizioni": [],
-   "nota": "Il costo totale supera di € 88,158.98 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare."
+   "nota": "Il costo totale supera di € 88,158.98 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare.",
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 1006000.0,
+    "anno_2025": 917841.02,
+    "anno_2026": 0.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500043"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 800000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2024,
+    "costo_cup": 2904889.0,
+    "copertura": "Comunale, Regionale",
+    "localizzazione": "Varie",
+    "titolo_cup": "Riqualificazione del percorso delle mura di Verona (POR FESR 2021-2027)"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 25,
@@ -398,7 +792,26 @@
    "annualita_successive": 0.0,
    "rup": "Felici Gianluca",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2022,
+   "prec": {
+    "importo_totale": 888888.89,
+    "anno_2025": 98888.89,
+    "anno_2026": 790000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202200047"
+   },
+   "delta_costo": -88888.89,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2024,
+    "costo_cup": 2904889.0,
+    "copertura": "Comunale, Regionale",
+    "localizzazione": "Varie",
+    "titolo_cup": "Riqualificazione del percorso delle mura di Verona (POR FESR 2021-2027)"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 26,
@@ -413,7 +826,19 @@
    "annualita_successive": 0.0,
    "rup": "Macchiella Nicola",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 350000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 350000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400104"
+   },
+   "delta_costo": 650000.0,
+   "rinvio_2026": 50000.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 27,
@@ -428,8 +853,30 @@
    "annualita_successive": 0.0,
    "rup": "Zanetti Mariangela",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": [],
-   "nota": "Il costo totale supera di € 180,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare."
+   "circoscrizioni": [
+    "1"
+   ],
+   "nota": "Il costo totale supera di € 180,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare.",
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 1320000.0,
+    "anno_2025": 1140000.0,
+    "anno_2026": 0.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400089"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2024,
+    "costo_cup": 1320000.0,
+    "copertura": "Privata",
+    "localizzazione": "Piazza Brà, Verona",
+    "titolo_cup": "Continuità elettrica Arena di Verona - Stralcio B"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 28,
@@ -444,7 +891,29 @@
    "annualita_successive": 0.0,
    "rup": "Fasoli Michele",
    "categoria": "Verde e ambiente",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "3"
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 500000.0,
+    "anno_2025": 25000.0,
+    "anno_2026": 100000.0,
+    "anno_2027": 375000.0,
+    "cui": "L00215150236202400092"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 100000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 500000.0,
+    "copertura": "Privata",
+    "localizzazione": "Via Boscomantico - Circoscrizione 3^",
+    "titolo_cup": "Riqualificazione di via Boscomantico"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 29,
@@ -461,7 +930,27 @@
    "categoria": "Strade, ponti e marciapiedi",
    "circoscrizioni": [
     "tutte"
-   ]
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 300000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500049"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 260000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 300000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Muri di sostegno strade comunali delle circoscrizioni",
+    "titolo_cup": "Ripristino muri di sostegno strade e marciapiedi"
+   },
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 30,
@@ -476,7 +965,19 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 300000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400088"
+   },
+   "delta_costo": 175000.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 31,
@@ -493,7 +994,21 @@
    "categoria": "Mobilità e ciclabili",
    "circoscrizioni": [
     "7"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 200000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Campagnole, Verona",
+    "titolo_cup": "Percorso protetto per l'utenza debole in via Campagnole"
+   },
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 32,
@@ -510,7 +1025,20 @@
    "categoria": "Strade, ponti e marciapiedi",
    "circoscrizioni": [
     "tutte"
-   ]
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 200000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 200000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400077"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 190000.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 33,
@@ -525,7 +1053,29 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "3"
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 350000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 350000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400097"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 175000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 350000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Sogare, Circoscrizione 3^, Verona",
+    "titolo_cup": "Sottoservizi e allacciamenti su via Sogare per il parco Spianà"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 34,
@@ -540,7 +1090,30 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "3",
+    "4"
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 1000000.0,
+    "anno_2025": 200000.0,
+    "anno_2026": 800000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500053"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 800000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2024,
+    "costo_cup": 1000000.0,
+    "copertura": "Privata",
+    "localizzazione": "Circoscrizioni 3^ e 4^, Verona",
+    "titolo_cup": "Rotatorie su via Albere Nord e Sud"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 35,
@@ -555,7 +1128,29 @@
    "annualita_successive": 0.0,
    "rup": "Fasoli Michele",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "6"
+   ],
+   "in_programma_dal": 2023,
+   "prec": {
+    "importo_totale": 1800000.0,
+    "anno_2025": 600000.0,
+    "anno_2026": 1200000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202300039"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 1200000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 1800000.0,
+    "copertura": "Privata",
+    "localizzazione": "Circoscrizione 6^, Verona",
+    "titolo_cup": "Sistemazione intersezione nodo Porta Vescovo con linea filoviaria"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 36,
@@ -570,7 +1165,23 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Verde e ambiente",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 200000.0,
+    "copertura": "Privata",
+    "localizzazione": "Via Dante, Verona",
+    "titolo_cup": "Restauro strada romana e deflusso acque meteoriche in via Dante"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 37,
@@ -587,7 +1198,27 @@
    "categoria": "Strade, ponti e marciapiedi",
    "circoscrizioni": [
     "2"
-   ]
+   ],
+   "in_programma_dal": 2021,
+   "prec": {
+    "importo_totale": 200000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 200000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202100027"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 193000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2021,
+    "costo_cup": 200000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Valdonega, Verona",
+    "titolo_cup": "Adeguamento e rifacimento marciapiede in via Valdonega"
+   },
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 38,
@@ -605,7 +1236,20 @@
    "circoscrizioni": [
     "1",
     "6"
-   ]
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 465000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 465000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400078"
+   },
+   "delta_costo": -45000.0,
+   "rinvio_2026": 405000.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 39,
@@ -623,7 +1267,20 @@
    "circoscrizioni": [
     "2",
     "3"
-   ]
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 740000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 740000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400079"
+   },
+   "delta_costo": -70000.0,
+   "rinvio_2026": 645000.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 40,
@@ -641,7 +1298,20 @@
    "circoscrizioni": [
     "4",
     "5"
-   ]
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 525000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 525000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400080"
+   },
+   "delta_costo": -55000.0,
+   "rinvio_2026": 455000.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 41,
@@ -659,7 +1329,20 @@
    "circoscrizioni": [
     "7",
     "8"
-   ]
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 470000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 470000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400081"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 455000.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 42,
@@ -674,7 +1357,29 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 300000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400004"
+   },
+   "delta_costo": 200000.0,
+   "rinvio_2026": 100000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 500000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Piazza Bra, Verona",
+    "titolo_cup": "Palazzo Barbieri: interventi per certificato prevenzione incendi"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 43,
@@ -689,7 +1394,29 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2020,
+   "prec": {
+    "importo_totale": 200000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 200000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202000036"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 50000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 200000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Regaste Redentore, Verona",
+    "titolo_cup": "Museo archeologico al Teatro Romano: allestimento, servizi, camerini"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 44,
@@ -704,7 +1431,29 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 250000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 250000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500002"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 100000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 250000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Cappello, Verona",
+    "titolo_cup": "Casa di Giulietta - interventi per certificato prevenzione incendi"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 45,
@@ -719,7 +1468,29 @@
    "annualita_successive": 0.0,
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 400000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500003"
+   },
+   "delta_costo": 100000.0,
+   "rinvio_2026": 200000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 500000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Corso Castelvecchio, Verona",
+    "titolo_cup": "Restauro del Ponte Scaligero di Castelvecchio"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 46,
@@ -734,7 +1505,23 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 150000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Corso Cavour",
+    "titolo_cup": "Nuovi servizi igienici e abbattimento barriere architettoniche, Castelvecchio"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 47,
@@ -749,7 +1536,29 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 1000000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 1000000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500038"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 700000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 1000000.0,
+    "copertura": "Privata",
+    "localizzazione": "Via Arche Scaligere, Verona",
+    "titolo_cup": "Restauro Arca di Mastino"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 48,
@@ -764,7 +1573,29 @@
    "annualita_successive": 300000.0,
    "rup": "Zamperini Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "4"
+   ],
+   "in_programma_dal": 2022,
+   "prec": {
+    "importo_totale": 4000000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 1200000.0,
+    "anno_2027": 1800000.0,
+    "cui": "L00215150236202200040"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 700000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 4000000.0,
+    "copertura": "Statale",
+    "localizzazione": "Circoscrizione 4^, Verona",
+    "titolo_cup": "Adeguamento statico e funzionale cavalcaferrovia di Strada dell'Alpo"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 49,
@@ -779,7 +1610,19 @@
    "annualita_successive": 0.0,
    "rup": "Zamperini Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 400000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400071"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 200000.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 50,
@@ -794,7 +1637,19 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 800000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 800000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400075"
+   },
+   "delta_costo": -100000.0,
+   "rinvio_2026": 350000.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 51,
@@ -809,7 +1664,29 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "3"
+   ],
+   "in_programma_dal": 2022,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 300000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202200038"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 150000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 300000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Circoscrizione 3^ (Verona)",
+    "titolo_cup": "Percorso ciclopedonale e area verde"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 52,
@@ -824,7 +1701,13 @@
    "annualita_successive": 0.0,
    "rup": "Reani Massimo",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 53,
@@ -839,7 +1722,13 @@
    "annualita_successive": 0.0,
    "rup": "Aganetto Davide",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 54,
@@ -855,7 +1744,26 @@
    "rup": "Tagliapietra Flavio",
    "categoria": "Sport",
    "circoscrizioni": [],
-   "nota": "Il costo totale supera di € 200,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare."
+   "nota": "Il costo totale supera di € 200,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare.",
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 1100000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 900000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500011"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 800000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2024,
+    "costo_cup": 1100000.0,
+    "copertura": "Privata",
+    "localizzazione": "Via Gran Sasso",
+    "titolo_cup": "Riqualificazione impianto sportivo De Stefani"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 55,
@@ -870,7 +1778,26 @@
    "annualita_successive": 0.0,
    "rup": "Scavazzin Francesco",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 330000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 330000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500012"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 330000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Colonnello Galliano 2A, Verona",
+    "titolo_cup": "Adeguamento normativo e strutturale Centro Federale Castagnetti"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 56,
@@ -885,7 +1812,26 @@
    "annualita_successive": 0.0,
    "rup": "Fiorio Luigi",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 700000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 700000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400068"
+   },
+   "delta_costo": 200000.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 900000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Territorio comunale - Verona",
+    "titolo_cup": "Riqualificazione aree verdi, campi gioco e cortili scolastici 2026"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 57,
@@ -900,7 +1846,26 @@
    "annualita_successive": 0.0,
    "rup": "Fiorio Luigi",
    "categoria": "Verde e ambiente",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 300000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400069"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 300000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Territorio comunale (Verona)",
+    "titolo_cup": "Forestazioni - un albero per ogni neonato 2026"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 58,
@@ -915,7 +1880,19 @@
    "annualita_successive": 0.0,
    "rup": "Amighini Giulio",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 750000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 750000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400017"
+   },
+   "delta_costo": 884500.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 59,
@@ -930,7 +1907,23 @@
    "annualita_successive": 0.0,
    "rup": "Felici Gianluca",
    "categoria": "Verde e ambiente",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "3"
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2025,
+    "costo_cup": 2120000.0,
+    "copertura": "Comunale, Regionale",
+    "localizzazione": "Circoscrizione 3^",
+    "titolo_cup": "Recupero, forestazione e percorso naturale ex Forte Chievo"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 60,
@@ -945,7 +1938,19 @@
    "annualita_successive": 0.0,
    "rup": "Bresciani Serena",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2020,
+   "prec": {
+    "importo_totale": 350000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 140000.0,
+    "anno_2027": 210000.0,
+    "cui": "L00215150236202000019"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 61,
@@ -961,7 +1966,26 @@
    "rup": "Bresciani Serena",
    "categoria": "Edifici comunali e impianti",
    "circoscrizioni": [],
-   "nota": "Il costo totale supera di € 80,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare."
+   "nota": "Il costo totale supera di € 80,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare.",
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 200000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 100000.0,
+    "anno_2027": 100000.0,
+    "cui": "L00215150236202400055"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2024,
+    "costo_cup": 200000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Via Marin Faliero, Verona",
+    "titolo_cup": "Rifacimento copertura e adeguamenti Centro polifunzionale del Saval"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 62,
@@ -976,7 +2000,32 @@
    "annualita_successive": 0.0,
    "rup": "Nicolini Sabrina",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1",
+    "6",
+    "7"
+   ],
+   "in_programma_dal": 2023,
+   "prec": {
+    "importo_totale": 1101083.3,
+    "anno_2025": 59467.48,
+    "anno_2026": 1041615.82,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202300062"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 1041615.82,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 1200000.0,
+    "copertura": "Comunitaria, Comunale",
+    "localizzazione": "Circoscrizioni 1^, 6^ e 7^, Verona",
+    "titolo_cup": "Itinerario ciclabile n. 11 del PUMS, via Marotto - Castelvecchio"
+   },
+   "circ_fonte": "OpenCUP",
+   "delta_cup": -98916.7,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 63,
@@ -991,7 +2040,31 @@
    "annualita_successive": 0.0,
    "rup": "Nicolini Sabrina",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "6",
+    "7"
+   ],
+   "in_programma_dal": 2022,
+   "prec": {
+    "importo_totale": 1078494.25,
+    "anno_2025": 61153.87,
+    "anno_2026": 1017340.38,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202200082"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 1017340.38,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 780000.0,
+    "copertura": "Comunitaria, Comunale",
+    "localizzazione": "Circoscrizioni 6^ e 7^, Verona",
+    "titolo_cup": "Itinerario ciclabile n. 12 PUMS - San Michele - via Mefistofele"
+   },
+   "circ_fonte": "OpenCUP",
+   "delta_cup": 298494.25,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 64,
@@ -1006,7 +2079,20 @@
    "annualita_successive": 0.0,
    "rup": "Reani Massimo",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2026,
+    "costo_cup": 2765000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Piazzale Atleti Azzurri d'Italia, Verona",
+    "titolo_cup": "Riqualificazione generale del Palaforum"
+   },
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 65,
@@ -1021,7 +2107,26 @@
    "annualita_successive": 0.0,
    "rup": "Felici Gianluca",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2020,
+   "prec": {
+    "importo_totale": 4854384.0,
+    "anno_2025": 0.0,
+    "anno_2026": 1854384.0,
+    "anno_2027": 3000000.0,
+    "cui": "L00215150236202000021"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 1854384.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2006,
+    "costo_cup": 4854384.0,
+    "copertura": "Altra Pubblica, Privata",
+    "localizzazione": "Via Taormina, Verona",
+    "titolo_cup": "Ristrutturazione ex Cinema Teatro di Borgo Nuovo"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 66,
@@ -1036,7 +2141,19 @@
    "annualita_successive": 6450000.0,
    "rup": "Paloschi Guido",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2020,
+   "prec": {
+    "importo_totale": 8450000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 500000.0,
+    "cui": "L00215150236202000031"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 67,
@@ -1051,7 +2168,13 @@
    "annualita_successive": 0.0,
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 68,
@@ -1066,7 +2189,13 @@
    "annualita_successive": 0.0,
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 69,
@@ -1081,7 +2210,19 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 180000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 180000.0,
+    "cui": "L00215150236202400057"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 70,
@@ -1096,7 +2237,19 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 360000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 360000.0,
+    "cui": "L00215150236202400056"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 71,
@@ -1111,7 +2264,19 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 500000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 500000.0,
+    "cui": "L00215150236202400061"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 72,
@@ -1126,7 +2291,19 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 180000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 180000.0,
+    "cui": "L00215150236202400067"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 73,
@@ -1141,7 +2318,19 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 180000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 180000.0,
+    "cui": "L00215150236202400065"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 74,
@@ -1156,7 +2345,19 @@
    "annualita_successive": 0.0,
    "rup": "Scavazzin Francesco",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 200000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 200000.0,
+    "cui": "L00215150236202500013"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 75,
@@ -1171,7 +2372,19 @@
    "annualita_successive": 0.0,
    "rup": "Tagliapietra Flavio",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 800000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 800000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400047"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 800000.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 76,
@@ -1186,7 +2399,19 @@
    "annualita_successive": 0.0,
    "rup": "Macchiella Nicola",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 200000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 200000.0,
+    "cui": "L00215150236202500036"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 77,
@@ -1203,7 +2428,20 @@
    "categoria": "Strade, ponti e marciapiedi",
    "circoscrizioni": [
     "tutte"
-   ]
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 300000.0,
+    "cui": "L00215150236202500050"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 78,
@@ -1218,7 +2456,19 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 300000.0,
+    "cui": "L00215150236202500016"
+   },
+   "delta_costo": 175000.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 79,
@@ -1233,7 +2483,19 @@
    "annualita_successive": 0.0,
    "rup": "Fasoli Michele",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2023,
+   "prec": {
+    "importo_totale": 1620000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 1620000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202300041"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 1620000.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 80,
@@ -1250,7 +2512,20 @@
    "categoria": "Strade, ponti e marciapiedi",
    "circoscrizioni": [
     "tutte"
-   ]
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 200000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 200000.0,
+    "cui": "L00215150236202500029"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 81,
@@ -1265,7 +2540,26 @@
    "annualita_successive": 0.0,
    "rup": "Zamperini Nicola",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2023,
+   "prec": {
+    "importo_totale": 400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 400000.0,
+    "cui": "L00215150236202300043"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 400000.0,
+    "copertura": "Privata",
+    "localizzazione": "Intersezione via Ligabò, via Dal Vino e via Campo Marzo, Verona",
+    "titolo_cup": "Realizzazione rotatoria"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 82,
@@ -1283,7 +2577,20 @@
    "circoscrizioni": [
     "1",
     "6"
-   ]
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 465000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 465000.0,
+    "cui": "L00215150236202500030"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 83,
@@ -1301,7 +2608,20 @@
    "circoscrizioni": [
     "2",
     "3"
-   ]
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 740000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 740000.0,
+    "cui": "L00215150236202500031"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 84,
@@ -1319,7 +2639,20 @@
    "circoscrizioni": [
     "4",
     "5"
-   ]
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 525000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 525000.0,
+    "cui": "L00215150236202500032"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 85,
@@ -1337,7 +2670,20 @@
    "circoscrizioni": [
     "7",
     "8"
-   ]
+   ],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 470000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 470000.0,
+    "cui": "L00215150236202500033"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 86,
@@ -1352,7 +2698,19 @@
    "annualita_successive": 0.0,
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2022,
+   "prec": {
+    "importo_totale": 390000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 390000.0,
+    "cui": "L00215150236202200145"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 87,
@@ -1367,7 +2725,26 @@
    "annualita_successive": 13500000.0,
    "rup": "Paloschi Guido",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2023,
+   "prec": {
+    "importo_totale": 15500000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 500000.0,
+    "cui": "L00215150236202300149"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 15500000.0,
+    "copertura": "Altra Pubblica",
+    "localizzazione": "Piazza Arsenale, Verona",
+    "titolo_cup": "Arsenale del Gusto - Lotto 4"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 88,
@@ -1382,7 +2759,19 @@
    "annualita_successive": 1200000.0,
    "rup": "Paloschi Guido",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 2500000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 300000.0,
+    "cui": "L00215150236202500007"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 89,
@@ -1397,7 +2786,13 @@
    "annualita_successive": 0.0,
    "rup": "Lonardi Beatrice",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 90,
@@ -1412,7 +2807,19 @@
    "annualita_successive": 0.0,
    "rup": "Zamperini Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 400000.0,
+    "cui": "L00215150236202500026"
+   },
+   "delta_costo": 100000.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 91,
@@ -1427,7 +2834,19 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 1000000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 1000000.0,
+    "cui": "L00215150236202500027"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 92,
@@ -1442,7 +2861,19 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Verde e ambiente",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 300000.0,
+    "cui": "L00215150236202500028"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 93,
@@ -1457,7 +2888,13 @@
    "annualita_successive": 0.0,
    "rup": "Reani Massimo",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 94,
@@ -1472,7 +2909,19 @@
    "annualita_successive": 0.0,
    "rup": "Tagliapietra Flavio",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 400000.0,
+    "cui": "L00215150236202400041"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 95,
@@ -1487,7 +2936,19 @@
    "annualita_successive": 0.0,
    "rup": "Tagliapietra Flavio",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 300000.0,
+    "cui": "L00215150236202400042"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 96,
@@ -1502,7 +2963,19 @@
    "annualita_successive": 0.0,
    "rup": "Tagliapietra Flavio",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 200000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 200000.0,
+    "cui": "L00215150236202400051"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 97,
@@ -1517,7 +2990,19 @@
    "annualita_successive": 0.0,
    "rup": "Scavazzin Francesco",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 250000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 250000.0,
+    "cui": "L00215150236202400054"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 98,
@@ -1532,7 +3017,26 @@
    "annualita_successive": 0.0,
    "rup": "Tagliapietra Flavio",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2023,
+   "prec": {
+    "importo_totale": 400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 400000.0,
+    "cui": "L00215150236202300083"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 400000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Lungadige Attiraglio",
+    "titolo_cup": "Riqualificazione palestra ex Scuola Americana"
+   },
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 99,
@@ -1547,7 +3051,19 @@
    "annualita_successive": 0.0,
    "rup": "Tagliapietra Flavio",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2023,
+   "prec": {
+    "importo_totale": 270000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 270000.0,
+    "cui": "L00215150236202300137"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 100,
@@ -1562,7 +3078,19 @@
    "annualita_successive": 0.0,
    "rup": "Fiorio Luigi",
    "categoria": "Verde e ambiente",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 300000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 300000.0,
+    "cui": "L00215150236202500024"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 101,
@@ -1577,7 +3105,19 @@
    "annualita_successive": 0.0,
    "rup": "Fiorio Luigi",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 700000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 700000.0,
+    "cui": "L00215150236202500025"
+   },
+   "delta_costo": 200000.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 102,
@@ -1592,7 +3132,19 @@
    "annualita_successive": 0.0,
    "rup": "Amighini Giulio",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 750000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 750000.0,
+    "cui": "L00215150236202500037"
+   },
+   "delta_costo": 884500.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 103,
@@ -1608,7 +3160,19 @@
    "rup": "Zavetti Alessandra",
    "categoria": "Scuole e nidi",
    "circoscrizioni": [],
-   "nota": "Il costo totale supera di € 220,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare."
+   "nota": "Il costo totale supera di € 220,000.00 la somma delle annualità: probabilmente una quota già finanziata o spesa prima del 2026. Da verificare.",
+   "in_programma_dal": 2025,
+   "prec": {
+    "importo_totale": 1700000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 1080000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202500039"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 1080000.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 104,
@@ -1623,7 +3187,13 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 105,
@@ -1638,7 +3208,23 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2020,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2023,
+    "costo_cup": 300000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Regaste Redentore, Verona",
+    "titolo_cup": "Teatro Romano: restauro e consolidamento statico"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "non trovato nel 2025-27"
   },
   {
    "n": 106,
@@ -1653,7 +3239,13 @@
    "annualita_successive": 0.0,
    "rup": "Reani Massimo",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 107,
@@ -1668,7 +3260,13 @@
    "annualita_successive": 0.0,
    "rup": "Aganetto Davide",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 108,
@@ -1683,7 +3281,19 @@
    "annualita_successive": 0.0,
    "rup": "Tagliapietra Flavio",
    "categoria": "Sport",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 400000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 400000.0,
+    "cui": "L00215150236202400048"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 109,
@@ -1698,7 +3308,13 @@
    "annualita_successive": 0.0,
    "rup": "Zamperini Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 110,
@@ -1713,7 +3329,13 @@
    "annualita_successive": 0.0,
    "rup": "Macchiella Nicola",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 111,
@@ -1728,7 +3350,13 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Mobilità e ciclabili",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 112,
@@ -1745,7 +3373,14 @@
    "categoria": "Strade, ponti e marciapiedi",
    "circoscrizioni": [
     "tutte"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 113,
@@ -1763,7 +3398,14 @@
    "circoscrizioni": [
     "2",
     "3"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 114,
@@ -1781,7 +3423,14 @@
    "circoscrizioni": [
     "4",
     "5"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 115,
@@ -1799,7 +3448,14 @@
    "circoscrizioni": [
     "7",
     "8"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 116,
@@ -1814,7 +3470,13 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Verde e ambiente",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 117,
@@ -1829,7 +3491,13 @@
    "annualita_successive": 150000.0,
    "rup": "Fasoli Michele",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 118,
@@ -1846,7 +3514,14 @@
    "categoria": "Strade, ponti e marciapiedi",
    "circoscrizioni": [
     "tutte"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 119,
@@ -1864,7 +3539,14 @@
    "circoscrizioni": [
     "1",
     "6"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 120,
@@ -1882,7 +3564,14 @@
    "circoscrizioni": [
     "2",
     "3"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 121,
@@ -1900,7 +3589,14 @@
    "circoscrizioni": [
     "4",
     "5"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 122,
@@ -1918,7 +3614,14 @@
    "circoscrizioni": [
     "7",
     "8"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 123,
@@ -1936,7 +3639,14 @@
    "circoscrizioni": [
     "1",
     "6"
-   ]
+   ],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "circ_fonte": "descrizione",
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 124,
@@ -1951,7 +3661,29 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "1"
+   ],
+   "in_programma_dal": 2022,
+   "prec": {
+    "importo_totale": 950000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 950000.0,
+    "cui": "L00215150236202200131"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2022,
+    "costo_cup": 950000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Piazza Erbe, Verona",
+    "titolo_cup": "Torre del Gardello: restauro conservativo e consolidamento statico"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 125,
@@ -1966,7 +3698,19 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": {
+    "importo_totale": 600000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 600000.0,
+    "anno_2027": 0.0,
+    "cui": "L00215150236202400006"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 600000.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 126,
@@ -1981,7 +3725,13 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2024,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "non trovato nel 2025-27"
   },
   {
    "n": 127,
@@ -1996,7 +3746,13 @@
    "annualita_successive": 0.0,
    "rup": "Tagetto Viviana",
    "categoria": "Patrimonio storico e musei",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 128,
@@ -2011,7 +3767,29 @@
    "annualita_successive": 2000000.0,
    "rup": "Zamperini Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [
+    "5"
+   ],
+   "in_programma_dal": 2020,
+   "prec": {
+    "importo_totale": 2810000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 843000.0,
+    "anno_2027": 1967000.0,
+    "cui": "L00215150236202000129"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 843000.0,
+   "opencup": {
+    "stato": "Attivo",
+    "anno_decisione": 2021,
+    "costo_cup": 2810000.0,
+    "copertura": "Comunale",
+    "localizzazione": "Circoscrizione 5^, Verona",
+    "titolo_cup": "Adeguamento statico e funzionale cavalcaferrovia di Ca' Brusà"
+   },
+   "circ_fonte": "OpenCUP",
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 129,
@@ -2026,7 +3804,13 @@
    "annualita_successive": 0.0,
    "rup": "Reani Massimo",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 130,
@@ -2041,7 +3825,13 @@
    "annualita_successive": 0.0,
    "rup": "Aganetto Davide",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 131,
@@ -2056,7 +3846,13 @@
    "annualita_successive": 0.0,
    "rup": "Aganetto Davide",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 132,
@@ -2071,7 +3867,19 @@
    "annualita_successive": 0.0,
    "rup": "Bresciani Serena",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2021,
+   "prec": {
+    "importo_totale": 1190000.0,
+    "anno_2025": 0.0,
+    "anno_2026": 0.0,
+    "anno_2027": 1190000.0,
+    "cui": "L00215150236202100003"
+   },
+   "delta_costo": 0.0,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "già nel programma precedente"
   },
   {
    "n": 133,
@@ -2086,7 +3894,13 @@
    "annualita_successive": 0.0,
    "rup": "Fiorio Luigi",
    "categoria": "Scuole e nidi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 134,
@@ -2101,7 +3915,13 @@
    "annualita_successive": 0.0,
    "rup": "Fiorio Luigi",
    "categoria": "Verde e ambiente",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 135,
@@ -2116,7 +3936,13 @@
    "annualita_successive": 0.0,
    "rup": "Amighini Giulio",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 136,
@@ -2131,7 +3957,13 @@
    "annualita_successive": 0.0,
    "rup": "Rancan Alberto",
    "categoria": "Edifici comunali e impianti",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 137,
@@ -2146,7 +3978,13 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
   },
   {
    "n": 138,
@@ -2161,7 +3999,825 @@
    "annualita_successive": 0.0,
    "rup": "Guerra Nicola",
    "categoria": "Strade, ponti e marciapiedi",
-   "circoscrizioni": []
+   "circoscrizioni": [],
+   "in_programma_dal": 2026,
+   "prec": null,
+   "delta_costo": null,
+   "rinvio_2026": 0.0,
+   "opencup": null,
+   "stato_programma": "nuovo nel 2026"
+  }
+ ],
+ "usciti": [
+  {
+   "cui": "L00215150236202500062",
+   "cup": "I31B25000170007",
+   "descrizione": "Collegamento viario Nord Ovest (bretella T4-T9)",
+   "importo_totale": 53021283.74,
+   "anno_2025": 3539602.12,
+   "anno_2026": 9326240.4,
+   "anno_2027": 17563240.4,
+   "annualita_successive": 22592200.82
+  },
+  {
+   "cui": "L00215150236202000022",
+   "cup": "I33D21000330002",
+   "descrizione": "Ars District Lotto 2 - Edifici 11-12-13 Accademia",
+   "importo_totale": 10010000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 10010000.0
+  },
+  {
+   "cui": "L00215150236202100008",
+   "cup": "",
+   "descrizione": "Strade - adeguamento sismico viale Piave",
+   "importo_totale": 6070000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 3000000.0,
+   "anno_2027": 3070000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300148",
+   "cup": "",
+   "descrizione": "Ars District Lotto 2 - completamento Edifici 11-13",
+   "importo_totale": 3482000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 400000.0,
+   "annualita_successive": 3082000.0
+  },
+  {
+   "cui": "L00215150236202000195",
+   "cup": "I34J23000810001",
+   "descrizione": "Palazzo Barbieri - sostituzione serramenti",
+   "importo_totale": 3320000.0,
+   "anno_2025": 220000.0,
+   "anno_2026": 800000.0,
+   "anno_2027": 2000000.0,
+   "annualita_successive": 300000.0
+  },
+  {
+   "cui": "L00215150236202500040",
+   "cup": "",
+   "descrizione": "Villa Are Lotto 2 - ristrutturazione spazi laboratori",
+   "importo_totale": 2500000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 2420000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202200091",
+   "cup": "",
+   "descrizione": "Nuove strade deposito TPL",
+   "importo_totale": 2000000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 500000.0,
+   "anno_2027": 1500000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400053",
+   "cup": "I39C21000310004",
+   "descrizione": "Ex Scuola Elementare di Poiano - ristrutturazione",
+   "importo_totale": 1400000.0,
+   "anno_2025": 300000.0,
+   "anno_2026": 1000000.0,
+   "anno_2027": 100000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202200148",
+   "cup": "I31B23000080001",
+   "descrizione": "Messa in sicurezza via Camposanto e ponte Avesa",
+   "importo_totale": 1300000.0,
+   "anno_2025": 100000.0,
+   "anno_2026": 1200000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300025",
+   "cup": "I32F24000180004",
+   "descrizione": "Riqualificazione aree verdi, campi gioco 2025",
+   "importo_totale": 1200000.0,
+   "anno_2025": 200000.0,
+   "anno_2026": 1000000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500008",
+   "cup": "",
+   "descrizione": "Musei/edifici storici - manut. ordinaria 2025-27",
+   "importo_totale": 1180000.0,
+   "anno_2025": 350000.0,
+   "anno_2026": 400000.0,
+   "anno_2027": 430000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500010",
+   "cup": "I32H24001000004",
+   "descrizione": "Piscina Castagnetti - adeguamento normativo",
+   "importo_totale": 1000000.0,
+   "anno_2025": 300000.0,
+   "anno_2026": 700000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202200144",
+   "cup": "I31J22000220006",
+   "descrizione": "Scuola Aldo Fedeli - sostituzione serramenti",
+   "importo_totale": 990000.0,
+   "anno_2025": 100000.0,
+   "anno_2026": 890000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300034",
+   "cup": "I37H24001310004",
+   "descrizione": "Strade - manutenzione e rifacimento 2025",
+   "importo_totale": 800000.0,
+   "anno_2025": 400000.0,
+   "anno_2026": 400000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500048",
+   "cup": "",
+   "descrizione": "Segnaletica stradale non luminosa - manut. ordin.",
+   "importo_totale": 800000.0,
+   "anno_2025": 100000.0,
+   "anno_2026": 400000.0,
+   "anno_2027": 300000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500061",
+   "cup": "I32H25000220004",
+   "descrizione": "Riqualificazione impianto sportivo Via Colombo",
+   "importo_totale": 800000.0,
+   "anno_2025": 200000.0,
+   "anno_2026": 600000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500055",
+   "cup": "",
+   "descrizione": "Manutenzioni edilizie civile - accordo quadro 2026-28",
+   "importo_totale": 690000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 230000.0,
+   "anno_2027": 230000.0,
+   "annualita_successive": 230000.0
+  },
+  {
+   "cui": "L00215150236202300052",
+   "cup": "I37H24001470004",
+   "descrizione": "Strade/marciapiedi Circoscrizioni 2^ e 3^ 2025",
+   "importo_totale": 635000.0,
+   "anno_2025": 32000.0,
+   "anno_2026": 125000.0,
+   "anno_2027": 478000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500041",
+   "cup": "I32H24001180004",
+   "descrizione": "Centro Natatorio Via Galliano - stralcio 1",
+   "importo_totale": 600000.0,
+   "anno_2025": 200000.0,
+   "anno_2026": 400000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300002",
+   "cup": "I39D24000230004",
+   "descrizione": "Cinta magistrale - restauro conservativo",
+   "importo_totale": 550000.0,
+   "anno_2025": 100000.0,
+   "anno_2026": 450000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300084",
+   "cup": "I31G23000100007",
+   "descrizione": "Bocciodromo Gavagnin - riqualificazione",
+   "importo_totale": 550000.0,
+   "anno_2025": 50000.0,
+   "anno_2026": 250000.0,
+   "anno_2027": 250000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500067",
+   "cup": "I32B25000810004",
+   "descrizione": "Sicurezza aziendale - impianti telefonici fissi",
+   "importo_totale": 550000.0,
+   "anno_2025": 550000.0,
+   "anno_2026": 0.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500015",
+   "cup": "I32F24000250004",
+   "descrizione": "Manutenzioni edilizie - straord. accordo quadro",
+   "importo_totale": 540000.0,
+   "anno_2025": 180000.0,
+   "anno_2026": 180000.0,
+   "anno_2027": 180000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500045",
+   "cup": "",
+   "descrizione": "Manut. ordinaria aree circolaz. Circ. 2^ e 3^",
+   "importo_totale": 523254.98,
+   "anno_2025": 5185.7,
+   "anno_2026": 259034.64,
+   "anno_2027": 259034.64,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300168",
+   "cup": "",
+   "descrizione": "Impianti tecnologici edifici comunali - man. ord. 2025",
+   "importo_totale": 500000.0,
+   "anno_2025": 500000.0,
+   "anno_2026": 0.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300178",
+   "cup": "I32B24001970004",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 3-6",
+   "importo_totale": 500000.0,
+   "anno_2025": 250000.0,
+   "anno_2026": 250000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400030",
+   "cup": "",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 3-6 2026",
+   "importo_totale": 500000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 500000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500019",
+   "cup": "",
+   "descrizione": "Impianti elettrici e termici - adeguamento 2026",
+   "importo_totale": 500000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 500000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500021",
+   "cup": "",
+   "descrizione": "Impianti speciali - adeguamento 2026",
+   "importo_totale": 500000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 500000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500020",
+   "cup": "",
+   "descrizione": "Impianti elettrici e termici - adeguamento 2027",
+   "importo_totale": 500000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 500000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500022",
+   "cup": "",
+   "descrizione": "Impianti speciali - adeguamento 2027",
+   "importo_totale": 500000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 500000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500056",
+   "cup": "",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 3-6 2027",
+   "importo_totale": 500000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 500000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300177",
+   "cup": "I32B24001960004",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 1-2",
+   "importo_totale": 482000.0,
+   "anno_2025": 482000.0,
+   "anno_2026": 0.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400029",
+   "cup": "",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 1-2 2026",
+   "importo_totale": 482000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 482000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500057",
+   "cup": "",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 1-2 2027",
+   "importo_totale": 482000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 482000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500046",
+   "cup": "",
+   "descrizione": "Manut. ordinaria aree circolaz. Circ. 4^ e 5^",
+   "importo_totale": 455525.99,
+   "anno_2025": 1391.61,
+   "anno_2026": 227067.19,
+   "anno_2027": 227067.19,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300053",
+   "cup": "I37H24001430004",
+   "descrizione": "Strade/marciapiedi Circoscrizioni 4^ e 5^ 2025",
+   "importo_totale": 455000.0,
+   "anno_2025": 23000.0,
+   "anno_2026": 90000.0,
+   "anno_2027": 342000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500064",
+   "cup": "I37H25000440004",
+   "descrizione": "Strade - viale del Brennero e Piazza del Porto",
+   "importo_totale": 449000.0,
+   "anno_2025": 10000.0,
+   "anno_2026": 140000.0,
+   "anno_2027": 299000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300180",
+   "cup": "I32B24002000004",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 5-8",
+   "importo_totale": 422000.0,
+   "anno_2025": 200000.0,
+   "anno_2026": 222000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400033",
+   "cup": "",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 5-8 2026",
+   "importo_totale": 422000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 422000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500059",
+   "cup": "",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 5-8 2027",
+   "importo_totale": 422000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 422000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500044",
+   "cup": "",
+   "descrizione": "Manut. ordinaria aree circolaz. Circ. 1^ e 6^",
+   "importo_totale": 420671.31,
+   "anno_2025": 4375.09,
+   "anno_2026": 208148.11,
+   "anno_2027": 208148.11,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300054",
+   "cup": "I37H24001330004",
+   "descrizione": "Strade/marciapiedi Circoscrizioni 7^ e 8^ 2025",
+   "importo_totale": 410000.0,
+   "anno_2025": 20000.0,
+   "anno_2026": 80000.0,
+   "anno_2027": 310000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300051",
+   "cup": "I37H24001450004",
+   "descrizione": "Strade/marciapiedi Circoscrizioni 1^ e 6^ 2025",
+   "importo_totale": 400000.0,
+   "anno_2025": 20000.0,
+   "anno_2026": 80000.0,
+   "anno_2027": 300000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300070",
+   "cup": "I32H24001110004",
+   "descrizione": "Edilizia sportiva - manut. antincendio 2025",
+   "importo_totale": 400000.0,
+   "anno_2025": 400000.0,
+   "anno_2026": 0.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400103",
+   "cup": "I36G23000200004",
+   "descrizione": "Segnaletica stradale luminosa - manut. ordinaria",
+   "importo_totale": 400000.0,
+   "anno_2025": 100000.0,
+   "anno_2026": 200000.0,
+   "anno_2027": 100000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300151",
+   "cup": "",
+   "descrizione": "Strade - allargamento via Galvani",
+   "importo_totale": 400000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 150000.0,
+   "anno_2027": 250000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300179",
+   "cup": "I32B24001980004",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 4-7",
+   "importo_totale": 396000.0,
+   "anno_2025": 200000.0,
+   "anno_2026": 196000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400032",
+   "cup": "",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 4-7 2026",
+   "importo_totale": 396000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 396000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500058",
+   "cup": "",
+   "descrizione": "Man. straord. non programmata nidi/scuole Circ. 4-7 2027",
+   "importo_totale": 396000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 396000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500047",
+   "cup": "",
+   "descrizione": "Manut. ordinaria aree circolaz. Circ. 7^ e 8^",
+   "importo_totale": 379885.62,
+   "anno_2025": 2161.5,
+   "anno_2026": 188862.06,
+   "anno_2027": 188862.06,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500034",
+   "cup": "",
+   "descrizione": "Segnaletica stradale non luminosa 2027",
+   "importo_totale": 350000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 350000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202000177",
+   "cup": "I31B20000080007",
+   "descrizione": "Nuova strada in allargamento di Via Poiano",
+   "importo_totale": 325000.0,
+   "anno_2025": 100000.0,
+   "anno_2026": 225000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300096",
+   "cup": "",
+   "descrizione": "Strade bitumate non delegate - manut. ord. 2025",
+   "importo_totale": 324934.0,
+   "anno_2025": 324934.0,
+   "anno_2026": 0.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500004",
+   "cup": "",
+   "descrizione": "Cinta magistrale - restauro conservativo 2027",
+   "importo_totale": 320000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 320000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500054",
+   "cup": "",
+   "descrizione": "Strade - pronto intervento e reperibilità 2025-27",
+   "importo_totale": 311530.06,
+   "anno_2025": 11530.06,
+   "anno_2026": 150000.0,
+   "anno_2027": 150000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300026",
+   "cup": "I32H24000920004",
+   "descrizione": "Forestazioni - Un albero per ogni neonato 2025",
+   "importo_totale": 300000.0,
+   "anno_2025": 150000.0,
+   "anno_2026": 150000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500014",
+   "cup": "I32H24001150004",
+   "descrizione": "Impianti sportivi - impianti elettrici e illumin.",
+   "importo_totale": 300000.0,
+   "anno_2025": 150000.0,
+   "anno_2026": 150000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300035",
+   "cup": "I37H24001320004",
+   "descrizione": "Strade - potenziamento reti acque meteoriche 2025",
+   "importo_totale": 300000.0,
+   "anno_2025": 150000.0,
+   "anno_2026": 150000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400076",
+   "cup": "",
+   "descrizione": "Strade - potenziamento reti acque meteoriche 2026",
+   "importo_totale": 300000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 300000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500017",
+   "cup": "I36C24000030004",
+   "descrizione": "Demolizione teatro di Borgo Nuovo",
+   "importo_totale": 275000.0,
+   "anno_2025": 10000.0,
+   "anno_2026": 165000.0,
+   "anno_2027": 100000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500060",
+   "cup": "I35E25000080006",
+   "descrizione": "Riqualificazione spazi immobile via Belluzzo 2",
+   "importo_totale": 270000.0,
+   "anno_2025": 70000.0,
+   "anno_2026": 200000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400066",
+   "cup": "I38H23000440004",
+   "descrizione": "Sostituzione serramenti scuola Cesare Battisti",
+   "importo_totale": 260000.0,
+   "anno_2025": 130000.0,
+   "anno_2026": 130000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500065",
+   "cup": "I35I25000100004",
+   "descrizione": "Parco giochi inclusivo Design for All - Forte S. Caterina",
+   "importo_totale": 260000.0,
+   "anno_2025": 100000.0,
+   "anno_2026": 160000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300150",
+   "cup": "",
+   "descrizione": "Strade - rotatoria via Luigi Galvani e via Melfi",
+   "importo_totale": 260000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 100000.0,
+   "anno_2027": 160000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300008",
+   "cup": "I32F24000270004",
+   "descrizione": "Musei/edifici storici - manut. straordinaria",
+   "importo_totale": 255000.0,
+   "anno_2025": 50000.0,
+   "anno_2026": 180000.0,
+   "anno_2027": 25000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400039",
+   "cup": "I38E23000180004",
+   "descrizione": "Impianto sportivo Via Belluzzo - nuovo edificio",
+   "importo_totale": 250000.0,
+   "anno_2025": 10000.0,
+   "anno_2026": 190000.0,
+   "anno_2027": 50000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300059",
+   "cup": "I37H24001360004",
+   "descrizione": "Segnaletica stradale non luminosa 2025",
+   "importo_totale": 250000.0,
+   "anno_2025": 20000.0,
+   "anno_2026": 230000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500052",
+   "cup": "I37B24000110004",
+   "descrizione": "Ex Forte Procolo - area verde a parco pubblico",
+   "importo_totale": 250000.0,
+   "anno_2025": 50000.0,
+   "anno_2026": 100000.0,
+   "anno_2027": 100000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300077",
+   "cup": "I38E23000170004",
+   "descrizione": "Impianto Polisportivo Via Rizzoni - nuovo edificio",
+   "importo_totale": 250000.0,
+   "anno_2025": 50000.0,
+   "anno_2026": 200000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400020",
+   "cup": "",
+   "descrizione": "Manutenzioni edilizie civile - manut. ordinaria",
+   "importo_totale": 230000.0,
+   "anno_2025": 230000.0,
+   "anno_2026": 0.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400040",
+   "cup": "I32H23000880004",
+   "descrizione": "Piastra polivalente loc. Madonna di Dossobuono",
+   "importo_totale": 215000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 115000.0,
+   "anno_2027": 100000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500068",
+   "cup": "I39D25000190002",
+   "descrizione": "Cinta magistrale - messa in sicurezza via S. Zeno",
+   "importo_totale": 209063.34,
+   "anno_2025": 209063.34,
+   "anno_2026": 0.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202400045",
+   "cup": "I32H23000890004",
+   "descrizione": "Campi padel presso Palazzetto Le Grazie",
+   "importo_totale": 200000.0,
+   "anno_2025": 30000.0,
+   "anno_2026": 170000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500063",
+   "cup": "I37H25000790004",
+   "descrizione": "Strade - riqualificazione piazzale Le Grazie",
+   "importo_totale": 200000.0,
+   "anno_2025": 20000.0,
+   "anno_2026": 180000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500066",
+   "cup": "I31B25000230004",
+   "descrizione": "Strade - nuova intersezione Via Mattarana/Olivieri",
+   "importo_totale": 200000.0,
+   "anno_2025": 100000.0,
+   "anno_2026": 100000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500035",
+   "cup": "",
+   "descrizione": "Segnaletica luminosa e semafori 2026",
+   "importo_totale": 200000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 200000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500005",
+   "cup": "",
+   "descrizione": "Arena - manutenzione straordinaria 2027",
+   "importo_totale": 200000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 200000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300006",
+   "cup": "I32F24000260004",
+   "descrizione": "Arena - manutenzione straordinaria",
+   "importo_totale": 180000.0,
+   "anno_2025": 50000.0,
+   "anno_2026": 130000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202500009",
+   "cup": "",
+   "descrizione": "Cinta magistrale - Forti - manut. ordinaria 2027",
+   "importo_totale": 180000.0,
+   "anno_2025": 0.0,
+   "anno_2026": 0.0,
+   "anno_2027": 180000.0,
+   "annualita_successive": 0.0
+  },
+  {
+   "cui": "L00215150236202300058",
+   "cup": "I37H24001370004",
+   "descrizione": "Segnaletica luminosa e impianti semaforici 2025",
+   "importo_totale": 150000.0,
+   "anno_2025": 10000.0,
+   "anno_2026": 140000.0,
+   "anno_2027": 0.0,
+   "annualita_successive": 0.0
   }
  ]
 }
