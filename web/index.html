@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantieri Verona – le opere pubbliche del Comune, 2026-2028</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #fff; --ink: #1d2433; --muted: #657085; --line: #e3dfd6;
+    --accent: #8c1c2b; --accent-soft: #f6e7e9;
+    --y26: #8c1c2b; --y27: #d2848f; --y28: #ecc4c9; --ysucc: #cfd3db;
+    --radius: 12px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: var(--bg);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+  header h1 { font-size: clamp(26px, 4vw, 38px); margin: 6px 0 8px; letter-spacing: -.02em; }
+  header p { color: var(--muted); max-width: 720px; line-height: 1.5; margin: 0; }
+  .kicker { color: var(--accent); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .proto { display: inline-block; margin-top: 14px; font-size: 12px; background: #fff4e0; color: #7a4a0c; border: 1px solid #f0d6a8; padding: 4px 10px; border-radius: 999px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 26px 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .kpi b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  .kpi small { display: block; color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.35; }
+
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .bars { display: grid; gap: 10px; }
+  .bar-row { display: grid; grid-template-columns: minmax(120px, 210px) 1fr auto; gap: 12px; align-items: center; cursor: pointer; border-radius: 8px; padding: 4px; }
+  .bar-row:hover, .bar-row.on { background: var(--accent-soft); }
+  .bar-label { font-size: 13px; }
+  .bar-track { display: flex; height: 18px; border-radius: 4px; overflow: hidden; background: #f1efea; }
+  .bar-track div { height: 100%; }
+  .bar-val { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 70px; text-align: right; }
+
+  .filters { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .filters input, .filters select { font: inherit; font-size: 14px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%; }
+  .count { font-size: 13px; color: var(--muted); margin: 0 0 10px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .count button { font: inherit; font-size: 12px; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; padding: 8px 6px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; user-select: none; }
+  th.num, td.num { text-align: right; }
+  td { padding: 10px 6px; border-bottom: 1px solid #f0ede6; vertical-align: top; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .desc { font-weight: 600; line-height: 1.35; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .chip { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #eef0f4; color: #3c4658; margin: 3px 4px 0 0; }
+  .warn { display: inline-block; font-size: 11px; color: #7a4a0c; background: #fff4e0; padding: 2px 7px; border-radius: 6px; margin-top: 4px; }
+  .mini { display: flex; height: 8px; width: 120px; border-radius: 3px; overflow: hidden; background: #f1efea; margin-left: auto; margin-top: 6px; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .copy { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 11px; padding: 0 0 0 4px; }
+
+  .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .next div { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; font-size: 13px; line-height: 1.45; }
+  .next b { display: block; margin-bottom: 4px; }
+  footer { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 26px; }
+  footer a, .sub a { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .filters { grid-template-columns: 1fr 1fr; }
+    .filters input { grid-column: 1 / -1; }
+    .hide-sm { display: none; }
+    .bar-row { grid-template-columns: 1fr auto; }
+    .bar-track { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Cantieri Verona</div>
+    <h1>Dove vanno i soldi delle opere pubbliche del Comune</h1>
+    <p>Tutti gli interventi del Programma triennale dei lavori pubblici 2026-2028 del Comune di Verona, in un unico posto: quanto costano, quando sono finanziati, chi ne è responsabile.</p>
+    <span class="proto">Prototipo · dati estratti dal PDF ufficiale, da verificare sul documento originale</span>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="card">
+    <h2>Per tipo di opera</h2>
+    <p class="sub">Importi programmati nel triennio, divisi per anno. Clicca una riga per filtrare l'elenco.</p>
+    <div class="legend">
+      <span><i style="background:var(--y26)"></i>2026</span><span><i style="background:var(--y27)"></i>2027</span>
+      <span><i style="background:var(--y28)"></i>2028</span><span><i style="background:var(--ysucc)"></i>anni successivi</span>
+    </div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="card">
+    <h2>Tutti gli interventi</h2>
+    <p class="sub">Il CUP è il codice unico del progetto: serve per seguirne finanziamenti e stato di avanzamento sulle banche dati nazionali.</p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Cerca: via, scuola, Arena, nome del responsabile…" aria-label="Cerca">
+      <select id="fCat" aria-label="Tipo di opera"><option value="">Tutti i tipi</option></select>
+      <select id="fAnno" aria-label="Anno"><option value="">Tutti gli anni</option><option value="2026">Fondi nel 2026</option><option value="2027">Fondi nel 2027</option><option value="2028">Fondi nel 2028</option></select>
+      <select id="fCirc" aria-label="Circoscrizione"><option value="">Tutte le circoscrizioni</option></select>
+    </div>
+    <p class="count"><span id="count"></span><button id="reset" hidden>Azzera filtri</button></p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th data-sort="descrizione">Intervento</th>
+          <th data-sort="importo_totale" class="num">Costo totale ▾</th>
+          <th data-sort="anno_2026" class="num hide-sm">2026</th>
+          <th data-sort="anno_2027" class="num hide-sm">2027</th>
+          <th data-sort="anno_2028" class="num hide-sm">2028</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Cosa manca (prossimi passi)</h2>
+    <p class="sub">Il programma dice cosa il Comune <em>intende</em> fare. Per un vero tracker servono anche questi pezzi.</p>
+    <div class="next">
+      <div><b>Stato di avanzamento</b>Collegare ogni CUP alle banche dati nazionali sui progetti pubblici, per mostrare se un'opera è in progettazione, in gara, in corso o conclusa.</div>
+      <div><b>Previsto vs effettivo</b>Confrontare questo programma con quelli degli anni precedenti: quali opere slittano di anno in anno e quanto cambiano i costi.</div>
+      <div><b>Mappa</b>Collocare ogni intervento sulla mappa, a partire dagli indirizzi nelle descrizioni, per vedere i cantieri del proprio quartiere.</div>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+(async function () {
+  "use strict";
+  const D = await fetch("data.json").then(r => r.json());
+  const rows = D.interventi;
+  const $ = id => document.getElementById(id);
+  const eur = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const mln = v => (v / 1e6).toLocaleString("it-IT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " mln €";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const COLORS = ["var(--y26)", "var(--y27)", "var(--y28)", "var(--ysucc)"];
+  const parts = r => [r.anno_2026, r.anno_2027, r.anno_2028, r.annualita_successive];
+  const sum = (arr, f) => arr.reduce((a, r) => a + f(r), 0);
+
+  // --- KPI --------------------------------------------------------------------
+  const tri = sum(rows, r => r.anno_2026 + r.anno_2027 + r.anno_2028);
+  const tot = sum(rows, r => r.importo_totale);
+  $("kpis").innerHTML = [
+    [mln(tri), "programmati nel triennio 2026-2028", "Coincide con il totale ufficiale della Scheda A."],
+    [rows.length, "interventi", `${rows.filter(r => !r.cup).length} ancora senza CUP`],
+    [mln(D.scheda_a["2026"]), "nel 2026", `${mln(D.scheda_a["2027"])} nel 2027 · ${mln(D.scheda_a["2028"])} nel 2028`],
+    [mln(tot), "costo complessivo delle opere", "Comprende quote oltre il 2028 e già finanziate prima del 2026."],
+  ].map(([b, s, sm]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span><small>${esc(sm)}</small></div>`).join("");
+
+  // --- Barre per categoria ------------------------------------------------------
+  const cats = [...new Set(rows.map(r => r.categoria))]
+    .map(c => ({ c, rs: rows.filter(r => r.categoria === c) }))
+    .map(o => ({ ...o, p: [0, 1, 2, 3].map(i => sum(o.rs, r => parts(r)[i])) }))
+    .sort((a, b) => sum(b.p, x => x) - sum(a.p, x => x));
+  const max = Math.max(...cats.map(o => sum(o.p, x => x)));
+  $("bars").innerHTML = cats.map(o => `
+    <div class="bar-row" data-cat="${esc(o.c)}" title="${esc(o.c)}">
+      <div class="bar-label">${esc(o.c)} <span style="color:var(--muted)">· ${o.rs.length}</span></div>
+      <div class="bar-track">${o.p.map((v, i) => `<div style="width:${(v / max) * 100}%;background:${COLORS[i]}" title="${["2026", "2027", "2028", "anni successivi"][i]}: ${eur.format(v)}"></div>`).join("")}</div>
+      <div class="bar-val">${mln(sum(o.p, x => x))}</div>
+    </div>`).join("");
+  $("bars").addEventListener("click", e => {
+    const row = e.target.closest(".bar-row"); if (!row) return;
+    $("fCat").value = $("fCat").value === row.dataset.cat ? "" : row.dataset.cat;
+    render();
+    $("q").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  // --- Filtri -----------------------------------------------------------------
+  cats.forEach(o => $("fCat").insertAdjacentHTML("beforeend", `<option>${esc(o.c)}</option>`));
+  for (let i = 1; i <= 8; i++) $("fCirc").insertAdjacentHTML("beforeend", `<option value="${i}">Circoscrizione ${i}</option>`);
+  const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  let sortKey = "importo_totale", sortDir = -1;
+
+  function filtered() {
+    const q = norm($("q").value).split(/\s+/).filter(Boolean);
+    const cat = $("fCat").value, anno = $("fAnno").value, circ = $("fCirc").value;
+    return rows.filter(r => {
+      if (cat && r.categoria !== cat) return false;
+      if (anno && !(r["anno_" + anno] > 0)) return false;
+      if (circ && !(r.circoscrizioni.includes(circ) || r.circoscrizioni.includes("tutte"))) return false;
+      const hay = norm([r.descrizione, r.rup, r.cup, r.categoria].join(" "));
+      return q.every(t => hay.includes(t));
+    }).sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      return (typeof x === "string" ? x.localeCompare(y, "it") : x - y) * sortDir;
+    });
+  }
+
+  function render() {
+    const fr = filtered();
+    const anyFilter = $("q").value || $("fCat").value || $("fAnno").value || $("fCirc").value;
+    $("reset").hidden = !anyFilter;
+    $("count").textContent = `${fr.length} interventi · costo totale ${eur.format(sum(fr, r => r.importo_totale))}`;
+    document.querySelectorAll(".bar-row").forEach(b => b.classList.toggle("on", b.dataset.cat === $("fCat").value));
+    $("rows").innerHTML = fr.map(r => {
+      const circ = r.circoscrizioni.length ? (r.circoscrizioni[0] === "tutte" ? "Tutte le circoscrizioni" : "Circ. " + r.circoscrizioni.join(", ")) : "";
+      const p = parts(r), t = sum(p, x => x) || 1;
+      return `<tr>
+        <td>
+          <div class="desc">${esc(r.descrizione)}</div>
+          <div class="meta">Resp.: ${esc(r.rup)}${r.priorita ? ` · priorità ${r.priorita}` : ""} · ${r.cup ? `CUP <span class="mono">${esc(r.cup)}</span><button class="copy" data-copy="${esc(r.cup)}" title="Copia CUP">⧉</button>` : "senza CUP"}</div>
+          <span class="chip">${esc(r.categoria)}</span>${circ ? `<span class="chip">${esc(circ)}</span>` : ""}
+          ${r.nota ? `<div class="warn">${esc(r.nota)}</div>` : ""}
+        </td>
+        <td class="num"><b>${eur.format(r.importo_totale)}</b>
+          <div class="mini">${p.map((v, i) => `<div style="width:${(v / t) * 100}%;background:${COLORS[i]}"></div>`).join("")}</div></td>
+        <td class="num hide-sm">${r.anno_2026 ? eur.format(r.anno_2026) : "—"}</td>
+        <td class="num hide-sm">${r.anno_2027 ? eur.format(r.anno_2027) : "—"}</td>
+        <td class="num hide-sm">${r.anno_2028 ? eur.format(r.anno_2028) : "—"}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="5" style="color:var(--muted)">Nessun intervento con questi filtri.</td></tr>`;
+  }
+
+  ["q", "fCat", "fAnno", "fCirc"].forEach(id => $(id).addEventListener("input", render));
+  $("reset").addEventListener("click", () => { ["q", "fCat", "fAnno", "fCirc"].forEach(id => $(id).value = ""); render(); });
+  document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.sort;
+    sortDir = sortKey === k ? -sortDir : (k === "descrizione" ? 1 : -1);
+    sortKey = k;
+    document.querySelectorAll("th[data-sort]").forEach(h => h.textContent = h.textContent.replace(/ [▾▴]$/, ""));
+    th.textContent += sortDir === -1 ? " ▾" : " ▴";
+    render();
+  }));
+  $("rows").addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "✓"; setTimeout(() => b.textContent = "⧉", 1200); } catch {}
+  });
+
+  const f = D.fonte;
+  $("footer").innerHTML = `Fonte: ${esc(f.ente)}, <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titolo)}</a>, ${new Date(f.data).toLocaleDateString("it-IT")}.
+    Dati estratti automaticamente dal PDF: le somme per anno coincidono al centesimo con i totali ufficiali della Scheda A, ma descrizioni abbreviate e categorie
+    (assegnate da noi in base alla descrizione) vanno verificate. Progetto civico indipendente, non affiliato al Comune di Verona.`;
+
+  render();
+})();
+</script>
+</body>
+</html>
