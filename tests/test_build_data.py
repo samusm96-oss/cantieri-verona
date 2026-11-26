@@ -1,0 +1,97 @@
+import sys
+from decimal import Decimal as D
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build_data as b  # noqa: E402
+import geocode as g     # noqa: E402
+
+
+def test_totali_ufficiali_coincidono():
+    rows = b.parse()
+    assert b.check(rows) == []
+    assert len(rows) == 138
+
+
+def test_programma_precedente_completo():
+    prev = b.parse_prev()          # si ferma se le somme non tornano con la Scheda A
+    assert len(prev) == 167
+
+
+def test_anno_cui():
+    assert b.anno_cui("L00215150236201900113") == 2019
+    assert b.anno_cui("L00215150236202600004") == 2026
+    assert b.anno_cui("—") is None
+
+
+def test_circoscrizioni_dalla_descrizione():
+    assert b.circoscrizioni("Rifacimenti strade e marciapiedi Circ. 1^ e 6^ 2026") == ["1", "6"]
+    assert b.circoscrizioni("Interventi nidi e scuole, Circ. 1-2-3-6, AQ 2026-28") == ["1", "2", "3", "6"]
+    assert b.circoscrizioni("Percorso protetto via Campagnole (Circ. 7^)") == ["7"]
+    assert b.circoscrizioni("Abbattimento barriere architettoniche nelle Circoscrizioni 2026") == ["tutte"]
+    assert b.circoscrizioni("Restauro Ponte Scaligero") == []
+
+
+def test_circoscrizioni_da_opencup():
+    assert b.circoscrizioni_opencup("CIRCOSCRIZIONI 1^, 6^ E 7^, VERONA") == ["1", "6", "7"]
+    assert b.circoscrizioni_opencup("Piazza Brà, Verona") == ["1"]
+    assert b.circoscrizioni_opencup("Via Gran Sasso") == []
+
+
+def _row(**kw):
+    base = {"n": 1, "cui": "L00215150236202400001", "cup": "", "descrizione": "x", "importo_totale": D(1000),
+            "anno_2026": D(0), "anno_2027": D(0), "anno_2028": D(0), "annualita_successive": D(0),
+            "circoscrizioni": []}
+    base.update(kw)
+    return base
+
+
+def _prev(**kw):
+    base = {"cui": "L00215150236202400001", "cup": "", "descrizione": "x", "importo_totale": D(1000),
+            "anno_2025": D(0), "anno_2026": D(0), "anno_2027": D(0), "annualita_successive": D(0)}
+    base.update(kw)
+    return base
+
+
+def test_rinvio_quando_i_fondi_slittano():
+    r = _row(anno_2027=D(1000))
+    b.enrich([r], [_prev(anno_2026=D(1000))], {})
+    assert r["rinvio_2026"] == D(1000)
+
+
+def test_nessun_rinvio_se_la_quota_2025_e_stata_spesa():
+    # nel 2025-27: 400 nel 2025 e 600 nel 2026; ora restano 600 nel 2026 → i 400 sono usciti, non rinviati
+    r = _row(anno_2026=D(600), importo_totale=D(1000))
+    b.enrich([r], [_prev(anno_2025=D(400), anno_2026=D(600))], {})
+    assert r["rinvio_2026"] == 0
+
+
+def test_stessa_opera_con_nuovo_cui_ritrovata_dal_cup():
+    r = _row(cui="L00215150236201900113", cup="I33G19000010001", importo_totale=D(2400))
+    usciti = b.enrich([r], [_prev(cui="L00215150236202000037", cup="I33G19000010001", importo_totale=D(1400))], {})
+    assert r["delta_costo"] == D(1000) and usciti == []
+
+
+def test_cup_condiviso_non_usato_per_abbinare():
+    r = _row(cui="L00215150236202600099", cup="I39D24000210006")
+    prev = [_prev(cui="A", cup="I39D24000210006"), _prev(cui="B", cup="I39D24000210006")]
+    usciti = b.enrich([r], prev, {})
+    assert r["prec"] is None and len(usciti) == 2
+
+
+def test_geocode_salta_opere_diffuse_e_lineari():
+    assert g.query_for({"descrizione": "Itinerario ciclabile PUMS B11", "opencup": {"localizzazione": "Via X"}}) is None
+    assert g.query_for({"descrizione": "Manutenzione", "opencup": {"localizzazione": "VARIE SCUOLE"}}) is None
+    assert g.query_for({"descrizione": "Rotatoria", "opencup": {"localizzazione": "Intersezione tra via Ligabò, via Dal Vino"}}) == "via Ligabò, Verona"
+    assert g.query_for({"descrizione": "Restauro Arena", "opencup": None}) == "Arena di Verona"
+
+
+def test_geocode_usa_cache_e_non_ripete_richieste():
+    calls = []
+    def fake(q):
+        calls.append(q)
+        return {"lat": 45.44, "lon": 10.99, "label": q}
+    rows = [{"n": 1, "descrizione": "Restauro Arena", "opencup": None},
+            {"n": 2, "descrizione": "Arena: impianti", "opencup": None}]
+    out = g.geocode(rows, lookup=fake, cache={}, pause=0)
+    assert calls == ["Arena di Verona"] and set(out) == {"1", "2"}

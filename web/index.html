@@ -41,7 +41,7 @@
   .bar-track div { height: 100%; }
   .bar-val { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 70px; text-align: right; }
 
-  .filters { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
   .filters input, .filters select { font: inherit; font-size: 14px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%; }
   .count { font-size: 13px; color: var(--muted); margin: 0 0 10px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .count button { font: inherit; font-size: 12px; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; }
@@ -62,6 +62,29 @@
   .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
   .next div { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; font-size: 13px; line-height: 1.45; }
   .next b { display: block; margin-bottom: 4px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .grid2 h3 { font-size: 14px; margin: 0 0 8px; }
+  .list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .list li { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0ede6; cursor: pointer; }
+  .list li:hover .t { color: var(--accent); }
+  .list .t { line-height: 1.35; }
+  .list .v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; text-align: right; }
+  .list .s { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; font-weight: 400; }
+  .up { color: #a3271a; } .down { color: #23704a; }
+  .note-box { background: #faf8f3; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 14px; }
+  .quartieri { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .q { border: 1px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; background: #fff; text-align: left; font: inherit; color: inherit; }
+  .q:hover, .q.on { border-color: var(--accent); background: var(--accent-soft); }
+  .q b { display: block; font-size: 13px; }
+  .q span { display: block; font-size: 20px; font-weight: 700; margin-top: 4px; letter-spacing: -.01em; }
+  .q small { color: var(--muted); font-size: 11.5px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin: 3px 4px 0 0; }
+  .b-new { background: #e4f1ea; color: #1f5c3f; }
+  .b-old { background: #eef0f4; color: #3c4658; }
+  .b-late { background: #fdecea; color: #8c1c2b; }
+  .b-cost { background: #fff4e0; color: #7a4a0c; }
+  .oc { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+  #map { height: 420px; border-radius: 10px; border: 1px solid var(--line); }
   footer { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 26px; }
   footer a, .sub a { color: var(--accent); }
 
@@ -85,6 +108,20 @@
 
   <div class="kpis" id="kpis"></div>
 
+  <section class="card" id="effettivo">
+    <h2>Previsto e poi? Cosa cambia rispetto al programma 2025-2027</h2>
+    <p class="sub">Ogni intervento ha un codice (CUI) che resta uguale da un programma all'altro: confrontando i due programmi si vede cosa slitta, cosa costa di più e cosa sparisce. Clicca una voce per trovarla nell'elenco.</p>
+    <div class="grid2">
+      <div><h3>Fondi rinviati</h3><p class="sub" style="margin-bottom:6px">Soldi che il programma precedente prevedeva entro il 2026 e che ora compaiono dal 2027 in poi.</p><ul class="list" id="lRinvii"></ul></div>
+      <div><h3>Costi cambiati</h3><p class="sub" style="margin-bottom:6px">Costo totale ora, rispetto al programma 2025-2027.</p><ul class="list" id="lCosti"></ul>
+        <h3 style="margin-top:18px">Le opere più datate</h3><p class="sub" style="margin-bottom:6px">Anno in cui è stato generato il CUP, secondo OpenCUP.</p><ul class="list" id="lVecchie"></ul></div>
+    </div>
+    <h3 style="font-size:14px;margin:22px 0 4px">Non più nel programma</h3>
+    <p class="sub" style="margin-bottom:6px">Interventi presenti nel 2025-2027 che nel 2026-2028 non compaiono più. Il programma non dice perché: un'opera esce quando parte la gara o i lavori, quando viene accorpata a un'altra o quando viene abbandonata.</p>
+    <ul class="list" id="lUsciti"></ul>
+    <p class="count" style="margin-top:8px"><span id="usciti-count"></span><button id="usciti-more">Mostra tutti</button></p>
+  </section>
+
   <section class="card">
     <h2>Per tipo di opera</h2>
     <p class="sub">Importi programmati nel triennio, divisi per anno. Clicca una riga per filtrare l'elenco.</p>
@@ -95,6 +132,14 @@
     <div class="bars" id="bars"></div>
   </section>
 
+  <section class="card" id="quartieri-box">
+    <h2>Nel tuo quartiere</h2>
+    <p class="sub">Interventi per circoscrizione, quando la descrizione o la scheda OpenCUP la indica. Clicca per filtrare l'elenco.</p>
+    <div class="quartieri" id="quartieri"></div>
+    <div id="map-box" hidden style="margin-top:16px"><div id="map"></div><p class="sub" style="margin-top:8px" id="map-note"></p></div>
+    <div class="note-box" id="map-todo">La mappa con un punto per ogni cantiere è pronta nel codice, ma va generata con <b>scripts/geocode.py</b>, che trasforma in coordinate gli indirizzi delle schede OpenCUP. Le opere diffuse (manutenzioni in "varie vie") e quelle lineari (piste ciclabili) restano fuori dalla mappa, per non mostrare un punto falso.</div>
+  </section>
+
   <section class="card">
     <h2>Tutti gli interventi</h2>
     <p class="sub">Il CUP è il codice unico del progetto: serve per seguirne finanziamenti e stato di avanzamento sulle banche dati nazionali.</p>
@@ -103,6 +148,7 @@
       <select id="fCat" aria-label="Tipo di opera"><option value="">Tutti i tipi</option></select>
       <select id="fAnno" aria-label="Anno"><option value="">Tutti gli anni</option><option value="2026">Fondi nel 2026</option><option value="2027">Fondi nel 2027</option><option value="2028">Fondi nel 2028</option></select>
       <select id="fCirc" aria-label="Circoscrizione"><option value="">Tutte le circoscrizioni</option></select>
+      <select id="fStato" aria-label="Novità"><option value="">Nuovi e già previsti</option><option value="nuovo">Nuovi nel 2026</option><option value="rinvio">Con fondi rinviati</option><option value="costo">Con costo cambiato</option></select>
     </div>
     <p class="count"><span id="count"></span><button id="reset" hidden>Azzera filtri</button></p>
     <div style="overflow-x:auto">
@@ -120,12 +166,12 @@
   </section>
 
   <section class="card">
-    <h2>Cosa manca (prossimi passi)</h2>
-    <p class="sub">Il programma dice cosa il Comune <em>intende</em> fare. Per un vero tracker servono anche questi pezzi.</p>
+    <h2>Stato di avanzamento: cosa sappiamo e cosa no</h2>
+    <p class="sub">Per ogni opera la pagina mostra da quando è in programma, se i fondi slittano e quanto è cambiato il costo. Manca ancora la fase reale: progettazione, gara, lavori in corso o conclusi.</p>
     <div class="next">
-      <div><b>Stato di avanzamento</b>Collegare ogni CUP alle banche dati nazionali sui progetti pubblici, per mostrare se un'opera è in progettazione, in gara, in corso o conclusa.</div>
-      <div><b>Previsto vs effettivo</b>Confrontare questo programma con quelli degli anni precedenti: quali opere slittano di anno in anno e quanto cambiano i costi.</div>
-      <div><b>Mappa</b>Collocare ogni intervento sulla mappa, a partire dagli indirizzi nelle descrizioni, per vedere i cantieri del proprio quartiere.</div>
+      <div><b>Da quando è in programma</b>Il codice CUI contiene l'anno in cui l'opera è entrata per la prima volta nel programma; OpenCUP aggiunge l'anno in cui è stato generato il CUP.</div>
+      <div><b>Gara e lavori</b>Sono nella banca dati dei contratti pubblici dell'ANAC, che collega i CUP alle gare (CIG), alle aggiudicazioni e agli stati di avanzamento lavori. È il prossimo collegamento da fare.</div>
+      <div><b>Chi può confermarlo</b>Il Comune ha questi dati per ogni opera: un aggiornamento periodico pubblicato in formato aperto renderebbe questa pagina completa.</div>
     </div>
   </section>
 
@@ -148,12 +194,38 @@
   // --- KPI --------------------------------------------------------------------
   const tri = sum(rows, r => r.anno_2026 + r.anno_2027 + r.anno_2028);
   const tot = sum(rows, r => r.importo_totale);
+  const rinviati = rows.filter(r => r.rinvio_2026 > 0);
+  const nuovi = rows.filter(r => r.stato_programma === "nuovo nel 2026");
   $("kpis").innerHTML = [
-    [mln(tri), "programmati nel triennio 2026-2028", "Coincide con il totale ufficiale della Scheda A."],
-    [rows.length, "interventi", `${rows.filter(r => !r.cup).length} ancora senza CUP`],
-    [mln(D.scheda_a["2026"]), "nel 2026", `${mln(D.scheda_a["2027"])} nel 2027 · ${mln(D.scheda_a["2028"])} nel 2028`],
+    [mln(tri), "programmati nel triennio 2026-2028", `${mln(D.scheda_a["2026"])} nel 2026 · ${mln(D.scheda_a["2027"])} nel 2027 · ${mln(D.scheda_a["2028"])} nel 2028`],
+    [rows.length, "interventi", `${nuovi.length} nuovi nel 2026 · ${rows.filter(r => !r.cup).length} ancora senza CUP`],
+    [mln(sum(rinviati, r => r.rinvio_2026)), "di fondi rinviati", `${rinviati.length} interventi: previsti entro il 2026 nel programma precedente, ora dal 2027 in poi.`],
     [mln(tot), "costo complessivo delle opere", "Comprende quote oltre il 2028 e già finanziate prima del 2026."],
   ].map(([b, s, sm]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span><small>${esc(sm)}</small></div>`).join("");
+
+  // --- Previsto vs effettivo ------------------------------------------------------
+  const short = t => t.length > 70 ? t.slice(0, 68) + "…" : t;
+  const li = (r, val, sub, cls = "") => `<li data-n="${r.n}"><span class="t">${esc(short(r.descrizione))}<span class="s">${esc(sub)}</span></span><span class="v ${cls}">${esc(val)}</span></li>`;
+  $("lRinvii").innerHTML = [...rinviati].sort((a, b) => b.rinvio_2026 - a.rinvio_2026).slice(0, 10)
+    .map(r => li(r, eur.format(r.rinvio_2026), `entro il 2026: prima ${eur.format(r.prec.anno_2025 + r.prec.anno_2026)}, ora ${eur.format(r.anno_2026)}`)).join("");
+  $("lCosti").innerHTML = rows.filter(r => r.delta_costo).sort((a, b) => Math.abs(b.delta_costo) - Math.abs(a.delta_costo)).slice(0, 6)
+    .map(r => li(r, (r.delta_costo > 0 ? "+" : "−") + eur.format(Math.abs(r.delta_costo)), `da ${eur.format(r.prec.importo_totale)} a ${eur.format(r.importo_totale)}`, r.delta_costo > 0 ? "up" : "down")).join("");
+  $("lVecchie").innerHTML = rows.filter(r => r.opencup && r.opencup.anno_decisione <= 2022).sort((a, b) => a.opencup.anno_decisione - b.opencup.anno_decisione)
+    .map(r => li(r, String(r.opencup.anno_decisione), `costo nel CUP ${eur.format(r.opencup.costo_cup)} · ora ${eur.format(r.importo_totale)}`)).join("");
+  let usciti_all = false;
+  function renderUsciti() {
+    const u = usciti_all ? D.usciti : D.usciti.slice(0, 8);
+    $("lUsciti").innerHTML = u.map(x => `<li style="cursor:default"><span class="t">${esc(short(x.descrizione))}<span class="s">${x.cup ? "CUP " + esc(x.cup) + " · " : ""}nel 2025-27: ${eur.format(x.anno_2025)} nel 2025, ${eur.format(x.anno_2026)} nel 2026, ${eur.format(x.anno_2027)} nel 2027</span></span><span class="v">${eur.format(x.importo_totale)}</span></li>`).join("");
+    $("usciti-count").textContent = `${D.usciti.length} interventi per ${eur.format(sum(D.usciti, x => x.importo_totale))} di costo complessivo`;
+    $("usciti-more").textContent = usciti_all ? "Mostra meno" : "Mostra tutti";
+  }
+  $("usciti-more").addEventListener("click", () => { usciti_all = !usciti_all; renderUsciti(); });
+  renderUsciti();
+  document.querySelectorAll("#lRinvii, #lCosti, #lVecchie").forEach(ul => ul.addEventListener("click", e => {
+    const item = e.target.closest("li[data-n]"); if (!item) return;
+    focusN = +item.dataset.n; ["q", "fCat", "fAnno", "fCirc", "fStato"].forEach(id => $(id).value = "");
+    render(); document.getElementById("rows").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
 
   // --- Barre per categoria ------------------------------------------------------
   const cats = [...new Set(rows.map(r => r.categoria))]
@@ -174,7 +246,46 @@
     $("q").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
+  // --- Quartieri ---------------------------------------------------------------
+  const inCirc = (r, c) => r.circoscrizioni.includes(c) || r.circoscrizioni.includes("tutte");
+  const q8 = Array.from({ length: 8 }, (_, i) => String(i + 1));
+  $("quartieri").innerHTML = q8.map(c => {
+    const rs = rows.filter(r => r.circoscrizioni.includes(c));
+    return `<button class="q" data-c="${c}"><b>Circoscrizione ${c}</b><span>${rs.length}</span><small>interventi · ${mln(sum(rs, r => r.importo_totale))}</small></button>`;
+  }).join("") + (() => {
+    const rs = rows.filter(r => !r.circoscrizioni.length);
+    return `<div class="q" style="cursor:default"><b>Non localizzati</b><span>${rs.length}</span><small>opere diffuse o senza luogo nel programma</small></div>`;
+  })();
+  $("quartieri").addEventListener("click", e => {
+    const b = e.target.closest("button[data-c]"); if (!b) return;
+    $("fCirc").value = $("fCirc").value === b.dataset.c ? "" : b.dataset.c;
+    render(); $("q").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  // --- Mappa (solo se scripts/geocode.py ha prodotto le coordinate) ------------
+  const geoRows = rows.filter(r => r.geo);
+  if (geoRows.length) {
+    $("map-todo").hidden = true; $("map-box").hidden = false;
+    $("map-note").textContent = `${geoRows.length} interventi su ${rows.length} collocati in base all'indirizzo della scheda OpenCUP o al luogo nella descrizione. Posizioni indicative.`;
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "vendor/leaflet.css"; document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = "vendor/leaflet.js";
+    js.onload = () => {
+      const map = L.map("map").setView([45.438, 10.992], 13);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+      const bounds = [];
+      geoRows.forEach(r => {
+        const m = L.circleMarker([r.geo.lat, r.geo.lon], { radius: 5 + Math.sqrt(r.importo_totale / 1e5), color: "#8c1c2b", weight: 1, fillOpacity: .55 }).addTo(map);
+        const p = document.createElement("div");
+        p.innerHTML = `<b></b><br>${eur.format(r.importo_totale)}`; p.querySelector("b").textContent = r.descrizione;
+        m.bindPopup(p); bounds.push([r.geo.lat, r.geo.lon]);
+      });
+      map.fitBounds(bounds, { padding: [20, 20] });
+    };
+    document.head.appendChild(js);
+  }
+
   // --- Filtri -----------------------------------------------------------------
+  let focusN = null;
   cats.forEach(o => $("fCat").insertAdjacentHTML("beforeend", `<option>${esc(o.c)}</option>`));
   for (let i = 1; i <= 8; i++) $("fCirc").insertAdjacentHTML("beforeend", `<option value="${i}">Circoscrizione ${i}</option>`);
   const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -182,11 +293,15 @@
 
   function filtered() {
     const q = norm($("q").value).split(/\s+/).filter(Boolean);
-    const cat = $("fCat").value, anno = $("fAnno").value, circ = $("fCirc").value;
+    const cat = $("fCat").value, anno = $("fAnno").value, circ = $("fCirc").value, st = $("fStato").value;
     return rows.filter(r => {
+      if (focusN !== null) return r.n === focusN;
+      if (st === "nuovo" && r.stato_programma !== "nuovo nel 2026") return false;
+      if (st === "rinvio" && !(r.rinvio_2026 > 0)) return false;
+      if (st === "costo" && !r.delta_costo) return false;
       if (cat && r.categoria !== cat) return false;
       if (anno && !(r["anno_" + anno] > 0)) return false;
-      if (circ && !(r.circoscrizioni.includes(circ) || r.circoscrizioni.includes("tutte"))) return false;
+      if (circ && !inCirc(r, circ)) return false;
       const hay = norm([r.descrizione, r.rup, r.cup, r.categoria].join(" "));
       return q.every(t => hay.includes(t));
     }).sort((a, b) => {
@@ -195,9 +310,19 @@
     });
   }
 
+  function badges(r) {
+    const b = [];
+    if (r.stato_programma === "nuovo nel 2026") b.push(`<span class="badge b-new">Nuovo nel 2026</span>`);
+    else if (r.in_programma_dal && r.in_programma_dal < 2026) b.push(`<span class="badge b-old">In programma dal ${r.in_programma_dal}</span>`);
+    if (r.rinvio_2026 > 0) b.push(`<span class="badge b-late">${eur.format(r.rinvio_2026)} rinviati dal 2026</span>`);
+    if (r.delta_costo) b.push(`<span class="badge b-cost">Costo ${r.delta_costo > 0 ? "+" : "−"}${eur.format(Math.abs(r.delta_costo))} sul 2025-27</span>`);
+    return b.join("");
+  }
+
   function render() {
     const fr = filtered();
-    const anyFilter = $("q").value || $("fCat").value || $("fAnno").value || $("fCirc").value;
+    const anyFilter = focusN !== null || $("q").value || $("fCat").value || $("fAnno").value || $("fCirc").value || $("fStato").value;
+    document.querySelectorAll(".q[data-c]").forEach(b => b.classList.toggle("on", b.dataset.c === $("fCirc").value));
     $("reset").hidden = !anyFilter;
     $("count").textContent = `${fr.length} interventi · costo totale ${eur.format(sum(fr, r => r.importo_totale))}`;
     document.querySelectorAll(".bar-row").forEach(b => b.classList.toggle("on", b.dataset.cat === $("fCat").value));
@@ -209,6 +334,8 @@
           <div class="desc">${esc(r.descrizione)}</div>
           <div class="meta">Resp.: ${esc(r.rup)}${r.priorita ? ` · priorità ${r.priorita}` : ""} · ${r.cup ? `CUP <span class="mono">${esc(r.cup)}</span><button class="copy" data-copy="${esc(r.cup)}" title="Copia CUP">⧉</button>` : "senza CUP"}</div>
           <span class="chip">${esc(r.categoria)}</span>${circ ? `<span class="chip">${esc(circ)}</span>` : ""}
+          <div>${badges(r)}</div>
+          ${r.opencup ? `<div class="oc">OpenCUP: CUP del ${r.opencup.anno_decisione} · ${esc(r.opencup.localizzazione)} · finanziamento ${esc(r.opencup.copertura.toLowerCase())}${r.delta_cup ? ` · costo nel CUP ${eur.format(r.opencup.costo_cup)}` : ""}</div>` : ""}
           ${r.nota ? `<div class="warn">${esc(r.nota)}</div>` : ""}
         </td>
         <td class="num"><b>${eur.format(r.importo_totale)}</b>
@@ -220,8 +347,8 @@
     }).join("") || `<tr><td colspan="5" style="color:var(--muted)">Nessun intervento con questi filtri.</td></tr>`;
   }
 
-  ["q", "fCat", "fAnno", "fCirc"].forEach(id => $(id).addEventListener("input", render));
-  $("reset").addEventListener("click", () => { ["q", "fCat", "fAnno", "fCirc"].forEach(id => $(id).value = ""); render(); });
+  ["q", "fCat", "fAnno", "fCirc", "fStato"].forEach(id => $(id).addEventListener("input", () => { focusN = null; render(); }));
+  $("reset").addEventListener("click", () => { focusN = null; ["q", "fCat", "fAnno", "fCirc", "fStato"].forEach(id => $(id).value = ""); render(); });
   document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
     const k = th.dataset.sort;
     sortDir = sortKey === k ? -sortDir : (k === "descrizione" ? 1 : -1);
@@ -237,7 +364,9 @@
 
   const f = D.fonte;
   $("footer").innerHTML = `Fonte: ${esc(f.ente)}, <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titolo)}</a>, ${new Date(f.data).toLocaleDateString("it-IT")}.
-    Dati estratti automaticamente dal PDF: le somme per anno coincidono al centesimo con i totali ufficiali della Scheda A, ma descrizioni abbreviate e categorie
+    Confronto: <a href="${esc(D.fonte_prec.url)}" target="_blank" rel="noopener">${esc(D.fonte_prec.titolo)}</a>.
+    Schede di progetto: <a href="https://www.opencup.gov.it/" target="_blank" rel="noopener">OpenCUP</a>, consultato il ${new Date(D.opencup_consultato).toLocaleDateString("it-IT")}.
+    Dati estratti automaticamente dai PDF: le somme per anno di entrambi i programmi coincidono al centesimo con i totali ufficiali delle rispettive Schede A, ma descrizioni abbreviate e categorie
     (assegnate da noi in base alla descrizione) vanno verificate. Progetto civico indipendente, non affiliato al Comune di Verona.`;
 
   render();

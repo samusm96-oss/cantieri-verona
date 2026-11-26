@@ -8,16 +8,36 @@ Progetto indipendente, non affiliato al Comune di Verona.
 ## Struttura
 
 ```
-data/raw/scheda_d_2026_2028.md   estratto della Scheda D dal PDF ufficiale (fonte primaria)
-scripts/build_data.py            parsing, categorie, circoscrizioni e controlli dei totali
+data/raw/scheda_d_2026_2028.md   Scheda D del programma 2026-2028 (fonte primaria)
+data/raw/scheda_d_2025_2027.md   Scheda D del programma 2025-2027 (per il confronto)
+data/raw/opencup.tsv             schede OpenCUP: anno del CUP, costo, finanziamento, luogo
+scripts/build_data.py            parsing, confronti, categorie, circoscrizioni, controlli dei totali
+scripts/geocode.py               coordinate per la mappa (Nominatim, da lanciare in locale)
 data/programma_2026_2028.csv     dataset pulito (riusabile da chiunque)
-web/                             sito statico: index.html + data.json
+web/                             sito statico: index.html + data.json (+ Leaflet in vendor/)
+tests/                           pytest
 ```
 
 ```bash
 python3 scripts/build_data.py          # rigenera CSV e JSON, verifica i totali
+python3 scripts/geocode.py             # facoltativo: coordinate per la mappa (serve internet)
+python3 scripts/build_data.py          # unisce le coordinate
 python3 -m http.server 8000 -d web     # http://localhost:8000
+python3 -m pytest -q tests
 ```
+
+## Cosa calcola
+
+- **Da quando è in programma**: l'anno nel codice CUI (L + codice fiscale + anno + progressivo).
+- **Confronto con il 2025-2027**: abbinamento per CUI, oppure per CUP quando un'opera ha cambiato CUI
+  ma il CUP identifica un solo intervento (es. Torre del Mastio). Da qui costi cambiati e fondi rinviati.
+- **Fondi rinviati**: stima prudente. È la quota che il programma precedente metteva entro il 2026 e
+  che ora compare in più dal 2027 in poi; ciò che è stato speso nel 2025 sparisce dal nuovo programma
+  e non viene contato.
+- **Non più nel programma**: interventi del 2025-2027 assenti nel 2026-2028. Il programma non dice se
+  sono partiti, accorpati o abbandonati.
+- **OpenCUP**: 51 schede consultate a mano il 26/11/2026; 4 pagine non erano disponibili e 10 CUP di
+  manutenzioni generiche non sono stati consultati.
 
 ## Qualità dei dati
 
@@ -32,6 +52,8 @@ Fonte: Comune di Verona, Programma triennale dei lavori pubblici 2026/2028, 3ª 
 
 ## Prossimi passi
 
-1. Stato di avanzamento per CUP dalle banche dati nazionali (OpenCUP, monitoraggio opere pubbliche, ANAC).
-2. Storico: confronto con i programmi degli anni precedenti (opere che slittano, costi che cambiano).
-3. Mappa degli interventi.
+1. **Gara e lavori**: collegare i CUP alla banca dati dei contratti pubblici ANAC (CIG, aggiudicazioni,
+   stati di avanzamento). Il portale open data ANAC non era raggiungibile dall'ambiente di sviluppo.
+2. **Mappa**: lanciare `scripts/geocode.py` e controllare i punti; aggiungere i luoghi mancanti in `LUOGHI`.
+3. **Storico più lungo**: aggiungere i programmi 2024-2026 e 2023-2025 (stessa struttura).
+4. **Completare OpenCUP** per i CUP mancanti.

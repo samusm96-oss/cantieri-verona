@@ -22,6 +22,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "raw" / "scheda_d_2026_2028.md"
+SRC_PREV = ROOT / "data" / "raw" / "scheda_d_2025_2027.md"
+SRC_OPENCUP = ROOT / "data" / "raw" / "opencup.tsv"
+SRC_GEO = ROOT / "data" / "geo.json"            # facoltativo, prodotto da scripts/geocode.py
+SCHEDA_A_PREV = {"2025": Decimal("15749085.16"), "2026": Decimal("59373692.60"), "2027": Decimal("59942352.40")}
 OUT_CSV = ROOT / "data" / "programma_2026_2028.csv"
 OUT_JSON = ROOT / "web" / "data.json"
 
@@ -67,6 +71,21 @@ def circoscrizioni(desc: str) -> list[str]:
     return []
 
 
+# Luoghi della Circoscrizione 1 (Centro storico) riconoscibili nell'indirizzo OpenCUP
+CENTRO_STORICO = r"Piazza Br[aà]|Piazza Erbe|Corso Castelvecchio|Corso Cavour|Via Cappello|Arche Scaligere|Via Dante|Cortile del Tribunale|Mercato Vecchio|Regaste Redentore|Salita Santa Lucia"
+
+
+def circoscrizioni_opencup(loc: str) -> list[str]:
+    if not loc:
+        return []
+    m = re.findall(r"Circoscrizion[ei]\s*((?:\d\^?\s*(?:,|e)?\s*)+)", loc, re.I)
+    if m:
+        return sorted(set(re.findall(r"\d", " ".join(m))), key=int)
+    if re.search(CENTRO_STORICO, loc, re.I):
+        return ["1"]
+    return []
+
+
 def categoria(desc: str) -> str:
     for nome, pattern in CATEGORIE:
         if re.search(pattern, desc, re.I):
@@ -92,6 +111,90 @@ def parse() -> list[dict]:
             "rup": rup, "categoria": categoria(desc), "circoscrizioni": circoscrizioni(desc),
         })
     return rows
+
+
+def parse_prev() -> list[dict]:
+    out = []
+    for line in SRC_PREV.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cui, cup, desc, tot, a25, a26, a27, succ = [c.strip() for c in line.strip().strip("|").split("|")]
+        out.append({"cui": cui, "cup": "" if cup == "—" or not cup.startswith("I") else cup, "descrizione": desc,
+                    "importo_totale": num(tot), "anno_2025": num(a25), "anno_2026": num(a26),
+                    "anno_2027": num(a27), "annualita_successive": num(succ)})
+    for anno in ("2025", "2026", "2027"):
+        s_ = sum(r[f"anno_{anno}"] for r in out)
+        if s_ != SCHEDA_A_PREV[anno]:
+            raise SystemExit(f"Programma 2025-27, anno {anno}: {s_} ≠ Scheda A {SCHEDA_A_PREV[anno]}")
+    return out
+
+
+def parse_opencup() -> dict[str, dict]:
+    out = {}
+    for line in SRC_OPENCUP.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        cup, stato, anno, costo, cop, loc, titolo = line.split("\t")
+        out[cup] = {"stato": stato.title(), "anno_decisione": int(anno), "costo_cup": float(costo),
+                    "copertura": cop.title(), "localizzazione": loc, "titolo_cup": titolo}
+    return out
+
+
+def anno_cui(cui: str) -> int | None:
+    """Il CUI è L + codice fiscale (11 cifre) + anno di primo inserimento + progressivo."""
+    m = re.match(r"^[LS]\d{11}(\d{4})\d{5}$", cui)
+    return int(m.group(1)) if m else None
+
+
+def enrich(rows: list[dict], prev: list[dict], opencup: dict[str, dict]) -> list[dict]:
+    by_cui = {p["cui"]: p for p in prev}
+    cup_count: dict[str, int] = {}
+    for p in prev:
+        if p["cup"]:
+            cup_count[p["cup"]] = cup_count.get(p["cup"], 0) + 1
+    by_cup = {p["cup"]: p for p in prev if p["cup"] and cup_count[p["cup"]] == 1}
+    now_cup_count: dict[str, int] = {}
+    for r in rows:
+        if r["cup"]:
+            now_cup_count[r["cup"]] = now_cup_count.get(r["cup"], 0) + 1
+    matched = set()
+    for r in rows:
+        r["in_programma_dal"] = anno_cui(r["cui"])
+        p = by_cui.get(r["cui"])
+        if p is None and r["cup"] and now_cup_count[r["cup"]] == 1:
+            p = by_cup.get(r["cup"])          # stessa opera con nuovo CUI (es. Torre del Mastio)
+        if p:
+            matched.add(p["cui"])
+            r["prec"] = {"importo_totale": p["importo_totale"], "anno_2025": p["anno_2025"], "anno_2026": p["anno_2026"],
+                         "anno_2027": p["anno_2027"], "cui": p["cui"]}
+            r["delta_costo"] = r["importo_totale"] - p["importo_totale"]
+            # Rinvio prudente: quanto il programma precedente metteva entro il 2026 e che ora compare
+            # in più negli anni dal 2027 in poi. Un importo speso nel 2025 sparisce dal nuovo programma
+            # e quindi non viene contato come rinviato.
+            prima_entro_2026 = p["anno_2025"] + p["anno_2026"]
+            calo_2026 = prima_entro_2026 - r["anno_2026"]
+            dopo_ora = r["anno_2027"] + r["anno_2028"] + r["annualita_successive"]
+            dopo_prima = p["anno_2027"] + p["annualita_successive"]
+            r["rinvio_2026"] = max(Decimal(0), min(calo_2026, dopo_ora - dopo_prima))
+        else:
+            r["prec"] = None
+            r["delta_costo"] = None
+            r["rinvio_2026"] = Decimal(0)
+        oc = opencup.get(r["cup"])
+        r["opencup"] = oc
+        if oc and not r["circoscrizioni"]:
+            r["circoscrizioni"] = circoscrizioni_opencup(oc["localizzazione"])
+            if r["circoscrizioni"]:
+                r["circ_fonte"] = "OpenCUP"
+        elif r["circoscrizioni"]:
+            r["circ_fonte"] = "descrizione"
+        # confronto col costo dichiarato al CUP solo se il CUP identifica un solo intervento
+        if oc and now_cup_count[r["cup"]] == 1 and abs(Decimal(str(oc["costo_cup"])) - r["importo_totale"]) >= 1:
+            r["delta_cup"] = r["importo_totale"] - Decimal(str(oc["costo_cup"]))
+        r["stato_programma"] = ("nuovo nel 2026" if r["in_programma_dal"] == 2026 and not p
+                                else "già nel programma precedente" if p else "non trovato nel 2025-27")
+    usciti = [p for p in prev if p["cui"] not in matched]
+    return usciti
 
 
 def check(rows: list[dict]) -> list[str]:
@@ -120,6 +223,15 @@ def check(rows: list[dict]) -> list[str]:
 def main() -> None:
     rows = parse()
     errors = check(rows)
+    prev = parse_prev()
+    opencup = parse_opencup()
+    usciti = enrich(rows, prev, opencup)
+    geo = json.loads(SRC_GEO.read_text(encoding="utf-8")) if SRC_GEO.exists() else {}
+    for r in rows:
+        if str(r["n"]) in geo:
+            r["geo"] = geo[str(r["n"])]
+    print(f"Confronto 2025-27: {sum(1 for r in rows if r['prec'])} interventi ritrovati, {len(usciti)} non più nel programma")
+    print(f"OpenCUP: {sum(1 for r in rows if r['opencup'])} interventi con scheda")
     print(f"{len(rows)} interventi, totale € {sum(r['importo_totale'] for r in rows):,.2f}")
     if errors:
         for e in errors:
@@ -136,11 +248,22 @@ def main() -> None:
             w.writerow({**{k: r.get(k, "") for k in cols}, "circoscrizioni": " ".join(r["circoscrizioni"])})
 
     def j(v):
-        return float(v) if isinstance(v, Decimal) else v
+        if isinstance(v, Decimal):
+            return float(v)
+        if isinstance(v, dict):
+            return {k: j(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [j(x) for x in v]
+        return v
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps({
         "fonte": FONTE, "scheda_a": {k: float(v) for k, v in SCHEDA_A.items()},
+        "fonte_prec": {"titolo": "Programma triennale dei lavori pubblici 2025/2027 – 5ª variazione (Scheda D)",
+                       "url": "https://www.comune.verona.it/ocmultibinary/download/9466/201222/16/f1f082a0500bd23568cb74bb04913b9d.pdf/file/Programma%2Btriennale%2Bllpp%2B25%2B27%2B5%2Bvariazione.pdf",
+                       "scheda_a": {k: float(v) for k, v in SCHEDA_A_PREV.items()}},
+        "opencup_consultato": "2026-11-26",
         "interventi": [{k: j(v) for k, v in r.items()} for r in rows],
+        "usciti": [{k: j(v) for k, v in u.items()} for u in sorted(usciti, key=lambda u: -u["importo_totale"])],
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Scritti {OUT_CSV.relative_to(ROOT)} e {OUT_JSON.relative_to(ROOT)}")
 
