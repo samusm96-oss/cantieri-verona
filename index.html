@@ -295,7 +295,7 @@
   if (colRows.length || edif.length) {
     $("map-todo").hidden = true; $("map-box").hidden = false;
     const nOnBld = sum(edif, e => e.interventi.length);
-    $("map-note").textContent = `${nOnBld + colRows.length} interventi su ${rows.length} sulla mappa: ${nOnBld} colorando l'edificio interessato (sagome OpenStreetMap, altezze indicative), ${colRows.length} come colonne alte in proporzione al costo (15 m + 60 m per milione di euro), su una città 3D con il rilievo reale. Le opere diffuse e le piste ciclabili non hanno un punto preciso e restano solo nell'elenco.`;
+    $("map-note").textContent = `${nOnBld + colRows.length} interventi su ${rows.length} sulla mappa: ${nOnBld} colorando l'edificio interessato (sagome OpenStreetMap, altezze indicative), ${colRows.length} come colonne alte in proporzione al costo (15 m + 60 m per milione di euro), sulla città 3D del solo Comune di Verona, divisa nelle 8 circoscrizioni (tinta più scura = più euro; clicca per entrarci). Le opere diffuse e le piste ciclabili non hanno un punto preciso e restano solo nell'elenco.`;
     const load = src => new Promise((ok, ko) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => ko(new Error(src)); document.head.appendChild(el); });
     load("vendor/maplibre-gl.js").then(() => load("mappa3d.js")).then(initMap)
       .catch(err => { $("map-note").textContent = "La mappa non si è caricata: " + err.message; });
@@ -307,6 +307,8 @@
         focusN = ns; ["q", "fCat", "fAnno", "fCirc", "fStato"].forEach(id => $(id).value = "");
         render(); document.getElementById("rows").scrollIntoView({ behavior: "smooth", block: "start" });
       },
+      // clic su una circoscrizione: la mappa ci entra e l'elenco sotto si filtra
+      onCirc: p => { focusN = null; $("fCirc").value = p ? p.c : ""; render(); },
     });
     window.__map = ctl.map;
     const legend = () => {
@@ -318,6 +320,7 @@
     $("map3d").addEventListener("click", () => { $("map3d").textContent = ctl.toggle3d() ? "Vista 3D" : "Vista 2D"; });
     $("mapColor").addEventListener("change", e => { ctl.setColorMode(e.target.value); legend(); });
     $("mapLuce").addEventListener("change", e => ctl.setLuce(e.target.value));
+    $("fCirc").addEventListener("change", e => e.target.value ? ctl.circoscrizione(e.target.value) : ctl.comune());
   }
 
   // --- Filtri -----------------------------------------------------------------
