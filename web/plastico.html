@@ -109,7 +109,7 @@
   const disegni = voci.map((v, i) => {
     const g = el("g", { "data-i": i }); svg.appendChild(g);
     if (v.tipo === "edificio") {
-      v.forme = v.poligoni.map(p => { const f = el("polygon", { class: "hit", fill: v.colore, "fill-opacity": .55, stroke: v.colore, "stroke-width": 2, "stroke-linejoin": "round" }); g.appendChild(f); return [f, p.tetto]; });
+      v.forme = v.poligoni.map(p => { const f = el("polygon", { class: "hit", fill: v.colore, "fill-opacity": .3, stroke: v.colore, "stroke-width": 3, "stroke-linejoin": "round" }); g.appendChild(f); return [f, p.tetto]; });
     } else {
       v.ombra = el("circle", { fill: "rgba(0,0,0,.18)" }); g.appendChild(v.ombra);
       v.cerchio = el("circle", { class: "hit", fill: v.colore, "fill-opacity": .92, stroke: "#fff", "stroke-width": 2 }); g.appendChild(v.cerchio);
