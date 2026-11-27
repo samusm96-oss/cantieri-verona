@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il plastico del centro – cantieri del Comune di Verona</title>
+<meta name="description" content="Il centro storico di Verona disegnato come un plastico, con i cantieri del Programma triennale 2026-2028.">
+<style>
+  :root { --ink: #1d2433; --muted: #5d6778; --accent: #8c1c2b; --glass: rgba(255, 252, 246, .88);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e2d6c1; }
+  #viewer { position: absolute; inset: 0; }
+  #strati { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  #strati .hit { pointer-events: auto; cursor: pointer; }
+  .glass { background: var(--glass); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    border-radius: 16px; box-shadow: 0 8px 30px rgba(40, 30, 20, .18); }
+  .panel { position: absolute; top: 14px; left: 14px; width: min(330px, calc(100vw - 28px)); padding: 16px 18px; z-index: 3;
+    max-height: calc(100vh - 28px); overflow: auto; }
+  .panel a.back { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 600; }
+  .panel h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -.02em; line-height: 1.15; }
+  .panel p { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .panel h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 12px 0 6px; }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista button { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; width: 100%; text-align: left;
+    border: 0; background: none; font: inherit; font-size: 12.5px; padding: 6px; border-radius: 8px; cursor: pointer; color: var(--ink); }
+  .lista button:hover, .lista button.on { background: rgba(0, 0, 0, .05); }
+  .lista i { width: 10px; height: 10px; border-radius: 50%; }
+  .lista .v { color: var(--muted); white-space: nowrap; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .btn { border: 0; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; cursor: pointer; background: var(--accent); color: #fff; text-decoration: none; }
+  .btn.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+  .pop { position: absolute; z-index: 4; width: min(320px, calc(100vw - 28px)); padding: 12px 14px; font-size: 12.5px; }
+  .pop h4 { margin: 0 22px 6px 0; font-size: 13.5px; }
+  .pop ul { margin: 0; padding: 0; list-style: none; }
+  .pop li { padding: 6px 0; border-top: 1px solid rgba(0, 0, 0, .08); }
+  .pop li b { display: block; }
+  .pop .m { color: var(--muted); display: block; }
+  .pop .x { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--muted); }
+  .fase { display: inline-block; margin: 3px 0 2px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #eceff3; color: #3a4456; }
+  .fase-ok { background: #e3f2e6; color: #1d6b33; } .fase-attesa { background: #fdf0d8; color: #8a5a00; } .fase-ritardo { background: #fbe3df; color: #9b2a1a; }
+  .tip { position: absolute; z-index: 4; pointer-events: none; padding: 6px 9px; font-size: 12px; border-radius: 8px; background: rgba(255, 255, 255, .95); box-shadow: 0 4px 14px rgba(0, 0, 0, .15); max-width: 260px; }
+  .note { position: absolute; right: 14px; bottom: 14px; font-size: 11px; color: var(--muted); padding: 7px 10px; z-index: 2; max-width: 340px; }
+  .zoom { position: absolute; right: 14px; top: 14px; z-index: 2; display: flex; flex-direction: column; overflow: hidden; }
+  .zoom button { width: 36px; height: 36px; border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--ink); }
+  .zoom button + button { border-top: 1px solid rgba(0, 0, 0, .08); }
+  .wait { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .92); font: 600 13px system-ui, sans-serif; }
+  @media (max-width: 700px) { .panel p.lungo, .note { display: none; } .panel { max-height: 40vh; } }
+</style>
+</head>
+<body>
+  <div id="viewer" aria-label="Plastico del centro storico di Verona"></div>
+  <svg id="strati" aria-hidden="true"></svg>
+  <div class="wait" id="wait">Carico il plastico…</div>
+
+  <aside class="panel glass">
+    <a class="back" href="./">← Cantieri Verona</a>
+    <h1>Il plastico del centro</h1>
+    <p>Il centro storico disegnato come un plastico, con i cantieri del Programma 2026-2028: gli edifici su cui si lavora sono colorati, gli altri cantieri sono cerchi grandi quanto costano.</p>
+    <p class="lungo">Trascina per muoverti, rotella o pizzico per avvicinarti fino al singolo palazzo.</p>
+    <h2 id="titoloLista">Cantieri nel plastico</h2>
+    <ul class="lista" id="lista"></ul>
+    <div class="row">
+      <button class="btn ghost" id="tutto" type="button">Tutto il plastico</button>
+      <button class="btn ghost" id="mostra" type="button" aria-pressed="true">Nascondi cantieri</button>
+      <a class="btn ghost" href="citta.html">Mappa</a>
+    </div>
+  </aside>
+  <div class="zoom glass"><button id="zin" type="button" aria-label="Avvicina">+</button><button id="zout" type="button" aria-label="Allontana">−</button></div>
+  <div class="note glass">Plastico disegnato con Blender da dati © OpenStreetMap. Altezze dai dati OSM dove presenti, altrove stimate. Area pilota: il centro dentro e attorno all'ansa dell'Adige.</div>
+
+<script src="vendor/openseadragon.min.js"></script>
+<script>
+(async function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const [D, S] = await Promise.all([fetch("data.json").then(r => r.json()), fetch("plastico/strati.json").then(r => r.json())]);
+  const byN = new Map(D.interventi.map(r => [r.n, r]));
+  const eur = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const CAT = { "Patrimonio storico e musei": "#b3263a", "Scuole e nidi": "#e0911c", "Sport": "#1f84b4", "Verde e ambiente": "#2f9a4a",
+    "Mobilità e ciclabili": "#7051c4", "Strade, ponti e marciapiedi": "#55606e", "Edifici comunali e impianti": "#c2508f" };
+  const colore = ns => CAT[byN.get(ns[0])?.categoria] || "#55606e";
+  const tot = ns => ns.reduce((s, n) => s + (byN.get(n)?.importo_totale || 0), 0);
+
+  const viewer = OpenSeadragon({
+    id: "viewer", tileSources: "plastico/mappa.dzi", showNavigationControl: false, prefixUrl: "",
+    visibilityRatio: 0.9, constrainDuringPan: true, minZoomImageRatio: 0.9, maxZoomPixelRatio: 2.2,
+    animationTime: 0.9, springStiffness: 8, gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
+    background: "#e2d6c1", immediateRender: false, blendTime: 0.15,
+  });
+  viewer.addOnceHandler("tile-drawn", () => $("wait").remove());
+  setTimeout(() => $("wait")?.remove(), 12000);
+  $("zin").onclick = () => viewer.viewport.zoomBy(1.6); $("zout").onclick = () => viewer.viewport.zoomBy(1 / 1.6);
+  $("tutto").onclick = () => viewer.viewport.goHome();
+
+  // --- Elementi dei cantieri (in pixel dell'immagine) -------------------------------------------
+  const maxTot = Math.max(1, ...S.punti.map(p => tot(p.interventi)));
+  const voci = [
+    ...S.edifici.map(e => ({ tipo: "edificio", nome: e.nome, ns: e.interventi, colore: colore(e.interventi), poligoni: e.poligoni,
+      centro: centroide(e.poligoni.flatMap(p => p.tetto)) })),
+    ...S.punti.map(p => ({ tipo: "punto", nome: p.interventi.length > 1 ? `${p.interventi.length} interventi` : byN.get(p.interventi[0])?.descrizione, ns: p.interventi,
+      colore: colore(p.interventi), centro: p.px, r: 6 + 16 * Math.sqrt(tot(p.interventi) / maxTot) })),
+  ].sort((a, b) => tot(b.ns) - tot(a.ns));
+  function centroide(pts) { const n = pts.length; return [pts.reduce((s, p) => s + p[0], 0) / n, pts.reduce((s, p) => s + p[1], 0) / n]; }
+
+  const NS = "http://www.w3.org/2000/svg", svg = $("strati");
+  const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  let visibili = true, attivo = null;
+  const disegni = voci.map((v, i) => {
+    const g = el("g", { "data-i": i }); svg.appendChild(g);
+    if (v.tipo === "edificio") {
+      v.forme = v.poligoni.map(p => { const f = el("polygon", { class: "hit", fill: v.colore, "fill-opacity": .55, stroke: v.colore, "stroke-width": 2, "stroke-linejoin": "round" }); g.appendChild(f); return [f, p.tetto]; });
+    } else {
+      v.ombra = el("circle", { fill: "rgba(0,0,0,.18)" }); g.appendChild(v.ombra);
+      v.cerchio = el("circle", { class: "hit", fill: v.colore, "fill-opacity": .92, stroke: "#fff", "stroke-width": 2 }); g.appendChild(v.cerchio);
+    }
+    g.addEventListener("click", ev => { ev.stopPropagation(); apri(i); });
+    g.addEventListener("mousemove", ev => mostraTip(ev, v));
+    g.addEventListener("mouseleave", () => tip.remove());
+    return g;
+  });
+  const toEl = (x, y) => { const p = viewer.viewport.imageToViewerElementCoordinates(new OpenSeadragon.Point(x, y)); return [p.x, p.y]; };
+  function ridisegna() {
+    const zoomPx = viewer.viewport.viewportToImageZoom(viewer.viewport.getZoom(true));   // pixel schermo per pixel immagine
+    const k = Math.min(1.6, Math.max(0.55, Math.sqrt(zoomPx * 2.2)));
+    voci.forEach((v, i) => {
+      disegni[i].style.display = visibili ? "" : "none";
+      if (!visibili) return;
+      if (v.tipo === "edificio") v.forme.forEach(([f, pts]) => f.setAttribute("points", pts.map(p => toEl(...p).join(",")).join(" ")));
+      else {
+        const [x, y] = toEl(...v.centro), r = v.r * k;
+        v.cerchio.setAttribute("cx", x); v.cerchio.setAttribute("cy", y); v.cerchio.setAttribute("r", r);
+        v.ombra.setAttribute("cx", x + 1.5); v.ombra.setAttribute("cy", y + 2.5); v.ombra.setAttribute("r", r);
+      }
+    });
+    if (attivo !== null) posizionaPop();
+  }
+  ["animation", "update-viewport", "resize", "open"].forEach(e => viewer.addHandler(e, ridisegna));
+
+  // --- Suggerimento e scheda -------------------------------------------------------------------
+  const tip = document.createElement("div"); tip.className = "tip";
+  function mostraTip(ev, v) {
+    tip.textContent = `${v.nome} · ${eur.format(tot(v.ns))}`;
+    tip.style.left = ev.clientX + 14 + "px"; tip.style.top = ev.clientY + 12 + "px";
+    if (!tip.isConnected) document.body.appendChild(tip);
+  }
+  const pop = document.createElement("div"); pop.className = "pop glass";
+  function apri(i) {
+    attivo = i; const v = voci[i];
+    pop.replaceChildren();
+    const x = document.createElement("button"); x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "Chiudi"); x.onclick = chiudi; pop.appendChild(x);
+    const h = document.createElement("h4"); h.textContent = v.tipo === "edificio" ? v.nome : (v.ns.length > 1 ? `${v.ns.length} interventi in questo punto` : byN.get(v.ns[0])?.categoria || "Intervento");
+    pop.appendChild(h);
+    const ul = document.createElement("ul");
+    for (const n of v.ns) {
+      const r = byN.get(n); if (!r) continue;
+      const li = document.createElement("li");
+      const b = document.createElement("b"); b.textContent = r.descrizione; li.appendChild(b);
+      if (r.fase) { const f = document.createElement("span"); f.className = "fase fase-" + r.fase.livello; f.textContent = r.fase.testo; li.appendChild(f); }
+      const m = document.createElement("span"); m.className = "m"; m.textContent = `${eur.format(r.importo_totale)}${r.in_programma_dal && r.in_programma_dal < 2026 ? ` · in programma dal ${r.in_programma_dal}` : ""}`; li.appendChild(m);
+      ul.appendChild(li);
+    }
+    pop.appendChild(ul);
+    const a = document.createElement("a"); a.className = "btn"; a.href = "./?n=" + v.ns.join(",") + "#rows"; a.textContent = "Apri nella scheda"; a.style.display = "inline-block"; a.style.marginTop = "8px";
+    pop.appendChild(a);
+    document.body.appendChild(pop);
+    document.querySelectorAll("#lista button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+    posizionaPop();
+  }
+  function posizionaPop() {
+    const [x, y] = toEl(...voci[attivo].centro);
+    const w = pop.offsetWidth || 300, hh = pop.offsetHeight || 160;
+    pop.style.left = Math.min(innerWidth - w - 10, Math.max(10, x + 18)) + "px";
+    pop.style.top = Math.min(innerHeight - hh - 10, Math.max(10, y - hh / 2)) + "px";
+  }
+  function chiudi() { attivo = null; pop.remove(); document.querySelectorAll("#lista button").forEach(b => b.classList.remove("on")); }
+  viewer.addHandler("canvas-click", ev => { if (ev.quick) chiudi(); });
+
+  // --- Elenco nel pannello -----------------------------------------------------------------------
+  $("titoloLista").textContent = `${voci.length} cantieri nel plastico`;
+  $("lista").innerHTML = voci.map((v, i) => `<li><button type="button" data-i="${i}"><i style="background:${v.colore}"></i><span>${v.nome.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))}</span><span class="v">${(tot(v.ns) / 1e6).toLocaleString("it-IT", { maximumFractionDigits: 1 })} mln</span></button></li>`).join("");
+  $("lista").addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    const i = +b.dataset.i, [x, y] = voci[i].centro;
+    const vp = viewer.viewport.imageToViewportCoordinates(new OpenSeadragon.Point(x, y));
+    viewer.viewport.panTo(vp); viewer.viewport.zoomTo(viewer.viewport.imageToViewportZoom(0.9));
+    apri(i);
+  });
+  $("mostra").onclick = () => { visibili = !visibili; $("mostra").textContent = visibili ? "Nascondi cantieri" : "Mostra cantieri"; if (!visibili) chiudi(); ridisegna(); };
+})();
+</script>
+</body>
+</html>
