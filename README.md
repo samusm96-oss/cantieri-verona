@@ -56,7 +56,9 @@ Fonte: Comune di Verona, Programma triennale dei lavori pubblici 2026/2028, 3ª 
 
 1. **Gara e lavori**: collegare i CUP alla banca dati dei contratti pubblici ANAC (CIG, aggiudicazioni,
    stati di avanzamento). Il portale open data ANAC non era raggiungibile dall'ambiente di sviluppo.
-2. **Mappa**: lanciare `scripts/geocode.py` e controllare i punti; aggiungere i luoghi mancanti in `LUOGHI`.
+2. **Mappa**: 49 interventi collocati (27/11/2026). Mancano Caserma Rossani, Palazzo Erbisti, piscina
+   Castagnetti e impianto Avesani, che Nominatim non trova: si possono aggiungere a mano in
+   `data/raw/geocache.json`. Una correzione manuale è già lì: "Corso Castelvecchio" restituiva Corso Cavour.
 3. **Storico più lungo**: aggiungere i programmi 2024-2026 e 2023-2025 (stessa struttura).
 4. **Completare OpenCUP** per i CUP mancanti.
 

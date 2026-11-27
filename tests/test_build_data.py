@@ -95,3 +95,14 @@ def test_geocode_usa_cache_e_non_ripete_richieste():
             {"n": 2, "descrizione": "Arena: impianti", "opencup": None}]
     out = g.geocode(rows, lookup=fake, cache={}, pause=0)
     assert calls == ["Arena di Verona"] and set(out) == {"1", "2"}
+
+
+def test_geocode_scarta_risultati_fuori_comune():
+    rows = [{"n": 1, "descrizione": "Spogliatoi", "opencup": {"localizzazione": "Via Colombo"}}]
+    fake = lambda q: {"lat": 45.38, "lon": 11.04, "label": "Via Cristoforo Colombo, San Giovanni Lupatoto, Verona"}
+    assert g.geocode(rows, lookup=fake, cache={}, pause=0) == {}
+
+
+def test_geocode_preferisce_il_monumento_all_indirizzo():
+    r = {"descrizione": "Restauro Ponte Scaligero di Castelvecchio", "opencup": {"localizzazione": "Corso Castelvecchio"}}
+    assert g.queries_for(r) == ["Castelvecchio, Verona", "Corso Castelvecchio, Verona"]

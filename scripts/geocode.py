@@ -29,8 +29,10 @@ VERONA_VIEWBOX = "10.88,45.50,11.12,45.38"
 # Chiave: espressione regolare sulla descrizione; valore: testo da cercare.
 LUOGHI = {
     r"Arena": "Arena di Verona",
-    r"Torre del Mastio|Castelvecchio": "Castelvecchio, Verona",
+    r"Torre del Mastio": "Museo di Castelvecchio, Verona",
+    r"Castelvecchio": "Castelvecchio, Verona",
     r"Forte Procolo": "Forte Procolo, Verona",
+    r"nido Filastrocca": "Salita Santa Lucia, Verona",
     r"Arsenale|Ars District": "Arsenale, Verona",
     r"Caserma Rossani": "Caserma Rossani, Verona",
     r"Palazzo Erbisti": "Palazzo Erbisti, Verona",
@@ -41,7 +43,7 @@ LUOGHI = {
     r"Villa Are": "Villa Are, Verona",
     r"Bosco Urbano.*Chievo": "Forte Chievo, Verona",
     r"Palaforum|AGSM Forum": "Piazzale Atleti Azzurri d'Italia, Verona",
-    r"Piscina Castagnetti": "Via Colonnello Galliano, Verona",
+    r"Piscina Castagnetti": "Piscina Castagnetti, Verona",
     r"Cavalcaferrovia Strada dell'Alpo": "Strada dell'Alpo, Verona",
     r"Cavalcaferrovia Strada Ca' Brusà": "Strada Ca' Brusà, Verona",
     r"Porta Vescovo": "Porta Vescovo, Verona",
@@ -57,7 +59,7 @@ LUOGHI = {
 }
 DIFFUSO = re.compile(r"^(varie|via varie|territorio comunale|circoscrizion|muri di sostegno)", re.I)
 # Opere lineari (piste ciclabili, itinerari): un punto solo sarebbe fuorviante
-LINEARE = re.compile(r"itinerario ciclabile|collegamento ciclabile|percorso delle mura", re.I)
+LINEARE = re.compile(r"itinerario ciclabile|collegamento ciclabile|pista ciclabile|percorso delle mura|cinta magistrale", re.I)
 
 
 def pulisci(loc: str) -> str:
@@ -69,17 +71,31 @@ def pulisci(loc: str) -> str:
     return loc.strip()
 
 
-def query_for(r: dict) -> str | None:
+# Comuni confinanti: Nominatim a volte risponde con una via omonima appena fuori Verona
+FUORI_COMUNE = re.compile(r"San Giovanni Lupatoto|San Martino Buon Albergo|Villafranca|Sona\b|Bussolengo|"
+                          r"Pescantina|Negrar|Grezzana|Buttapietra|Castel d'Azzano|Lavagno|Zevio|San Pietro in Cariano", re.I)
+
+
+def queries_for(r: dict) -> list[str]:
+    """Query in ordine di affidabilità: prima il luogo noto citato nella descrizione
+    (un monumento è più preciso di un indirizzo generico), poi l'indirizzo OpenCUP."""
     if LINEARE.search(r["descrizione"]):
-        return None
+        return []
+    out = [q for pattern, q in LUOGHI.items() if re.search(pattern, r["descrizione"], re.I)][:1]
     oc = r.get("opencup") or {}
     loc = (oc.get("localizzazione") or "").strip()
     if loc and not DIFFUSO.search(loc):
-        return f"{pulisci(loc)}, Verona"
-    for pattern, q in LUOGHI.items():
-        if re.search(pattern, r["descrizione"], re.I):
-            return q
-    return None
+        out.append(f"{pulisci(loc)}, Verona")
+    return list(dict.fromkeys(out))
+
+
+def query_for(r: dict) -> str | None:
+    q = queries_for(r)
+    return q[0] if q else None
+
+
+def accettabile(hit: dict | None) -> bool:
+    return bool(hit) and not FUORI_COMUNE.search(hit.get("label", ""))
 
 
 def nominatim(q: str) -> dict | None:
@@ -97,19 +113,19 @@ def geocode(rows: list[dict], lookup=nominatim, cache: dict | None = None, pause
     cache = {} if cache is None else cache
     out = {}
     for r in rows:
-        q = query_for(r)
-        if not q:
-            continue
-        if q not in cache:
-            try:
-                cache[q] = lookup(q)
-            except Exception as e:  # rete, limiti, risposta strana: si salta e si riprova al prossimo giro
-                print(f"  ! {q}: {e}", file=sys.stderr)
-                continue
-            time.sleep(pause)
-        hit = cache[q]
-        if hit:
-            out[str(r["n"])] = {"lat": round(hit["lat"], 6), "lon": round(hit["lon"], 6), "query": q}
+        for q in queries_for(r):
+            if q not in cache:
+                try:
+                    cache[q] = lookup(q)
+                except Exception as e:  # rete, limiti, risposta strana: si salta e si riprova al prossimo giro
+                    print(f"  ! {q}: {e}", file=sys.stderr)
+                    continue
+                time.sleep(pause)
+            hit = cache[q]
+            if accettabile(hit):
+                out[str(r["n"])] = {"lat": round(hit["lat"], 6), "lon": round(hit["lon"], 6), "query": q,
+                                    "luogo": hit.get("label", "")}
+                break
     return out
 
 

@@ -1,0 +1,296 @@
+{
+ "2": {
+  "lat": 45.439021,
+  "lon": 10.994932,
+  "query": "Arena di Verona",
+  "luogo": "Arena di Verona, Piazza Bra, Cittadella, Centro storico, Verona"
+ },
+ "4": {
+  "lat": 45.439954,
+  "lon": 10.987865,
+  "query": "Museo di Castelvecchio, Verona",
+  "luogo": "Museo di Castelvecchio, 2, Corso Castelvecchio, Cittadella, Centro storico, Verona"
+ },
+ "5": {
+  "lat": 45.443188,
+  "lon": 10.998825,
+  "query": "Cortile del Tribunale, Verona",
+  "luogo": "Cortile del Tribunale, Città antica, Centro storico, Verona"
+ },
+ "6": {
+  "lat": 45.442931,
+  "lon": 10.998035,
+  "query": "Cortile del Mercato Vecchio, Verona",
+  "luogo": "Cortile del Mercato Vecchio, Città antica, Centro storico, Verona"
+ },
+ "8": {
+  "lat": 45.421783,
+  "lon": 10.96171,
+  "query": "Salita Santa Lucia, Verona",
+  "luogo": "Salita Santa Lucia, Santa Lucia, Sud-Ovest, Verona"
+ },
+ "9": {
+  "lat": 45.407543,
+  "lon": 10.985856,
+  "query": "Via Centro 207, Verona",
+  "luogo": "207, Via Centro, Borgo Roma, Sud, Verona"
+ },
+ "10": {
+  "lat": 45.40599,
+  "lon": 10.997224,
+  "query": "Via Teodolinda 3, Verona",
+  "luogo": "3, Via di Teodolinda, Borgo Roma, Sud, Palazzina, Verona"
+ },
+ "11": {
+  "lat": 45.450057,
+  "lon": 10.969204,
+  "query": "Via Emo 3, Verona",
+  "luogo": "Via Angelo Emo, Saval, Ovest, Verona"
+ },
+ "13": {
+  "lat": 45.45095,
+  "lon": 10.975204,
+  "query": "Forte Procolo, Verona",
+  "luogo": "Forte San Procolo, Via Francesco da Levanto, Ovest, Verona"
+ },
+ "16": {
+  "lat": 45.43764,
+  "lon": 10.960625,
+  "query": "Via Sogare, Verona",
+  "luogo": "Via Sogare, Borgo Milano, Ovest, Verona"
+ },
+ "17": {
+  "lat": 45.43658,
+  "lon": 10.96404,
+  "query": "Piazzale Atleti Azzurri d'Italia, Verona",
+  "luogo": "Piazzale Atleti Azzurri d'Italia, Borgo Milano, Ovest, Verona"
+ },
+ "18": {
+  "lat": 45.446228,
+  "lon": 11.02493,
+  "query": "Via Montorio, Verona",
+  "luogo": "Via Montorio, Borgo Venezia, Est, San Felice Extra, Verona"
+ },
+ "25": {
+  "lat": 45.435328,
+  "lon": 10.98008,
+  "query": "Porta Palio, Verona",
+  "luogo": "Porta Palio, Viale Luciano Dal Cero, San Zeno, Centro storico, Verona"
+ },
+ "27": {
+  "lat": 45.439021,
+  "lon": 10.994932,
+  "query": "Arena di Verona",
+  "luogo": "Arena di Verona, Piazza Bra, Cittadella, Centro storico, Verona"
+ },
+ "28": {
+  "lat": 45.463807,
+  "lon": 10.938818,
+  "query": "Via Boscomantico, Verona",
+  "luogo": "Via Boscomantico, Bionde, Ovest, Parona, Verona"
+ },
+ "31": {
+  "lat": 45.426641,
+  "lon": 11.048996,
+  "query": "Via Campagnole, Verona",
+  "luogo": "Via Campagnole, Molini, Sud-Est, Verona"
+ },
+ "33": {
+  "lat": 45.43764,
+  "lon": 10.960625,
+  "query": "Via Sogare, Verona",
+  "luogo": "Via Sogare, Borgo Milano, Ovest, Verona"
+ },
+ "34": {
+  "lat": 45.428924,
+  "lon": 10.958952,
+  "query": "Via Albere, Verona",
+  "luogo": "Via Albere, San Massimo, Ovest, Verona"
+ },
+ "35": {
+  "lat": 45.439596,
+  "lon": 11.014674,
+  "query": "Porta Vescovo, Verona",
+  "luogo": "Porta Vescovo, Salita Santo Sepolcro, Veronetta, Centro storico, Verona"
+ },
+ "36": {
+  "lat": 45.443059,
+  "lon": 10.998407,
+  "query": "Via Dante, Verona",
+  "luogo": "Via Dante Alighieri, Città antica, Centro storico, Verona"
+ },
+ "37": {
+  "lat": 45.45322,
+  "lon": 11.002039,
+  "query": "Via Valdonega, Verona",
+  "luogo": "Via Valdonega, Valdonega, Nord-Ovest, Poiano, Verona"
+ },
+ "42": {
+  "lat": 45.437921,
+  "lon": 10.993731,
+  "query": "Palazzo Barbieri, Verona",
+  "luogo": "Palazzo Barbieri, Largo Divisione Pasubio, Cittadella, Centro storico, Verona"
+ },
+ "44": {
+  "lat": 45.441923,
+  "lon": 10.998371,
+  "query": "Via Cappello, Verona",
+  "luogo": "Via Cappello, Città antica, Centro storico, Verona"
+ },
+ "45": {
+  "lat": 45.439597,
+  "lon": 10.987395,
+  "query": "Castelvecchio, Verona",
+  "luogo": "Castelvecchio, Corso Cavour, Cittadella, Centro storico, Verona"
+ },
+ "46": {
+  "lat": 45.439597,
+  "lon": 10.987395,
+  "query": "Castelvecchio, Verona",
+  "luogo": "Castelvecchio, Corso Cavour, Cittadella, Centro storico, Verona"
+ },
+ "47": {
+  "lat": 45.44352,
+  "lon": 10.999277,
+  "query": "Via Arche Scaligere, Verona",
+  "luogo": "Via Arche Scaligere, Città antica, Centro storico, Verona"
+ },
+ "48": {
+  "lat": 45.404561,
+  "lon": 10.954712,
+  "query": "Strada dell'Alpo, Verona",
+  "luogo": "Strada dell'Alpo, Monsuà, Sud-Ovest, Madonna di Dossobuono, Verona"
+ },
+ "54": {
+  "lat": 45.427527,
+  "lon": 11.05218,
+  "query": "Via Gran Sasso, Verona",
+  "luogo": "Via Gran Sasso, Molini, Sud-Est, Verona"
+ },
+ "59": {
+  "lat": 45.460035,
+  "lon": 10.937693,
+  "query": "Forte Chievo, Verona",
+  "luogo": "Forte Chievo, Via Turbina, Bionde, Ovest, Parona, Verona"
+ },
+ "61": {
+  "lat": 45.454244,
+  "lon": 10.966022,
+  "query": "Via Marin Faliero, Verona",
+  "luogo": "Via Marin Faliero, Saval, Ovest, Quinzano, Verona"
+ },
+ "64": {
+  "lat": 45.43658,
+  "lon": 10.96404,
+  "query": "Piazzale Atleti Azzurri d'Italia, Verona",
+  "luogo": "Piazzale Atleti Azzurri d'Italia, Borgo Milano, Ovest, Verona"
+ },
+ "65": {
+  "lat": 45.451369,
+  "lon": 10.95954,
+  "query": "Via Taormina, Verona",
+  "luogo": "Via Taormina, Borgo Nuovo, Ovest, Verona"
+ },
+ "66": {
+  "lat": 45.442606,
+  "lon": 10.988812,
+  "query": "Arsenale, Verona",
+  "luogo": "Arsenale, Via Alfredo Cappellini, Borgo Trento, Nord-Ovest, Verona"
+ },
+ "67": {
+  "lat": 45.442606,
+  "lon": 10.988812,
+  "query": "Arsenale, Verona",
+  "luogo": "Arsenale, Via Alfredo Cappellini, Borgo Trento, Nord-Ovest, Verona"
+ },
+ "68": {
+  "lat": 45.458171,
+  "lon": 11.063589,
+  "query": "Montorio, Verona",
+  "luogo": "Montorio, Verona, Veneto, 37141"
+ },
+ "75": {
+  "lat": 45.445367,
+  "lon": 11.036937,
+  "query": "Via Montelungo, Verona",
+  "luogo": "Via Montelungo, Borgo Trieste, Est, San Felice Extra, Verona"
+ },
+ "79": {
+  "lat": 45.437974,
+  "lon": 10.974502,
+  "query": "Via Camuzzoni, Verona",
+  "luogo": "Via Giulio Camuzzoni, Borgo Milano, Ovest, Verona"
+ },
+ "81": {
+  "lat": 45.432634,
+  "lon": 11.010485,
+  "query": "via Ligabò, Verona",
+  "luogo": "Via Luciano Ligabò, Porto San Pancrazio, Sud-Est, Verona"
+ },
+ "86": {
+  "lat": 45.45095,
+  "lon": 10.975204,
+  "query": "Forte Procolo, Verona",
+  "luogo": "Forte San Procolo, Via Francesco da Levanto, Ovest, Verona"
+ },
+ "87": {
+  "lat": 45.442606,
+  "lon": 10.988812,
+  "query": "Arsenale, Verona",
+  "luogo": "Arsenale, Via Alfredo Cappellini, Borgo Trento, Nord-Ovest, Verona"
+ },
+ "96": {
+  "lat": 45.459079,
+  "lon": 11.065625,
+  "query": "Via Lanificio, Montorio, Verona",
+  "luogo": "Via Lanificio, Nord-Est, Montorio, Verona"
+ },
+ "97": {
+  "lat": 45.471485,
+  "lon": 11.015498,
+  "query": "Poiano, Verona",
+  "luogo": "Poiano, Verona, Veneto, 37142"
+ },
+ "98": {
+  "lat": 45.473348,
+  "lon": 10.950288,
+  "query": "Lungadige Attiraglio, Verona",
+  "luogo": "Lungadige Attiraglio, Santa Cristina, Nord-Ovest, Parona, Verona"
+ },
+ "99": {
+  "lat": 45.446228,
+  "lon": 11.02493,
+  "query": "Via Montorio, Verona",
+  "luogo": "Via Montorio, Borgo Venezia, Est, San Felice Extra, Verona"
+ },
+ "103": {
+  "lat": 45.462963,
+  "lon": 11.00752,
+  "query": "Villa Are, Verona",
+  "luogo": "Villa Are, Via Torricelle, Valdonega, Nord-Ovest, Poiano, Verona"
+ },
+ "105": {
+  "lat": 45.447684,
+  "lon": 11.00101,
+  "query": "Regaste Redentore, Verona",
+  "luogo": "Regaste Redentore, Città antica, Centro storico, Verona"
+ },
+ "124": {
+  "lat": 45.442787,
+  "lon": 10.997013,
+  "query": "Piazza Erbe, Verona",
+  "luogo": "Piazza Erbe, Via Pellicciai, Città antica, Centro storico, Verona"
+ },
+ "126": {
+  "lat": 45.437921,
+  "lon": 10.993731,
+  "query": "Palazzo Barbieri, Verona",
+  "luogo": "Palazzo Barbieri, Largo Divisione Pasubio, Cittadella, Centro storico, Verona"
+ },
+ "128": {
+  "lat": 45.389414,
+  "lon": 10.953969,
+  "query": "Strada Ca' Brusà, Verona",
+  "luogo": "Strada La Rizza, Strada di Ca' Brusà, Terminon dell'Olmo, Sud, Madonna di Dossobuono, Verona"
+ }
+}
