@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verona in 3D – i cantieri del Comune</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<style>
+  :root { --ink: #1d2433; --muted: #5d6778; --accent: #8c1c2b; --glass: rgba(255, 255, 255, .86);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #eef2f6; }
+  #map { position: absolute; inset: 0; }
+  .glass { background: var(--glass); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border-radius: 16px; box-shadow: 0 8px 30px rgba(20, 30, 50, .16); }
+  .panel { position: absolute; top: 14px; left: 14px; width: min(340px, calc(100vw - 28px)); padding: 16px 18px; z-index: 2; }
+  .panel a.back { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 600; }
+  .panel h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -.02em; line-height: 1.15; }
+  .panel p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .seg { display: inline-flex; background: rgba(0, 0, 0, .06); border-radius: 9px; padding: 2px; }
+  .seg button { border: 0; background: none; font: inherit; font-size: 12.5px; padding: 6px 10px; border-radius: 7px; cursor: pointer; color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); font-weight: 600; }
+  .btn { border: 0; font: inherit; font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 10px; cursor: pointer; background: var(--accent); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 4px; }
+  .stats div { background: rgba(255, 255, 255, .7); border-radius: 10px; padding: 8px 10px; }
+  .stats b { display: block; font-size: 17px; letter-spacing: -.01em; }
+  .stats span { font-size: 11px; color: var(--muted); }
+  .legend { position: absolute; left: 14px; bottom: 26px; padding: 10px 12px; font-size: 11.5px; color: var(--muted); max-width: min(520px, calc(100vw - 28px)); z-index: 2; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .caption { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); padding: 12px 18px; z-index: 3; text-align: center; min-width: 260px; max-width: min(560px, calc(100vw - 28px)); }
+  .caption small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  .caption b { display: block; font-size: 16px; margin: 3px 0; }
+  .caption span { font-size: 13px; color: var(--muted); }
+  .note { position: absolute; right: 14px; bottom: 26px; font-size: 11px; color: var(--muted); padding: 6px 10px; z-index: 2; max-width: 300px; }
+  .maplibregl-popup-content { font-family: inherit; font-size: 12.5px; padding: 12px 14px; border-radius: 12px; }
+  .pop h4 { margin: 0 0 6px; font-size: 13px; }
+  .pop ul { margin: 0; padding: 0; list-style: none; }
+  .pop li { padding: 5px 0; border-top: 1px solid #eee; }
+  .pop li b { display: block; }
+  .pop .m { color: var(--muted); }
+  .pop button { margin-top: 8px; font: inherit; font-size: 12px; border: 0; background: var(--accent); color: #fff; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) {
+    .panel { padding: 12px 14px; }
+    .panel p, .stats { display: none; }
+    .legend { display: none; }
+    .note { display: none; }
+    .caption { bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div id="map" aria-label="Verona in 3D con i cantieri del Comune"></div>
+
+  <aside class="panel glass">
+    <a class="back" href="./">← Cantieri Verona</a>
+    <h1>Verona in 3D</h1>
+    <p>Le opere del Programma triennale 2026-2028 sulla città: edifici colorati dove il cantiere riguarda un edificio, colonne alte quanto il costo per gli altri. Clicca per i dettagli.</p>
+    <div class="stats" id="stats"></div>
+    <div class="row">
+      <span class="seg" id="segColor" role="group" aria-label="Colori">
+        <button type="button" data-v="cat" aria-pressed="true">Tipo di opera</button>
+        <button type="button" data-v="rinvio" aria-pressed="false">Fondi rinviati</button>
+      </span>
+    </div>
+    <div class="row">
+      <span class="seg" id="segLuce" role="group" aria-label="Luce">
+        <button type="button" data-v="mattina" aria-pressed="false">Mattina</button>
+        <button type="button" data-v="giorno" aria-pressed="true">Mezzogiorno</button>
+        <button type="button" data-v="tramonto" aria-pressed="false">Tramonto</button>
+      </span>
+    </div>
+    <div class="row">
+      <button class="btn" id="tour" type="button">▶ Tour dei cantieri</button>
+      <button class="btn ghost" id="vista" type="button">Vista 2D</button>
+    </div>
+  </aside>
+
+  <div class="caption glass" id="caption" hidden aria-live="polite"><small id="capStep"></small><b id="capTitle"></b><span id="capSub"></span></div>
+  <div class="legend glass" id="legend"></div>
+  <div class="note glass">Città: © OpenStreetMap, OpenFreeMap. Rilievo: Terrain Tiles. Altezze degli edifici colorati indicative.</div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="mappa3d.js"></script>
+<script>
+(async function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const D = await fetch("data.json").then(r => r.json());
+  const eur = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const mln = v => (v / 1e6).toLocaleString("it-IT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " mln €";
+  const onMap = D.interventi.filter(r => r.geo || r.edificio);
+  $("stats").innerHTML = `<div><b>${onMap.length}</b><span>interventi sulla mappa su ${D.interventi.length}</span></div>
+    <div><b>${mln(onMap.reduce((s, r) => s + r.importo_totale, 0))}</b><span>il loro costo complessivo</span></div>`;
+
+  const ctl = await CantieriMappa.create($("map"), D, {
+    fullscreen: false, zoom: matchMedia("(max-width: 600px)").matches ? 13 : 14.4,
+    onList: ns => { location.href = "./?n=" + ns.join(",") + "#rows"; }, listLabel: "Apri nella scheda",
+    onTour: s => {
+      $("caption").hidden = !s;
+      $("tour").textContent = s ? "■ Ferma il tour" : "▶ Tour dei cantieri";
+      if (!s) return;
+      $("capStep").textContent = `Tappa ${s.i + 1} di ${s.of}`;
+      $("capTitle").textContent = s.titolo;
+      $("capSub").textContent = `${s.ns.length > 1 ? s.ns.length + " interventi · " : ""}${eur.format(s.tot)}`;
+    },
+  });
+  window.__map = ctl.map;
+
+  const legend = m => { $("legend").innerHTML = ctl.legend(m).map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join(""); };
+  legend("cat");
+  const seg = (id, fn) => $(id).addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    fn(b.dataset.v);
+  });
+  seg("segColor", v => { ctl.setColorMode(v); legend(v); });
+  seg("segLuce", v => ctl.setLuce(v));
+  $("tour").addEventListener("click", () => ctl.tour(10));
+  $("vista").textContent = ctl.map.getPitch() < 5 ? "Vista 3D" : "Vista 2D";
+  $("vista").addEventListener("click", () => { $("vista").textContent = ctl.toggle3d() ? "Vista 3D" : "Vista 2D"; });
+})();
+</script>
+</body>
+</html>

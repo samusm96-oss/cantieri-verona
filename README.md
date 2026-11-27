@@ -53,10 +53,18 @@ python3 -m pytest -q tests
 
 Fonte: Comune di Verona, Programma triennale dei lavori pubblici 2026/2028, 3ª variazione (16/06/2026).
 
-## Mappa 3D
+## Città in 3D
 
-MapLibre GL con lo sfondo di [OpenFreeMap](https://openfreemap.org) (stile Positron), che include gli
-edifici di OpenStreetMap con la loro altezza: inclinando la mappa la città appare in 3D.
+`web/mappa3d.js` costruisce la città in 3D con soli dati aperti, senza chiavi né account, ed è usato
+sia dalla mappa nella pagina principale sia da `citta.html` (a tutto schermo, con il tour dei cantieri).
+
+- **Base**: stile Liberty di [OpenFreeMap](https://openfreemap.org) su dati OpenStreetMap, ridipinto con
+  una tavolozza chiara e calda; edifici OSM estrusi alla loro altezza, colorati dal chiaro allo scuro
+  con l'altezza; boschi in volume.
+- **Rilievo**: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) su AWS (formato Terrarium),
+  con ombreggiatura del terreno ed esagerazione verticale 1,35 (Torricelle, colline, valle dell'Adige).
+- **Cielo e luce**: tre luci del giorno (mattina, mezzogiorno, tramonto) con foschia all'orizzonte.
+- **Tour**: volo tra i 10 cantieri più costosi con rotazione attorno a ciascuno; si ferma toccando la mappa.
 
 - **Edifici evidenziati**: quando un intervento riguarda un edificio preciso (Arena, Castelvecchio,
   Palazzo Barbieri, Arsenale, Teatro Romano, Forte San Procolo, Torre del Gardello, Arca di Mastino II)
