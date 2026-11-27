@@ -121,3 +121,19 @@ def test_edifici_evidenziati_coerenti():
                 assert all(10.9 < x < 11.1 and 45.3 < y < 45.5 for x, y in anello)
         for n in e["interventi"]:
             assert righe[n]["edificio"] == e["chiave"]
+
+
+def test_circoscrizioni_coprono_il_comune():
+    rows = b.parse()
+    b.enrich(rows, b.parse_prev(), b.parse_opencup())
+    t = b.territorio(rows)
+    cs = t["circoscrizioni"]["features"]
+    assert [f["properties"]["c"] for f in cs] == [str(i) for i in range(1, 9)]
+    for f in cs:
+        ring = f["geometry"]["coordinates"][0]
+        assert ring[0] == ring[-1] and len(ring) > 20
+        x, y = f["properties"]["etichetta"]
+        assert 10.85 < x < 11.15 and 45.33 < y < 45.56
+    # ogni intervento con circoscrizioni precise è contato in ognuna delle sue
+    attese = sum(len([c for c in r["circoscrizioni"] if c != "tutte"]) for r in rows)
+    assert sum(f["properties"]["interventi"] for f in cs) == attese

@@ -27,7 +27,10 @@ SRC_OPENCUP = ROOT / "data" / "raw" / "opencup.tsv"
 SRC_GEO = ROOT / "data" / "geo.json"            # facoltativo, prodotto da scripts/geocode.py
 SRC_EDIFICI = ROOT / "data" / "raw" / "edifici_osm.json"   # sagome OSM degli edifici interessati
 SCHEDA_A_PREV = {"2025": Decimal("15749085.16"), "2026": Decimal("59373692.60"), "2027": Decimal("59942352.40")}
+SRC_CIRC = ROOT / "data" / "raw" / "circoscrizioni_osm.json"   # confini delle 8 circoscrizioni (OSM)
+SRC_COMUNE = ROOT / "data" / "raw" / "comune_istat.json"       # confine del Comune (ISTAT)
 OUT_CSV = ROOT / "data" / "programma_2026_2028.csv"
+OUT_TERR = ROOT / "web" / "territorio.json"
 OUT_JSON = ROOT / "web" / "data.json"
 
 # Totali ufficiali dalla Scheda A del programma (3ª variazione, 16/06/2026)
@@ -221,6 +224,31 @@ def check(rows: list[dict]) -> list[str]:
     return errors
 
 
+def territorio(rows: list[dict]) -> dict:
+    """Confine del Comune e le 8 circoscrizioni, con quanti interventi e quanti euro le riguardano.
+
+    Un intervento che tocca più circoscrizioni conta in ognuna; quelli «diffusi su tutta la città»
+    sono tenuti a parte (chiave "tutte")."""
+    raw = json.loads(SRC_CIRC.read_text(encoding="utf-8"))["circoscrizioni"]
+    feats = []
+    for c in sorted(raw, key=lambda c: int(c["c"])):
+        p = c["p"]
+        ring = [[round(10.8 + p[i] / 1e5, 5), round(45.3 + p[i + 1] / 1e5, 5)] for i in range(0, len(p), 2)]
+        if ring[0] != ring[-1]:
+            raise SystemExit(f"circoscrizione {c['c']}: anello non chiuso")
+        rs = [r for r in rows if c["c"] in r["circoscrizioni"]]
+        feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [ring]},
+                      "properties": {"c": c["c"], "nome": c["n"], "etichetta": c["l"], "interventi": len(rs),
+                                     "importo": float(sum((r["importo_totale"] for r in rs), Decimal(0))),
+                                     "ns": [r["n"] for r in rs]}})
+    tutte = [r for r in rows if "tutte" in r["circoscrizioni"]]
+    comune = json.loads(SRC_COMUNE.read_text(encoding="utf-8"))["anello"]
+    return {"fonte": "Circoscrizioni: © OpenStreetMap (ODbL). Confine comunale: ISTAT, via openpolis/geojson-italy (CC BY).",
+            "comune": {"type": "Polygon", "coordinates": [comune]},
+            "circoscrizioni": {"type": "FeatureCollection", "features": feats},
+            "tutte": {"interventi": len(tutte), "importo": float(sum((r["importo_totale"] for r in tutte), Decimal(0)))}}
+
+
 def main() -> None:
     rows = parse()
     errors = check(rows)
@@ -278,7 +306,9 @@ def main() -> None:
         "usciti": [{k: j(v) for k, v in u.items()} for u in sorted(usciti, key=lambda u: -u["importo_totale"])],
         "edifici": edifici,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Scritti {OUT_CSV.relative_to(ROOT)} e {OUT_JSON.relative_to(ROOT)}")
+    terr = territorio(rows)
+    OUT_TERR.write_text(json.dumps(terr, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Scritti {OUT_CSV.relative_to(ROOT)}, {OUT_JSON.relative_to(ROOT)} e {OUT_TERR.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

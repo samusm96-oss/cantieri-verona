@@ -3,7 +3,7 @@
  * Solo dati aperti, nessuna chiave:
  *   - mappa di base e edifici: OpenFreeMap (stile Liberty, ridipinto) su dati OpenStreetMap
  *   - rilievo: Mapterhorn (formato Terrarium, da modelli del terreno aperti)
- *   - confine della provincia: ISTAT, via openpolis/geojson-italy
+ *   - confine del Comune: ISTAT (via openpolis/geojson-italy); circoscrizioni: OpenStreetMap
  *   - cantieri: data.json di questo progetto (sagome OSM + colonne)
  *
  * Uso:  CantieriMappa.create(elemento, dati, opzioni) → Promise<controller>
@@ -14,7 +14,7 @@
   const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
   const DEM_TILES = "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp";
   const DEM_ATTR = '<a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Rilievo: © Mapterhorn</a>';
-  const PROV_URL = "provincia.geojson";
+  const TERR_URL = "territorio.json";
   const FONT = ["Noto Sans Bold"];
 
   const CAT_COLORS = {
@@ -51,7 +51,7 @@
 
   const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
 
-  // Riquadro della provincia (aggiornato da provincia.geojson): serve a non scaricare nulla fuori
+  // Riquadro del Comune (da territorio.json): serve a non scaricare nulla fuori
   const bboxOf = ring => ring.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [180, 90, -180, -90]);
   const pad = (b, dx, dy) => [b[0] - dx, b[1] - dy, b[2] + dx, b[3] + dy];
 
@@ -69,8 +69,8 @@
       else if (/^waterway_(river|other)$/.test(l.id)) l.paint = { ...l.paint, "line-color": PALETTE.water };
     }
     delete style.sources.ne2_shaded;
-    const b = prov ? pad(bboxOf(prov.coordinates[0]), 0.03, 0.02) : null;
-    // Tile della città solo dentro il riquadro della provincia: niente download per il resto d'Italia
+    const b = prov ? pad(bboxOf(prov.coordinates[0]), 0.02, 0.015) : null;
+    // Tile della città solo dentro il riquadro del Comune: niente download per il resto d'Italia
     if (tilejson && style.sources.openmaptiles) {
       style.sources.openmaptiles = { type: "vector", tiles: tilejson.tiles, minzoom: tilejson.minzoom ?? 0, maxzoom: tilejson.maxzoom ?? 14,
         attribution: style.sources.openmaptiles.attribution || tilejson.attribution, ...(b && { bounds: b }) };
@@ -82,7 +82,7 @@
       id: "ombreggiatura", type: "hillshade", source: "dem",
       paint: { "hillshade-exaggeration": 0.38, "hillshade-shadow-color": "#5b5143", "hillshade-highlight-color": "#ffffff", "hillshade-accent-color": "#8a7d68" },
     });
-    // Nomi di strade e paesi solo dentro la provincia
+    // Nomi di strade e quartieri solo dentro il Comune
     if (prov) {
       for (const l of style.layers) {
         if (l.type !== "symbol" || l.source !== "openmaptiles") continue;
@@ -149,10 +149,11 @@
     const data = buildData(D, mode);
 
     // Stile, indice delle tile e confine della provincia: tutto in parallelo
-    const [base, prov] = await Promise.all([
+    const [base, terr] = await Promise.all([
       getJSON(STYLE_URL, 7000).then(async st => [st, await getJSON(st.sources.openmaptiles.url, 5000).catch(() => null)]).catch(() => [null, null]),
-      getJSON(opts.provinciaUrl || PROV_URL, 5000).then(fc => fc.features[0].geometry).catch(() => null),
+      getJSON(opts.territorioUrl || TERR_URL, 5000).catch(() => null),
     ]);
+    const prov = terr?.comune || null;   // il Comune: unica area mostrata
     const style = base[0] ? restyle(base[0], base[1], prov) : fallbackStyle();
     const hasBase = !!style.sources.openmaptiles;
 
@@ -178,15 +179,39 @@
       style.terrain = { source: "dem", exaggeration: 1.35 };
     }
     if (prov) {
-      // Fuori provincia: velo chiaro; sul confine una linea
-      style.sources.provincia = { type: "geojson", data: { type: "Feature", properties: {}, geometry: prov } };
+      // Fuori dal Comune: velo chiaro; sul confine una linea
+      style.sources.comune = { type: "geojson", data: { type: "Feature", properties: {}, geometry: prov } };
       style.sources.fuori = { type: "geojson", data: { type: "Feature", properties: {},
         geometry: { type: "Polygon", coordinates: [[[0, 38], [24, 38], [24, 52], [0, 52], [0, 38]], prov.coordinates[0]] } } };
-      insert(
-        { id: "fuori-provincia", type: "fill", source: "fuori", paint: { "fill-color": "#e9e4dc", "fill-opacity": 0.9 } },
-        { id: "confine-alone", type: "line", source: "provincia", paint: { "line-color": "#ffffff", "line-width": 6, "line-opacity": 0.8 } },
-        { id: "confine", type: "line", source: "provincia", paint: { "line-color": "#8c2f3c", "line-width": 2, "line-dasharray": [3, 1.5] } },
-      );
+      insert({ id: "fuori-comune", type: "fill", source: "fuori", paint: { "fill-color": "#ebe6de", "fill-opacity": 0.93 } });
+    }
+    if (terr?.circoscrizioni) {
+      // Le 8 circoscrizioni: tinta per spesa (visibile da lontano, sparisce avvicinandosi),
+      // confini sempre, nome e totali al centro di ciascuna
+      const feats = terr.circoscrizioni.features;
+      const maxImp = Math.max(...feats.map(f => f.properties.importo));
+      style.sources.circ = { type: "geojson", data: terr.circoscrizioni, promoteId: "c" };
+      style.sources["circ-etichette"] = { type: "geojson", data: { type: "FeatureCollection", features: feats.map(f => ({
+        type: "Feature", geometry: { type: "Point", coordinates: f.properties.etichetta },
+        properties: { c: f.properties.c, titolo: `${f.properties.c} · ${f.properties.nome}`,
+          sotto: `${f.properties.interventi} interventi · ${(f.properties.importo / 1e6).toLocaleString("it-IT", { maximumFractionDigits: 1 })} mln €` } })) } };
+      const sel = ["boolean", ["feature-state", "sel"], false], hov = ["boolean", ["feature-state", "hover"], false];
+      insert({
+        id: "circ-tinta", type: "fill", source: "circ",
+        paint: {
+          "fill-color": ["interpolate", ["linear"], ["get", "importo"], 0, "#f3e3c3", maxImp, "#c8553d"],
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["case", sel, 0.55, hov, 0.5, 0.38], 13.6, ["case", sel, 0.18, 0.06], 14.6, 0],
+        },
+      }, {
+        id: "circ-alone", type: "line", source: "circ",
+        paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 3, 15, 6] },
+      }, {
+        id: "circ-confine", type: "line", source: "circ",
+        paint: { "line-color": ["case", sel, "#8c1c2b", "#6b5d4f"], "line-opacity": ["case", sel, 1, 0.75],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 11, ["case", sel, 2.6, 1.2], 15, ["case", sel, 4, 2]] },
+      });
+      if (prov) insert({ id: "confine-comune", type: "line", source: "comune",
+        paint: { "line-color": "#8c1c2b", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 2.2, 15, 3.5] } });
     }
     style.sky = LUCI[luce].sky;
     style.light = LUCI[luce].light;
@@ -201,13 +226,20 @@
       style.layers.push({ id: "etichette", type: "symbol", source: "labels", minzoom: 14.5,
         layout: { "text-field": ["get", "nome"], "text-font": FONT, "text-size": 12, "text-offset": [0, -1.2], "text-anchor": "bottom", "text-max-width": 9 },
         paint: { "text-color": "#2a2f3a", "text-halo-color": "#ffffff", "text-halo-width": 1.6 } });
+      if (terr?.circoscrizioni) style.layers.push({ id: "circ-nomi", type: "symbol", source: "circ-etichette", maxzoom: 14.3,
+        layout: { "text-field": ["format", ["get", "titolo"], { "font-scale": 1.05, "text-font": ["literal", FONT] }, "\n", {}, ["get", "sotto"], { "font-scale": 0.82, "text-font": ["literal", ["Noto Sans Regular"]] }],
+          "text-font": FONT, "text-size": ["interpolate", ["linear"], ["zoom"], 11, 12.5, 14, 15], "text-max-width": 14, "text-allow-overlap": true, "text-line-height": 1.25 },
+        paint: { "text-color": "#2a1f1a", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 2,
+          "text-opacity": ["interpolate", ["linear"], ["zoom"], 13.8, 1, 14.3, 0] } });
     }
 
     const provBox = prov ? bboxOf(prov.coordinates[0]) : null;
+    const startBox = provBox && !opts.center ? { bounds: [[provBox[0], provBox[1]], [provBox[2], provBox[3]]],
+      fitBoundsOptions: { padding: opts.padding || (narrow ? 12 : { top: 30, bottom: 30, left: opts.panelWidth || 30, right: 30 }) } } : null;
     const map = new maplibregl.Map({
-      container, style, center: opts.center || [10.9935, 45.4405], zoom: opts.zoom ?? (narrow ? 12.6 : 14.2),
-      pitch: opts.pitch ?? (narrow ? 0 : 58), bearing: opts.bearing ?? -20, maxPitch: 72,
-      minZoom: 8.3, ...(provBox && { maxBounds: [[provBox[0] - 0.3, provBox[1] - 0.22], [provBox[2] + 0.3, provBox[3] + 0.22]] }),
+      container, style, center: opts.center || [10.9935, 45.4405], zoom: opts.zoom ?? (narrow ? 12.6 : 14.2), ...startBox,
+      pitch: opts.pitch ?? (narrow ? 0 : 40), bearing: opts.bearing ?? 0, maxPitch: 72,
+      minZoom: 10, ...(provBox && { maxBounds: [[provBox[0] - 0.12, provBox[1] - 0.08], [provBox[2] + 0.12, provBox[3] + 0.08]] }),
       attributionControl: { compact: true }, canvasContextAttributes: { antialias: true },
       fadeDuration: 150,
     });
@@ -256,6 +288,49 @@
       map.on("mouseleave", id, () => map.getCanvas().style.cursor = "");
     }
 
+    // --- Circoscrizioni: passaggio del mouse e clic per entrarci ----------------------
+    const circFeat = c => terr?.circoscrizioni?.features.find(f => f.properties.c === String(c));
+    let hoverC = null, selC = null;
+    function boxOf(f) { return bboxOf(f.geometry.coordinates[0]); }
+    function selectCirc(c, fly = true) {
+      if (selC) map.setFeatureState({ source: "circ", id: selC }, { sel: false });
+      selC = c ? String(c) : null;
+      if (selC) map.setFeatureState({ source: "circ", id: selC }, { sel: true });
+      const f = selC && circFeat(selC);
+      if (f && fly) {
+        stopTour();
+        const b = boxOf(f);
+        map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: opts.padding || (narrow ? 20 : { top: 60, bottom: 60, left: (opts.panelWidth || 40) + 20, right: 60 }),
+          pitch: 50, bearing: map.getBearing(), duration: 1800, maxZoom: 15.2 });
+      }
+      opts.onCirc?.(f ? f.properties : null);
+    }
+    if (terr?.circoscrizioni) {
+      map.on("mousemove", "circ-tinta", e => {
+        const c = e.features[0]?.properties.c;
+        if (c === hoverC) return;
+        if (hoverC) map.setFeatureState({ source: "circ", id: hoverC }, { hover: false });
+        hoverC = c; if (c) map.setFeatureState({ source: "circ", id: c }, { hover: true });
+        map.getCanvas().style.cursor = map.getZoom() < 13.5 ? "pointer" : "";
+      });
+      map.on("mouseleave", "circ-tinta", () => {
+        if (hoverC) map.setFeatureState({ source: "circ", id: hoverC }, { hover: false });
+        hoverC = null; map.getCanvas().style.cursor = "";
+      });
+      map.on("click", e => {
+        if (map.getZoom() >= 13.5) return;
+        const hit = map.queryRenderedFeatures(e.point, { layers: ["bld-3d", "cols-3d"].filter(id => map.getLayer(id)) });
+        if (hit.length) return;
+        const f = map.queryRenderedFeatures(e.point, { layers: ["circ-tinta"] })[0];
+        if (f) selectCirc(f.properties.c);
+      });
+    }
+    function wholeComune(duration = 1800) {
+      if (!provBox) return;
+      stopTour(); selectCirc(null, false);
+      map.fitBounds([[provBox[0], provBox[1]], [provBox[2], provBox[3]]], { padding: opts.padding || (narrow ? 12 : { top: 30, bottom: 30, left: opts.panelWidth || 30, right: 30 }), pitch: 40, bearing: 0, duration });
+    }
+
     // --- Tour in volo tra i cantieri, dal più costoso -----------------------------
     let touring = false, tourTimer = null;
     function stopTour() {
@@ -291,16 +366,15 @@
         map.getSource("bld").setData(d.bld);
         map.getSource("cols").setData(d.cols);
       },
-      provincia() {
-        if (!provBox) return;
-        stopTour();
-        map.fitBounds([[provBox[0], provBox[1]], [provBox[2], provBox[3]]], { padding: 40, pitch: 35, bearing: 0, duration: 2200 });
-      },
-      centro() { stopTour(); map.flyTo({ center: [10.9935, 45.4405], zoom: 14.2, pitch: 58, bearing: -20, duration: 2200 }); },
+      comune: wholeComune,
+      circoscrizione: c => selectCirc(c),
+      circoscrizioni: () => (terr?.circoscrizioni?.features || []).map(f => f.properties),
+      tutte: terr?.tutte || null,
+      centro() { stopTour(); map.flyTo({ center: [10.9935, 45.4405], zoom: 15, pitch: 58, bearing: -20, duration: 2200 }); },
       setLuce(l) { luce = l; map.setSky(LUCI[l].sky); map.setLight(LUCI[l].light); },
       toggle3d() {
         const flat = map.getPitch() < 5;
-        map.easeTo({ pitch: flat ? 58 : 0, bearing: flat ? -20 : 0, duration: 800 });
+        map.easeTo({ pitch: flat ? 50 : 0, bearing: flat ? map.getBearing() : 0, duration: 800 });
         return !flat;
       },
       legend(m = mode) {

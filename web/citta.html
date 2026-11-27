@@ -15,7 +15,23 @@
   #map { position: absolute; inset: 0; }
   .glass { background: var(--glass); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
     border-radius: 16px; box-shadow: 0 8px 30px rgba(20, 30, 50, .16); }
-  .panel { position: absolute; top: 14px; left: 14px; width: min(340px, calc(100vw - 28px)); padding: 16px 18px; z-index: 2; }
+  .panel { position: absolute; top: 14px; left: 14px; width: min(340px, calc(100vw - 28px)); padding: 16px 18px; z-index: 2;
+    max-height: calc(100vh - 28px); overflow: auto; }
+  .panel h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
+  .circ { list-style: none; margin: 0; padding: 0; }
+  .circ button { display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 8px; align-items: center; width: 100%; text-align: left;
+    border: 0; background: none; font: inherit; padding: 6px 6px; border-radius: 9px; cursor: pointer; color: var(--ink); }
+  .circ button:hover { background: rgba(0, 0, 0, .045); }
+  .circ button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+  .circ .k { grid-row: span 2; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
+  .circ .nm { font-size: 13px; font-weight: 600; }
+  .circ .v { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .circ .bar { grid-column: 2 / 4; height: 4px; background: rgba(0, 0, 0, .06); border-radius: 2px; overflow: hidden; }
+  .circ .bar i { display: block; height: 100%; background: #c8553d; border-radius: 2px; }
+  .small { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.4; }
+  .detail { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(140, 28, 43, .07); }
+  .detail b { display: block; font-size: 15px; }
+  .detail span { font-size: 12.5px; color: var(--muted); }
   .panel a.back { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 600; }
   .panel h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -.02em; line-height: 1.15; }
   .panel p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -46,7 +62,8 @@
   [hidden] { display: none !important; }
   @media (max-width: 700px) {
     .panel { padding: 12px 14px; }
-    .panel p, .stats { display: none; }
+    .panel p, .stats, .small, .panel h2.hide-m { display: none; }
+    .panel { max-height: 46vh; }
     .legend { display: none; }
     .note { display: none; }
     .caption { bottom: 14px; }
@@ -59,8 +76,21 @@
   <aside class="panel glass">
     <a class="back" href="./">← Cantieri Verona</a>
     <h1>Verona in 3D</h1>
-    <p>Le opere del Programma triennale 2026-2028 sulla città: edifici colorati dove il cantiere riguarda un edificio, colonne alte quanto il costo per gli altri. Clicca per i dettagli.</p>
+    <p>Le opere del Programma triennale 2026-2028 nel Comune di Verona, circoscrizione per circoscrizione. Scegli una circoscrizione per entrarci; da vicino edifici colorati e colonne alte quanto il costo mostrano i singoli cantieri.</p>
     <div class="stats" id="stats"></div>
+
+    <h2>Le 8 circoscrizioni</h2>
+    <ul class="circ" id="circ"></ul>
+    <p class="small" id="circNote"></p>
+    <div class="detail" id="detail" hidden>
+      <b id="dTitle"></b><span id="dSub"></span>
+      <div class="row">
+        <button class="btn" id="dList" type="button">Apri l'elenco</button>
+        <button class="btn ghost" id="dBack" type="button">← Tutto il comune</button>
+      </div>
+    </div>
+
+    <h2 class="hide-m">Vista</h2>
     <div class="row">
       <span class="seg" id="segColor" role="group" aria-label="Colori">
         <button type="button" data-v="cat" aria-pressed="true">Tipo di opera</button>
@@ -77,16 +107,13 @@
     <div class="row">
       <button class="btn" id="tour" type="button">▶ Tour dei cantieri</button>
       <button class="btn ghost" id="vista" type="button">Vista 2D</button>
-    </div>
-    <div class="row">
-      <button class="btn ghost" id="prov" type="button">Tutta la provincia</button>
-      <button class="btn ghost" id="centro" type="button">Centro storico</button>
+      <button class="btn ghost" id="tutto" type="button">Tutto il comune</button>
     </div>
   </aside>
 
   <div class="caption glass" id="caption" hidden aria-live="polite"><small id="capStep"></small><b id="capTitle"></b><span id="capSub"></span></div>
   <div class="legend glass" id="legend"></div>
-  <div class="note glass">Città: © OpenStreetMap, OpenFreeMap. Rilievo: Mapterhorn. Confini: ISTAT. Altezze degli edifici colorati indicative.</div>
+  <div class="note glass">Città e circoscrizioni: © OpenStreetMap, OpenFreeMap. Rilievo: Mapterhorn. Confine comunale: ISTAT. Altezze degli edifici colorati indicative.</div>
 
 <script src="vendor/maplibre-gl.js"></script>
 <script src="mappa3d.js"></script>
@@ -101,8 +128,18 @@
   $("stats").innerHTML = `<div><b>${onMap.length}</b><span>interventi sulla mappa su ${D.interventi.length}</span></div>
     <div><b>${mln(onMap.reduce((s, r) => s + r.importo_totale, 0))}</b><span>il loro costo complessivo</span></div>`;
 
+  const narrow = matchMedia("(max-width: 700px)").matches;
+  const showCirc = p => {
+    document.querySelectorAll("#circ button").forEach(b => b.setAttribute("aria-pressed", !!p && b.dataset.c === p.c));
+    $("detail").hidden = !p;
+    if (!p) return;
+    $("dTitle").textContent = `Circoscrizione ${p.c} · ${p.nome}`;
+    $("dSub").textContent = `${p.interventi} interventi che la riguardano, ${eur.format(p.importo)} in tutto`;
+    $("dList").onclick = () => { location.href = "./?n=" + (Array.isArray(p.ns) ? p.ns : JSON.parse(p.ns)).join(",") + "#rows"; };
+  };
   const ctl = await CantieriMappa.create($("map"), D, {
-    fullscreen: false, zoom: matchMedia("(max-width: 600px)").matches ? 13 : 14.4,
+    fullscreen: false, panelWidth: narrow ? 0 : 380, padding: narrow ? { top: 20, bottom: Math.round(innerHeight * 0.48), left: 12, right: 12 } : undefined,
+    onCirc: showCirc,
     onList: ns => { location.href = "./?n=" + ns.join(",") + "#rows"; }, listLabel: "Apri nella scheda",
     onTour: s => {
       $("caption").hidden = !s;
@@ -115,6 +152,20 @@
   });
   window.__map = ctl.map;
 
+  const cs = ctl.circoscrizioni(), maxImp = Math.max(...cs.map(c => c.importo));
+  const tint = v => { const t = v / maxImp; const mix = (a, b) => Math.round(a + (b - a) * t);
+    return `rgb(${mix(0xe6, 0xb0)},${mix(0xb8, 0x45)},${mix(0x8a, 0x33)})`; };
+  $("circ").innerHTML = cs.map(c => `<li><button type="button" data-c="${c.c}" aria-pressed="false">
+      <span class="k" style="background:${tint(c.importo)}">${c.c}</span><span class="nm">${c.nome}</span>
+      <span class="v">${c.interventi} · ${mln(c.importo)}</span>
+      <span class="bar"><i style="width:${(c.importo / maxImp * 100).toFixed(1)}%"></i></span></button></li>`).join("");
+  $("circ").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) ctl.circoscrizione(b.dataset.c); });
+  const senza = D.interventi.filter(r => !r.circoscrizioni || !r.circoscrizioni.length).length;
+  $("circNote").textContent = `Ogni circoscrizione conta gli interventi che la nominano (chi ne tocca più d'una conta in ognuna). ` +
+    `Altri ${ctl.tutte?.interventi ?? 0} interventi (${mln(ctl.tutte?.importo ?? 0)}) riguardano tutta la città e ${senza} non indicano una circoscrizione.`;
+  $("dBack").addEventListener("click", () => ctl.comune());
+  $("tutto").addEventListener("click", () => ctl.comune());
+
   const legend = m => { $("legend").innerHTML = ctl.legend(m).map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join(""); };
   legend("cat");
   const seg = (id, fn) => $(id).addEventListener("click", e => {
@@ -126,8 +177,6 @@
   seg("segLuce", v => ctl.setLuce(v));
   $("tour").addEventListener("click", () => ctl.tour(10));
   $("vista").textContent = ctl.map.getPitch() < 5 ? "Vista 3D" : "Vista 2D";
-  $("prov").addEventListener("click", () => ctl.provincia());
-  $("centro").addEventListener("click", () => ctl.centro());
   $("vista").addEventListener("click", () => { $("vista").textContent = ctl.toggle3d() ? "Vista 3D" : "Vista 2D"; });
 })();
 </script>
