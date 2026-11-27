@@ -61,8 +61,14 @@ sia dalla mappa nella pagina principale sia da `citta.html` (a tutto schermo, co
 - **Base**: stile Liberty di [OpenFreeMap](https://openfreemap.org) su dati OpenStreetMap, ridipinto con
   una tavolozza chiara e calda; edifici OSM estrusi alla loro altezza, colorati dal chiaro allo scuro
   con l'altezza; boschi in volume.
-- **Rilievo**: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) su AWS (formato Terrarium),
-  con ombreggiatura del terreno ed esagerazione verticale 1,35 (Torricelle, colline, valle dell'Adige).
+- **Rilievo**: [Mapterhorn](https://mapterhorn.com) (formato Terrarium, tile da 512 px), una sola
+  sorgente per rilievo e ombreggiatura, con esagerazione verticale 1,35 (Torricelle, Lessinia, Baldo).
+- **Solo la provincia**: `web/provincia.geojson` è il confine ISTAT (1 gennaio 2026, da
+  [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy), CC BY), semplificato a ~10 m.
+  Le tile si scaricano solo dentro il suo riquadro, fuori c'è un velo chiaro, i nomi di strade e paesi
+  compaiono solo dentro, e la mappa non si sposta oltre.
+- **Velocità**: stile, indice delle tile e confine arrivano in parallelo; tutti gli strati (città,
+  boschi, cantieri, rilievo, cielo) sono nello stile fin dal primo disegno, così la mappa carica una volta sola.
 - **Cielo e luce**: tre luci del giorno (mattina, mezzogiorno, tramonto) con foschia all'orizzonte.
 - **Tour**: volo tra i 10 cantieri più costosi con rotazione attorno a ciascuno; si ferma toccando la mappa.
 
