@@ -199,8 +199,8 @@
       insert({
         id: "circ-tinta", type: "fill", source: "circ",
         paint: {
-          "fill-color": ["interpolate", ["linear"], ["get", "importo"], 0, "#f3e3c3", maxImp, "#c8553d"],
-          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["case", sel, 0.55, hov, 0.5, 0.38], 13.6, ["case", sel, 0.18, 0.06], 14.6, 0],
+          "fill-color": ["interpolate", ["linear"], ["get", "importo"], 0, "#fbf0dc", maxImp * 0.5, "#e7a072", maxImp, "#b8432f"],
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["case", sel, 0.62, hov, 0.56, 0.46], 13.6, ["case", sel, 0.18, 0.06], 14.6, 0],
         },
       }, {
         id: "circ-alone", type: "line", source: "circ",
