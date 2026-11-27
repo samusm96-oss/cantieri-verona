@@ -106,3 +106,18 @@ def test_geocode_scarta_risultati_fuori_comune():
 def test_geocode_preferisce_il_monumento_all_indirizzo():
     r = {"descrizione": "Restauro Ponte Scaligero di Castelvecchio", "opencup": {"localizzazione": "Corso Castelvecchio"}}
     assert g.queries_for(r) == ["Castelvecchio, Verona", "Corso Castelvecchio, Verona"]
+
+
+def test_edifici_evidenziati_coerenti():
+    import json
+    dati = json.loads((Path(__file__).resolve().parent.parent / "web" / "data.json").read_text(encoding="utf-8"))
+    righe = {r["n"]: r for r in dati["interventi"]}
+    assert len(dati["edifici"]) == 8
+    for e in dati["edifici"]:
+        assert e["poligoni"] and 0 < e["altezza_m"] < 100
+        for poligono in e["poligoni"]:
+            for anello in poligono:
+                assert anello[0] == anello[-1], f"{e['nome']}: anello non chiuso"
+                assert all(10.9 < x < 11.1 and 45.3 < y < 45.5 for x, y in anello)
+        for n in e["interventi"]:
+            assert righe[n]["edificio"] == e["chiave"]

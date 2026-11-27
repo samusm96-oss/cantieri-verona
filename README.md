@@ -13,10 +13,11 @@ Progetto indipendente, non affiliato al Comune di Verona.
 data/raw/scheda_d_2026_2028.md   Scheda D del programma 2026-2028 (fonte primaria)
 data/raw/scheda_d_2025_2027.md   Scheda D del programma 2025-2027 (per il confronto)
 data/raw/opencup.tsv             schede OpenCUP: anno del CUP, costo, finanziamento, luogo
+data/raw/edifici_osm.json        sagome OpenStreetMap degli 8 edifici evidenziati in 3D
 scripts/build_data.py            parsing, confronti, categorie, circoscrizioni, controlli dei totali
 scripts/geocode.py               coordinate per la mappa (Nominatim, da lanciare in locale)
 data/programma_2026_2028.csv     dataset pulito (riusabile da chiunque)
-web/                             sito statico: index.html + data.json (+ Leaflet in vendor/)
+web/                             sito statico: index.html + data.json (+ MapLibre in vendor/)
 tests/                           pytest
 ```
 
@@ -51,6 +52,21 @@ python3 -m pytest -q tests
   sul PDF.
 
 Fonte: Comune di Verona, Programma triennale dei lavori pubblici 2026/2028, 3ª variazione (16/06/2026).
+
+## Mappa 3D
+
+MapLibre GL con lo sfondo di [OpenFreeMap](https://openfreemap.org) (stile Positron), che include gli
+edifici di OpenStreetMap con la loro altezza: inclinando la mappa la città appare in 3D.
+
+- **Edifici evidenziati**: quando un intervento riguarda un edificio preciso (Arena, Castelvecchio,
+  Palazzo Barbieri, Arsenale, Teatro Romano, Forte San Procolo, Torre del Gardello, Arca di Mastino II)
+  si colora la sua sagoma OSM. Le altezze sono indicative: nessuno di questi elementi ha il tag
+  `height` in OSM. Per aggiungerne uno, inserisci sagoma e numeri degli interventi in
+  `data/raw/edifici_osm.json`.
+- **Colonne**: gli altri interventi con un indirizzo diventano colonne alte 15 m + 60 m per milione di
+  euro (scala lineare, così le altezze si confrontano onestamente). Interventi nello stesso punto
+  diventano un'unica colonna.
+- Su schermi stretti la mappa parte in 2D.
 
 ## Prossimi passi
 

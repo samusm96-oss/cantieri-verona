@@ -25,6 +25,7 @@ SRC = ROOT / "data" / "raw" / "scheda_d_2026_2028.md"
 SRC_PREV = ROOT / "data" / "raw" / "scheda_d_2025_2027.md"
 SRC_OPENCUP = ROOT / "data" / "raw" / "opencup.tsv"
 SRC_GEO = ROOT / "data" / "geo.json"            # facoltativo, prodotto da scripts/geocode.py
+SRC_EDIFICI = ROOT / "data" / "raw" / "edifici_osm.json"   # sagome OSM degli edifici interessati
 SCHEDA_A_PREV = {"2025": Decimal("15749085.16"), "2026": Decimal("59373692.60"), "2027": Decimal("59942352.40")}
 OUT_CSV = ROOT / "data" / "programma_2026_2028.csv"
 OUT_JSON = ROOT / "web" / "data.json"
@@ -230,6 +231,17 @@ def main() -> None:
     for r in rows:
         if str(r["n"]) in geo:
             r["geo"] = geo[str(r["n"])]
+    edifici = []
+    if SRC_EDIFICI.exists():
+        by_n = {r["n"]: r for r in rows}
+        for e in json.loads(SRC_EDIFICI.read_text(encoding="utf-8"))["edifici"]:
+            for n in e["interventi"]:
+                if n not in by_n:
+                    raise SystemExit(f"edifici_osm.json: intervento {n} inesistente")
+                by_n[n]["edificio"] = e["chiave"]
+            edifici.append({"chiave": e["chiave"], "nome": e["nome"], "osm": e["osm"], "altezza_m": e["altezza_m"],
+                            "interventi": e["interventi"], "poligoni": e["poligoni"]})
+        print(f"Edifici evidenziati: {len(edifici)} per {sum(len(e['interventi']) for e in edifici)} interventi")
     print(f"Confronto 2025-27: {sum(1 for r in rows if r['prec'])} interventi ritrovati, {len(usciti)} non più nel programma")
     print(f"OpenCUP: {sum(1 for r in rows if r['opencup'])} interventi con scheda")
     print(f"{len(rows)} interventi, totale € {sum(r['importo_totale'] for r in rows):,.2f}")
@@ -264,6 +276,7 @@ def main() -> None:
         "opencup_consultato": "2026-11-26",
         "interventi": [{k: j(v) for k, v in r.items()} for r in rows],
         "usciti": [{k: j(v) for k, v in u.items()} for u in sorted(usciti, key=lambda u: -u["importo_totale"])],
+        "edifici": edifici,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Scritti {OUT_CSV.relative_to(ROOT)} e {OUT_JSON.relative_to(ROOT)}")
 
