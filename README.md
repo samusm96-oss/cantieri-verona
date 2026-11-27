@@ -13,7 +13,7 @@ Progetto indipendente, non affiliato al Comune di Verona.
 data/raw/scheda_d_2026_2028.md   Scheda D del programma 2026-2028 (fonte primaria)
 data/raw/scheda_d_2025_2027.md   Scheda D del programma 2025-2027 (per il confronto)
 data/raw/opencup.tsv             schede OpenCUP: anno del CUP, costo, finanziamento, luogo
-data/raw/edifici_osm.json        sagome OpenStreetMap degli 8 edifici evidenziati in 3D
+data/raw/edifici_osm.json        sagome OpenStreetMap degli 8 edifici evidenziati sulla mappa
 scripts/build_data.py            parsing, confronti, categorie, circoscrizioni, controlli dei totali
 scripts/geocode.py               coordinate per la mappa (Nominatim, da lanciare in locale)
 data/programma_2026_2028.csv     dataset pulito (riusabile da chiunque)
@@ -53,36 +53,28 @@ python3 -m pytest -q tests
 
 Fonte: Comune di Verona, Programma triennale dei lavori pubblici 2026/2028, 3ª variazione (16/06/2026).
 
-## Città in 3D
+## La mappa
 
-`web/mappa3d.js` costruisce la città in 3D con soli dati aperti, senza chiavi né account, ed è usato
-sia dalla mappa nella pagina principale sia da `citta.html` (a tutto schermo, con il tour dei cantieri).
+`web/mappa.js` disegna la mappa con soli dati aperti, senza chiavi né account, ed è usato sia nella
+pagina principale sia in `citta.html` (a tutto schermo, con pannello delle circoscrizioni e tour).
 
-- **Base**: stile Liberty di [OpenFreeMap](https://openfreemap.org) su dati OpenStreetMap, ridipinto con
-  una tavolozza chiara e calda; edifici OSM estrusi alla loro altezza, colorati dal chiaro allo scuro
-  con l'altezza; boschi in volume.
-- **Rilievo**: [Mapterhorn](https://mapterhorn.com) (formato Terrarium, tile da 512 px), una sola
-  sorgente per rilievo e ombreggiatura, con esagerazione verticale 1,35 (Torricelle, Lessinia, Baldo).
+- **Base**: stile Positron di [OpenFreeMap](https://openfreemap.org) su dati OpenStreetMap, ridipinto in
+  toni caldi e chiari perché i colori restino ai cantieri; ombreggiatura leggera del rilievo da
+  [Mapterhorn](https://mapterhorn.com) (Torricelle e colline).
 - **Solo il Comune, per circoscrizioni**: `web/territorio.json` (prodotto da `build_data.py`) contiene il
   confine ISTAT del Comune (`data/raw/comune_istat.json`, 1 gennaio 2026, da
   [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy), CC BY) e le 8 circoscrizioni da
   OpenStreetMap (`data/raw/circoscrizioni_osm.json`, relazioni 6642354-6642361, ODbL), con quanti interventi
-  e quanti euro le riguardano. La mappa parte dal Comune intero, colora le circoscrizioni per spesa e ci
-  entra al clic; fuori dal confine c'è un velo chiaro, le tile non si scaricano e la mappa non si sposta.
-- **Velocità**: stile, indice delle tile e confine arrivano in parallelo; tutti gli strati (città,
-  boschi, cantieri, rilievo, cielo) sono nello stile fin dal primo disegno, così la mappa carica una volta sola.
-- **Cielo e luce**: tre luci del giorno (mattina, mezzogiorno, tramonto) con foschia all'orizzonte.
-- **Tour**: volo tra i 10 cantieri più costosi con rotazione attorno a ciascuno; si ferma toccando la mappa.
-
-- **Edifici evidenziati**: quando un intervento riguarda un edificio preciso (Arena, Castelvecchio,
+  e quanti euro le riguardano. La mappa parte dal Comune intero, colora le circoscrizioni per spesa
+  (crema → rosso mattone) e ci entra al clic; fuori dal confine c'è un velo chiaro e la mappa non si sposta.
+- **Cantieri**: gli interventi con un indirizzo sono cerchi con l'**area** proporzionale al costo
+  (i grandi sotto i piccoli); quando un intervento riguarda un edificio preciso (Arena, Castelvecchio,
   Palazzo Barbieri, Arsenale, Teatro Romano, Forte San Procolo, Torre del Gardello, Arca di Mastino II)
-  si colora la sua sagoma OSM. Le altezze sono indicative: nessuno di questi elementi ha il tag
-  `height` in OSM. Per aggiungerne uno, inserisci sagoma e numeri degli interventi in
-  `data/raw/edifici_osm.json`.
-- **Colonne**: gli altri interventi con un indirizzo diventano colonne alte 15 m + 60 m per milione di
-  euro (scala lineare, così le altezze si confrontano onestamente). Interventi nello stesso punto
-  diventano un'unica colonna.
-- Su schermi stretti la mappa parte in 2D.
+  si colora la sua sagoma OSM (`data/raw/edifici_osm.json`). Colori per tipo di opera o per fondi rinviati.
+- **Interazione**: nome e costo al passaggio del mouse, scheda al clic con il link all'elenco,
+  tour tra i 10 cantieri più costosi.
+- **Velocità**: stile, indice delle tile e territorio arrivano in parallelo; tutti gli strati sono nello
+  stile fin dal primo disegno e le tile si scaricano solo dentro il riquadro del Comune.
 
 ## Prossimi passi
 
