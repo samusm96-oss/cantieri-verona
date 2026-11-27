@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verona in 3D – i cantieri del Comune</title>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preconnect" href="https://tiles.mapterhorn.com" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <style>
   :root { --ink: #1d2433; --muted: #5d6778; --accent: #8c1c2b; --glass: rgba(255, 255, 255, .86);
@@ -76,11 +78,15 @@
       <button class="btn" id="tour" type="button">▶ Tour dei cantieri</button>
       <button class="btn ghost" id="vista" type="button">Vista 2D</button>
     </div>
+    <div class="row">
+      <button class="btn ghost" id="prov" type="button">Tutta la provincia</button>
+      <button class="btn ghost" id="centro" type="button">Centro storico</button>
+    </div>
   </aside>
 
   <div class="caption glass" id="caption" hidden aria-live="polite"><small id="capStep"></small><b id="capTitle"></b><span id="capSub"></span></div>
   <div class="legend glass" id="legend"></div>
-  <div class="note glass">Città: © OpenStreetMap, OpenFreeMap. Rilievo: Terrain Tiles. Altezze degli edifici colorati indicative.</div>
+  <div class="note glass">Città: © OpenStreetMap, OpenFreeMap. Rilievo: Mapterhorn. Confini: ISTAT. Altezze degli edifici colorati indicative.</div>
 
 <script src="vendor/maplibre-gl.js"></script>
 <script src="mappa3d.js"></script>
@@ -120,6 +126,8 @@
   seg("segLuce", v => ctl.setLuce(v));
   $("tour").addEventListener("click", () => ctl.tour(10));
   $("vista").textContent = ctl.map.getPitch() < 5 ? "Vista 3D" : "Vista 2D";
+  $("prov").addEventListener("click", () => ctl.provincia());
+  $("centro").addEventListener("click", () => ctl.centro());
   $("vista").addEventListener("click", () => { $("vista").textContent = ctl.toggle3d() ? "Vista 3D" : "Vista 2D"; });
 })();
 </script>
