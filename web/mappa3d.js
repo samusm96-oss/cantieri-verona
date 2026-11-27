@@ -42,7 +42,7 @@
       sky: { "sky-color": "#7cb4ec", "horizon-color": "#e4edf6", "fog-color": "#eef2f6", "sky-horizon-blend": 0.55, "horizon-fog-blend": 0.55, "fog-ground-blend": 0.3, "atmosphere-blend": 0.6 },
     },
     tramonto: {
-      light: { anchor: "map", position: [1.3, 255, 72], color: "#ffc58f", intensity: 0.6 },
+      light: { anchor: "map", position: [1.3, 255, 65], color: "#ffd9b3", intensity: 0.42 },
       sky: { "sky-color": "#5f7fb8", "horizon-color": "#f4b17f", "fog-color": "#efcfb6", "sky-horizon-blend": 0.7, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.45, "atmosphere-blend": 0.8 },
     },
   };
@@ -141,7 +141,15 @@
     if (opts.fullscreen) map.addControl(new maplibregl.FullscreenControl(), "top-right");
 
     const data = buildData(D, mode);
+    const wait = document.createElement("div");
+    wait.textContent = "Carico la città in 3D…";
+    wait.setAttribute("role", "status");
+    wait.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:10px 16px;border-radius:999px;" +
+      "background:rgba(255,255,255,.9);box-shadow:0 4px 18px rgba(0,0,0,.12);font:600 13px system-ui,sans-serif;color:#1d2433;pointer-events:none";
+    container.appendChild(wait);
     await new Promise(res => map.once("load", res));
+    map.once("idle", () => wait.remove());
+    setTimeout(() => wait.remove(), 15000);
 
     if (hasBase) {
       map.setTerrain({ source: "dem", exaggeration: 1.35 });
