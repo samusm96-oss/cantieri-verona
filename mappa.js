@@ -142,7 +142,7 @@
         id: "circ-tinta", type: "fill", source: "circ",
         paint: {
           "fill-color": ["interpolate", ["linear"], ["get", "importo"], 0, RAMPA[0], maxImp * 0.5, RAMPA[1], maxImp, RAMPA[2]],
-          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["case", sel, 0.6, hov, 0.55, 0.42], 13.5, ["case", sel, 0.22, hov, 0.2, 0.14], 15, ["case", sel, 0.1, 0.05]],
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["case", sel, 0.6, hov, 0.55, 0.42], 13.5, ["case", sel, 0.16, hov, 0.18, 0.12], 15, ["case", sel, 0.06, 0.04]],
         },
       });
     }
@@ -164,9 +164,12 @@
         paint: { "line-color": "#ffffff", "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 3, 15, 5] },
       }, {
         id: "circ-confine", type: "line", source: "circ",
-        paint: { "line-color": ["case", sel, "#8c1c2b", "#8a7b6b"], "line-opacity": ["case", sel, 1, 0.7],
-          "line-width": ["interpolate", ["linear"], ["zoom"], 11, ["case", sel, 2.6, 1], 15, ["case", sel, 3.5, 1.6]],
-          "line-dasharray": ["case", sel, ["literal", [1, 0]], ["literal", [3, 2]]] },
+        paint: { "line-color": "#8a7b6b", "line-opacity": ["case", sel, 0, 0.7], "line-dasharray": [3, 2],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1, 15, 1.6] },
+      }, {
+        id: "circ-scelta", type: "line", source: "circ",
+        paint: { "line-color": "#8c1c2b", "line-opacity": ["case", sel, 1, 0],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 11, 2.6, 15, 3.5] },
       });
     }
     if (area) insert({ id: "confine-comune", type: "line", source: "comune",
