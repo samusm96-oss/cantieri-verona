@@ -62,6 +62,23 @@
   .mono { font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
   .copy { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 11px; padding: 0 0 0 4px; }
 
+  .fase { display: inline-block; margin: 4px 0 2px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: #eceff3; color: #3a4456; }
+  .fase::before { content: "●"; margin-right: 5px; font-size: 9px; vertical-align: 1px; }
+  .fase-ok { background: #e3f2e6; color: #1d6b33; }
+  .fase-attesa { background: #fdf0d8; color: #8a5a00; }
+  .fase-ritardo { background: #fbe3df; color: #9b2a1a; }
+  details.proc { margin-top: 4px; font-size: 12px; }
+  details.proc summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  details.proc ol { margin: 6px 0 2px; padding-left: 18px; }
+  details.proc li { margin: 4px 0; line-height: 1.4; }
+  details.proc .w { color: var(--muted); }
+  .funnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+  .funnel button { text-align: left; font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; cursor: pointer; }
+  .funnel button:hover, .funnel button.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .funnel b { display: block; font-size: 24px; letter-spacing: -.02em; }
+  .funnel span { display: block; font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+  .funnel small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .funnel i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
   .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
   .next div { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; font-size: 13px; line-height: 1.45; }
   .next b { display: block; margin-bottom: 4px; }
@@ -181,6 +198,7 @@
       <select id="fCat" aria-label="Tipo di opera"><option value="">Tutti i tipi</option></select>
       <select id="fAnno" aria-label="Anno"><option value="">Tutti gli anni</option><option value="2026">Fondi nel 2026</option><option value="2027">Fondi nel 2027</option><option value="2028">Fondi nel 2028</option></select>
       <select id="fCirc" aria-label="Circoscrizione"><option value="">Tutte le circoscrizioni</option></select>
+      <select id="fFase" aria-label="Fase"><option value="">Tutte le fasi</option><option value="programma">Solo nel programma (senza CUP)</option><option value="cup">CUP, nessuna procedura</option><option value="cupvecchio">CUP del 2023 o prima, nessuna procedura</option><option value="progettazione">In progettazione</option><option value="sospesa">Progettazione sospesa</option><option value="gara">Gara o procedura avviata</option><option value="lavori">Lavori affidati, in corso o conclusi</option></select>
       <select id="fStato" aria-label="Novità"><option value="">Nuovi e già previsti</option><option value="nuovo">Nuovi nel 2026</option><option value="rinvio">Con fondi rinviati</option><option value="costo">Con costo cambiato</option></select>
     </div>
     <p class="count"><span id="count"></span><button id="reset" hidden>Azzera filtri</button></p>
@@ -198,13 +216,14 @@
     </div>
   </section>
 
-  <section class="card">
-    <h2>Stato di avanzamento: cosa sappiamo e cosa no</h2>
-    <p class="sub">Per ogni opera la pagina mostra da quando è in programma, se i fondi slittano e quanto è cambiato il costo. Manca ancora la fase reale: progettazione, gara, lavori in corso o conclusi.</p>
+  <section class="card" id="fasi-box">
+    <h2>A che punto sono davvero</h2>
+    <p class="sub" id="fasiSub"></p>
+    <div class="funnel" id="funnel"></div>
     <div class="next">
-      <div><b>Da quando è in programma</b>Il codice CUI contiene l'anno in cui l'opera è entrata per la prima volta nel programma; OpenCUP aggiunge l'anno in cui è stato generato il CUP.</div>
-      <div><b>Gara e lavori</b>Sono nella banca dati dei contratti pubblici dell'ANAC, che collega i CUP alle gare (CIG), alle aggiudicazioni e agli stati di avanzamento lavori. È il prossimo collegamento da fare.</div>
-      <div><b>Chi può confermarlo</b>Il Comune ha questi dati per ogni opera: un aggiornamento periodico pubblicato in formato aperto renderebbe questa pagina completa.</div>
+      <div><b>Da dove vengono le fasi</b>Il CUP di ogni opera è cercato nella banca dati dei contratti pubblici dell'ANAC, che lo collega alle procedure (CIG). Per ogni CIG si leggono avvisi, aggiudicazione, contratto, stati di avanzamento, sospensioni, fine lavori e collaudo. La fase mostrata è la più avanzata documentata.</div>
+      <div><b>Cosa può sfuggire</b>Lavori fatti dentro un accordo quadro con un altro CUP, o procedure in cui il Comune non ha indicato il CUP, non risultano collegati. «Nessuna procedura in ANAC» vuol dire nessuna traccia pubblica collegata al CUP, non per forza che nulla sia stato fatto.</div>
+      <div><b>Chi può confermarlo</b>Il Comune ha questi dati per ogni opera: un aggiornamento periodico in formato aperto (fase, date, CIG) renderebbe la pagina completa. Le correzioni sono benvenute.</div>
     </div>
   </section>
 
@@ -256,7 +275,7 @@
   renderUsciti();
   document.querySelectorAll("#lRinvii, #lCosti, #lVecchie").forEach(ul => ul.addEventListener("click", e => {
     const item = e.target.closest("li[data-n]"); if (!item) return;
-    focusN = [+item.dataset.n]; ["q", "fCat", "fAnno", "fCirc", "fStato"].forEach(id => $(id).value = "");
+    focusN = [+item.dataset.n]; ["q", "fCat", "fAnno", "fCirc", "fStato", "fFase"].forEach(id => $(id).value = "");
     render(); document.getElementById("rows").scrollIntoView({ behavior: "smooth", block: "start" });
   }));
 
@@ -310,7 +329,7 @@
   async function initMap() {
     const ctl = await CantieriMappa.create($("map"), D, {
       onList: ns => {
-        focusN = ns; ["q", "fCat", "fAnno", "fCirc", "fStato"].forEach(id => $(id).value = "");
+        focusN = ns; ["q", "fCat", "fAnno", "fCirc", "fStato", "fFase"].forEach(id => $(id).value = "");
         render(); document.getElementById("rows").scrollIntoView({ behavior: "smooth", block: "start" });
       },
       // clic su una circoscrizione: la mappa ci entra e l'elenco sotto si filtra
@@ -327,6 +346,55 @@
     $("fCirc").addEventListener("change", e => e.target.value ? ctl.circoscrizione(e.target.value) : ctl.comune());
   }
 
+  // Fasi: gruppi per filtro e riepilogo
+  function faseIn(r, g) {
+    const c = r.fase?.codice, l = r.fase?.livello;
+    return g === "cupvecchio" ? (c === "cup" && l === "ritardo")
+      : g === "sospesa" ? (c === "progettazione" && l === "ritardo")
+      : g === "gara" ? (c === "gara" || c === "procedura")
+      : g === "lavori" ? (c === "lavori" || c === "conclusi")
+      : c === g;
+  }
+  const dIt = d => d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : "";
+  const nomeProprio = s => String(s || "").toLowerCase().replace(/\s+/g, " ").replace(/(^|[\s'(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
+    .replace(/ (Di|De|Del|Della|E|Ed) /g, m => m.toLowerCase()).replace(/\b(s\.r\.l\.|srl|s\.p\.a\.|spa)(?=\W|$)/gi, x => x.toUpperCase());
+  function procedureHtml(r) {
+    if (!r.procedure?.length) return "";
+    const li = r.procedure.map(p => {
+      const cosa = p.natura === "Lavori" ? "Lavori" : p.natura === "Servizi" ? "Incarico tecnico" : "Procedura";
+      const pass = [];
+      if (p.avviso && !p.aggiudicata) pass.push(`avviso del ${dIt(p.avviso)}`);
+      if (p.aggiudicata) pass.push(`affidato il ${dIt(p.aggiudicata)}${p.aggiudicatari?.length ? " a " + esc(p.aggiudicatari.map(nomeProprio).join(", ")) : ""}${p.importo ? " per " + eur.format(p.importo) : ""}`);
+      if (p.stipula) pass.push(`contratto del ${dIt(p.stipula)}`);
+      if (p.sal?.length) pass.push(`${p.sal.length} stato di avanzamento (${esc(p.sal[p.sal.length - 1].sal.toLowerCase())})`);
+      if (p.sospesa_dal) pass.push(`<b style="color:#9b2a1a">sospeso dal ${dIt(p.sospesa_dal)}</b>`);
+      if (!p.avviso && !p.aggiudicata) pass.push("nessun avviso o esito pubblicato");
+      return `<li><b>${cosa}</b> · CIG <span class="mono">${esc(p.cig)}</span>${p.oggetto ? `<div class="w">${esc(p.oggetto.length > 170 ? p.oggetto.slice(0, 168) + "…" : p.oggetto)}</div>` : ""}<div>${pass.join(" · ")}${p.link ? ` · <a href="${esc(p.link)}" target="_blank" rel="noopener">documenti</a>` : ""}</div></li>`;
+    }).join("");
+    return `<details class="proc"><summary>Cronologia ANAC: ${r.procedure.length} ${r.procedure.length > 1 ? "procedure" : "procedura"}</summary><ol>${li}</ol></details>`;
+  }
+
+  // --- Fasi reali (ANAC) ----------------------------------------------------------
+  const GRUPPI = [
+    ["programma", "#9aa4b1", "Solo nel programma", "nessun CUP: nessuna traccia pubblica oltre al programma"],
+    ["cup", "#e0a21c", "CUP, nessuna procedura", "il progetto ha un CUP ma nessuna gara o incarico collegato"],
+    ["cupvecchio", "#c0392b", "…di cui CUP del 2023 o prima", "fermi da almeno tre anni, a giudicare dai dati pubblici"],
+    ["progettazione", "#e0a21c", "In progettazione", "incarichi di progettazione affidati"],
+    ["sospesa", "#c0392b", "Progettazione sospesa", "incarico sospeso e non ripreso"],
+    ["gara", "#2f9a4a", "Gara o procedura avviata", "avviso pubblicato o CIG acquisito"],
+    ["lavori", "#2f9a4a", "Lavori affidati o in corso", "contratto dei lavori aggiudicato"],
+  ];
+  $("fasiSub").textContent = `Per ${rows.length} interventi: fase più avanzata che risulta dalle banche dati ANAC (consultate il ${dIt(D.anac_consultato)}). Clicca una fase per vedere le opere.`;
+  $("funnel").innerHTML = GRUPPI.map(([g, c, t, d]) => {
+    const rs = rows.filter(r => faseIn(r, g));
+    return `<button type="button" data-fase="${g}"><b>${rs.length}</b><span><i style="background:${c}"></i>${t}</span><small>${d} · ${mln(sum(rs, r => r.importo_totale))}</small></button>`;
+  }).join("");
+  $("funnel").addEventListener("click", e => {
+    const b = e.target.closest("button[data-fase]"); if (!b) return;
+    focusN = null; $("fFase").value = $("fFase").value === b.dataset.fase ? "" : b.dataset.fase;
+    render(); $("q").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
   // --- Filtri -----------------------------------------------------------------
   let focusN = null;
   cats.forEach(o => $("fCat").insertAdjacentHTML("beforeend", `<option>${esc(o.c)}</option>`));
@@ -336,9 +404,10 @@
 
   function filtered() {
     const q = norm($("q").value).split(/\s+/).filter(Boolean);
-    const cat = $("fCat").value, anno = $("fAnno").value, circ = $("fCirc").value, st = $("fStato").value;
+    const cat = $("fCat").value, anno = $("fAnno").value, circ = $("fCirc").value, st = $("fStato").value, fa = $("fFase").value;
     return rows.filter(r => {
       if (focusN !== null) return focusN.includes(r.n);
+      if (fa && !faseIn(r, fa)) return false;
       if (st === "nuovo" && r.stato_programma !== "nuovo nel 2026") return false;
       if (st === "rinvio" && !(r.rinvio_2026 > 0)) return false;
       if (st === "costo" && !r.delta_costo) return false;
@@ -364,8 +433,9 @@
 
   function render() {
     const fr = filtered();
-    const anyFilter = focusN !== null || $("q").value || $("fCat").value || $("fAnno").value || $("fCirc").value || $("fStato").value;
+    const anyFilter = focusN !== null || $("q").value || $("fCat").value || $("fAnno").value || $("fCirc").value || $("fStato").value || $("fFase").value;
     document.querySelectorAll(".q[data-c]").forEach(b => b.classList.toggle("on", b.dataset.c === $("fCirc").value));
+    document.querySelectorAll("#funnel button").forEach(b => b.classList.toggle("on", b.dataset.fase === $("fFase").value));
     $("reset").hidden = !anyFilter;
     $("count").textContent = `${fr.length} interventi · costo totale ${eur.format(sum(fr, r => r.importo_totale))}`;
     document.querySelectorAll(".bar-row").forEach(b => b.classList.toggle("on", b.dataset.cat === $("fCat").value));
@@ -377,7 +447,9 @@
           <div class="desc">${esc(r.descrizione)}</div>
           <div class="meta">Resp.: ${esc(r.rup)}${r.priorita ? ` · priorità ${r.priorita}` : ""} · ${r.cup ? `CUP <span class="mono">${esc(r.cup)}</span><button class="copy" data-copy="${esc(r.cup)}" title="Copia CUP">⧉</button>` : "senza CUP"}</div>
           <span class="chip">${esc(r.categoria)}</span>${circ ? `<span class="chip">${esc(circ)}</span>` : ""}
+          ${r.fase ? `<div><span class="fase fase-${r.fase.livello}">${esc(r.fase.testo)}</span></div>` : ""}
           <div>${badges(r)}</div>
+          ${procedureHtml(r)}
           ${r.opencup ? `<div class="oc">OpenCUP: CUP del ${r.opencup.anno_decisione} · ${esc(r.opencup.localizzazione)} · finanziamento ${esc(r.opencup.copertura.toLowerCase())}${r.delta_cup ? ` · costo nel CUP ${eur.format(r.opencup.costo_cup)}` : ""}</div>` : ""}
           ${r.nota ? `<div class="warn">${esc(r.nota)}</div>` : ""}
         </td>
@@ -390,8 +462,8 @@
     }).join("") || `<tr><td colspan="5" style="color:var(--muted)">Nessun intervento con questi filtri.</td></tr>`;
   }
 
-  ["q", "fCat", "fAnno", "fCirc", "fStato"].forEach(id => $(id).addEventListener("input", () => { focusN = null; render(); }));
-  $("reset").addEventListener("click", () => { focusN = null; ["q", "fCat", "fAnno", "fCirc", "fStato"].forEach(id => $(id).value = ""); render(); });
+  ["q", "fCat", "fAnno", "fCirc", "fStato", "fFase"].forEach(id => $(id).addEventListener("input", () => { focusN = null; render(); }));
+  $("reset").addEventListener("click", () => { focusN = null; ["q", "fCat", "fAnno", "fCirc", "fStato", "fFase"].forEach(id => $(id).value = ""); render(); });
   document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
     const k = th.dataset.sort;
     sortDir = sortKey === k ? -sortDir : (k === "descrizione" ? 1 : -1);

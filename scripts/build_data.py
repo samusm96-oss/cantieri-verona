@@ -29,6 +29,12 @@ SRC_EDIFICI = ROOT / "data" / "raw" / "edifici_osm.json"   # sagome OSM degli ed
 SCHEDA_A_PREV = {"2025": Decimal("15749085.16"), "2026": Decimal("59373692.60"), "2027": Decimal("59942352.40")}
 SRC_CIRC = ROOT / "data" / "raw" / "circoscrizioni_osm.json"   # confini delle 8 circoscrizioni (OSM)
 SRC_COMUNE = ROOT / "data" / "raw" / "comune_istat.json"       # confine del Comune (ISTAT)
+SRC_CIG_CUP = ROOT / "data" / "raw" / "anac_cig_cup.csv"           # ANAC: quali CIG per ogni CUP
+SRC_PUBBL = ROOT / "data" / "raw" / "anac_pubblicita_legale.json"  # ANAC: avvisi pubblicati per CIG
+SRC_FASI = ROOT / "data" / "raw" / "anac_fasi.json"                # ANAC: aggiudicazioni, contratti, SAL…
+SRC_ASSEGN = ROOT / "data" / "raw" / "anac_assegnazioni.json"      # CIG di un CUP condiviso → intervento
+ANAC_CONSULTATO = "2026-11-27"
+ANNO_RIF = 2026   # anno del programma: un CUP del 2023 o prima senza procedure è fermo da 3+ anni
 OUT_CSV = ROOT / "data" / "programma_2026_2028.csv"
 OUT_TERR = ROOT / "web" / "territorio.json"
 OUT_JSON = ROOT / "web" / "data.json"
@@ -249,12 +255,103 @@ def territorio(rows: list[dict]) -> dict:
             "tutte": {"interventi": len(tutte), "importo": float(sum((r["importo_totale"] for r in tutte), Decimal(0)))}}
 
 
+# Fasi, dalla meno alla più avanzata; livello = colore del cartellino nel sito
+FASI = ["programma", "cup", "procedura", "progettazione", "gara", "lavori", "conclusi"]
+
+
+def _data_it(d: str | None) -> str:
+    return f"{d[8:10]}/{d[5:7]}/{d[0:4]}" if d else ""
+
+
+def anno_cup(cup: str) -> int | None:
+    """Nel CUP le cifre 5-6 sono l'anno di generazione (es. I32F25000470004 → 2025)."""
+    return 2000 + int(cup[4:6]) if cup and len(cup) == 15 and cup[4:6].isdigit() else None
+
+
+def carica_anac() -> tuple[dict, dict, dict, dict]:
+    per_cup: dict[str, list[str]] = {}
+    for line in SRC_CIG_CUP.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#") or line.startswith("cig;"):
+            continue
+        cig, cup = line.split(";")
+        per_cup.setdefault(cup, []).append(cig)
+    avvisi = json.loads(SRC_PUBBL.read_text(encoding="utf-8"))["avvisi"]
+    fasi = json.loads(SRC_FASI.read_text(encoding="utf-8"))
+    assegn = {k: v for k, v in json.loads(SRC_ASSEGN.read_text(encoding="utf-8"))["cig"].items()}
+    return per_cup, avvisi, fasi, assegn
+
+
+def procedura(cig: str, avvisi: dict, fasi: dict) -> dict:
+    """Riassunto di un CIG: che cosa è, a chi è andato, a che punto è."""
+    av = avvisi.get(cig) or []
+    nature = {it["n"] for a in av for it in a["i"]}
+    natura = "Lavori" if "Lavori" in nature else ("Servizi" if "Servizi" in nature else (next(iter(nature)) if nature else None))
+    agg = fasi["aggiudicazioni"].get(cig)
+    oggetto = av[0]["x"] if av else None
+    link = next((a["l"] for a in av if a.get("l")), None)
+    if link and link.startswith("ttps://"):
+        link = "h" + link
+    sosp = fasi["sospensioni"].get(cig) or []
+    aperta = next((x for x in sosp if not x["al"]), None)
+    return {
+        "cig": cig, "natura": natura, "oggetto": oggetto,
+        "avviso": av[0]["d"] if av else None, "tipo_avviso": av[0]["t"] if av else None,
+        "aggiudicata": agg["data"] if agg else None, "importo": agg["importo"] if agg else None,
+        "ribasso": agg["ribasso"] if agg else None,
+        "aggiudicatari": fasi["aggiudicatari"].get(cig) or (av[0]["i"][0]["a"] if av and av[0]["i"] else []),
+        "stipula": (fasi["avvio"].get(cig) or {}).get("stipula"), "inizio": (fasi["avvio"].get(cig) or {}).get("inizio"),
+        "sal": fasi["avanzamento"].get(cig) or [], "fine": fasi["fine"].get(cig), "collaudo": fasi["collaudo"].get(cig),
+        "sospesa_dal": aperta["dal"] if aperta else None, "motivo_sospensione": aperta["motivo"] if aperta else None,
+        "link": link, "anac": f"https://pubblicitalegale.anticorruzione.it/?cig={cig}",
+    }
+
+
+def fase(r: dict, procs: list[dict]) -> dict:
+    """La fase più avanzata documentata per un intervento, in una frase."""
+    if not r["cup"]:
+        return {"codice": "programma", "livello": "n", "testo": "Solo nel programma: nessun CUP"}
+    a = anno_cup(r["cup"])
+    if not procs:
+        vecchio = a is not None and a <= ANNO_RIF - 3
+        return {"codice": "cup", "livello": "ritardo" if vecchio else "attesa",
+                "testo": f"CUP del {a}, nessuna gara o incarico collegato in ANAC"}
+    lav = [p for p in procs if p["natura"] == "Lavori"]
+    serv = [p for p in procs if p["natura"] != "Lavori" and p["aggiudicata"]]
+    if any(p["fine"] or p["collaudo"] for p in lav):
+        return {"codice": "conclusi", "livello": "ok", "testo": "Lavori conclusi"}
+    if any(p["aggiudicata"] for p in lav):
+        p = max((p for p in lav if p["aggiudicata"]), key=lambda p: p["aggiudicata"])
+        t = f"Lavori iniziati il {_data_it(p['inizio'])}" if p["inizio"] else f"Lavori affidati il {_data_it(p['aggiudicata'])}"
+        return {"codice": "lavori", "livello": "ok", "testo": t}
+    if lav:
+        p = max(lav, key=lambda p: p["avviso"] or "")
+        return {"codice": "gara", "livello": "ok", "testo": f"Gara dei lavori avviata il {_data_it(p['avviso'])}"}
+    if serv:
+        principale = max(serv, key=lambda p: p["importo"] or 0)   # l'incarico più grande è la progettazione vera e propria
+        if principale["sospesa_dal"]:
+            return {"codice": "progettazione", "livello": "ritardo",
+                    "testo": f"Progettazione sospesa dal {_data_it(principale['sospesa_dal'])} ({principale['motivo_sospensione'].lower()})"}
+        p = max(serv, key=lambda p: p["aggiudicata"])
+        return {"codice": "progettazione", "livello": "attesa", "testo": f"In progettazione: incarico affidato il {_data_it(p['aggiudicata'])}"}
+    return {"codice": "procedura", "livello": "attesa", "testo": "Procedura avviata (CIG), esito non ancora pubblicato"}
+
+
+def collega_anac(rows: list[dict]) -> None:
+    per_cup, avvisi, fasi, assegn = carica_anac()
+    for r in rows:
+        cigs = [c for c in per_cup.get(r["cup"], []) if c not in assegn or r["n"] in assegn[c]]
+        procs = sorted((procedura(c, avvisi, fasi) for c in cigs), key=lambda p: p["aggiudicata"] or p["avviso"] or "")
+        r["procedure"] = procs
+        r["fase"] = fase(r, procs)
+
+
 def main() -> None:
     rows = parse()
     errors = check(rows)
     prev = parse_prev()
     opencup = parse_opencup()
     usciti = enrich(rows, prev, opencup)
+    collega_anac(rows)
     geo = json.loads(SRC_GEO.read_text(encoding="utf-8")) if SRC_GEO.exists() else {}
     for r in rows:
         if str(r["n"]) in geo:
@@ -302,6 +399,7 @@ def main() -> None:
                        "url": "https://www.comune.verona.it/ocmultibinary/download/9466/201222/16/f1f082a0500bd23568cb74bb04913b9d.pdf/file/Programma%2Btriennale%2Bllpp%2B25%2B27%2B5%2Bvariazione.pdf",
                        "scheda_a": {k: float(v) for k, v in SCHEDA_A_PREV.items()}},
         "opencup_consultato": "2026-11-26",
+        "anac_consultato": ANAC_CONSULTATO,
         "interventi": [{k: j(v) for k, v in r.items()} for r in rows],
         "usciti": [{k: j(v) for k, v in u.items()} for u in sorted(usciti, key=lambda u: -u["importo_totale"])],
         "edifici": edifici,

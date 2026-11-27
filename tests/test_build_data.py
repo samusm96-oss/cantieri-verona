@@ -137,3 +137,53 @@ def test_circoscrizioni_coprono_il_comune():
     # ogni intervento con circoscrizioni precise è contato in ognuna delle sue
     attese = sum(len([c for c in r["circoscrizioni"] if c != "tutte"]) for r in rows)
     assert sum(f["properties"]["interventi"] for f in cs) == attese
+
+
+def _proc(**kw):
+    p = {"cig": "X", "natura": "Servizi", "oggetto": "progettazione", "avviso": None, "aggiudicata": None, "importo": None,
+         "inizio": None, "fine": None, "collaudo": None, "sospesa_dal": None, "motivo_sospensione": None}
+    p.update(kw)
+    return p
+
+
+def test_anno_cup():
+    assert b.anno_cup("I32F25000470004") == 2025
+    assert b.anno_cup("I33G19000010001") == 2019
+    assert b.anno_cup("") is None
+
+
+def test_fase_senza_cup_e_cup_fermo():
+    assert b.fase({"cup": ""}, [])["codice"] == "programma"
+    f = b.fase({"cup": "I33G19000010001"}, [])
+    assert f["codice"] == "cup" and f["livello"] == "ritardo" and "2019" in f["testo"]
+    assert b.fase({"cup": "I32F25000470004"}, [])["livello"] == "attesa"
+
+
+def test_fase_progettazione_e_sospensione_dell_incarico_principale():
+    piccolo = _proc(cig="A", aggiudicata="2024-12-11", importo=1745.43)
+    grande = _proc(cig="B", aggiudicata="2024-12-12", importo=30236.28, sospesa_dal="2025-04-11", motivo_sospensione="INTERFERENZE")
+    f = b.fase({"cup": "I39D24000210006"}, [piccolo, grande])
+    assert f["livello"] == "ritardo" and "11/04/2025" in f["testo"]
+    f = b.fase({"cup": "I39D24000210006"}, [piccolo, _proc(cig="B", aggiudicata="2024-12-12", importo=30236.28)])
+    assert f["codice"] == "progettazione" and f["livello"] == "attesa"
+
+
+def test_fase_lavori_prevale_sulla_progettazione():
+    procs = [_proc(aggiudicata="2025-01-01", importo=50000), _proc(natura="Lavori", avviso="2026-10-06")]
+    assert b.fase({"cup": "I32H25000540004"}, procs)["codice"] == "gara"
+    procs.append(_proc(natura="Lavori", aggiudicata="2026-11-01", importo=900000))
+    assert b.fase({"cup": "I32H25000540004"}, procs)["codice"] == "lavori"
+
+
+def test_cig_di_cup_condiviso_assegnati_al_lotto_giusto():
+    rows = b.parse()
+    b.enrich(rows, b.parse_prev(), b.parse_opencup())
+    b.collega_anac(rows)
+    by = {r["n"]: r for r in rows}
+    cig = lambda n: {p["cig"] for p in by[n]["procedure"]}
+    assert "B4BFE9E6E3" in cig(23) and "B4BFE9E6E3" not in cig(24)
+    assert "B4C6EFF3D2" in cig(24) and "B8CB6412C1" in cig(25) and "B8CB6412C1" not in cig(23)
+    # ogni CIG dell'abbinamento ANAC finisce in almeno un intervento
+    tutti = {p["cig"] for r in rows for p in r["procedure"]}
+    righe = [l for l in b.SRC_CIG_CUP.read_text(encoding="utf-8").splitlines() if l and l[0] == "B"]
+    assert tutti == {l.split(";")[0] for l in righe}

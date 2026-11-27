@@ -14,6 +14,8 @@ data/raw/scheda_d_2026_2028.md   Scheda D del programma 2026-2028 (fonte primari
 data/raw/scheda_d_2025_2027.md   Scheda D del programma 2025-2027 (per il confronto)
 data/raw/opencup.tsv             schede OpenCUP: anno del CUP, costo, finanziamento, luogo
 data/raw/edifici_osm.json        sagome OpenStreetMap degli 8 edifici evidenziati sulla mappa
+data/raw/anac_*.{csv,json}       ANAC: CIG collegati ai CUP, avvisi, aggiudicazioni, contratti, SAL, sospensioni
+data/raw/circoscrizioni_osm.json confini delle 8 circoscrizioni (OSM); comune_istat.json confine comunale
 scripts/build_data.py            parsing, confronti, categorie, circoscrizioni, controlli dei totali
 scripts/geocode.py               coordinate per la mappa (Nominatim, da lanciare in locale)
 data/programma_2026_2028.csv     dataset pulito (riusabile da chiunque)
@@ -76,10 +78,41 @@ pagina principale sia in `citta.html` (a tutto schermo, con pannello delle circo
 - **Velocità**: stile, indice delle tile e territorio arrivano in parallelo; tutti gli strati sono nello
   stile fin dal primo disegno e le tile si scaricano solo dentro il riquadro del Comune.
 
+## A che punto sono davvero (fasi ANAC)
+
+Per ogni intervento con CUP, `build_data.py` cerca le procedure collegate nella banca dati dei contratti
+pubblici ANAC e ne ricava la fase più avanzata documentata, con una frase e un colore:
+
+| Fase | Quando |
+|---|---|
+| Solo nel programma | l'intervento non ha CUP |
+| CUP, nessuna procedura | CUP presente, nessun CIG collegato; in rosso se il CUP è del 2023 o prima |
+| In progettazione | incarichi tecnici (progettazione, sicurezza, indagini) affidati; in rosso se l'incarico principale è sospeso |
+| Gara / procedura avviata | avviso per i lavori pubblicato, o CIG acquisito senza esito |
+| Lavori | contratto dei lavori aggiudicato, iniziato o concluso |
+
+I dati, consultati il 27/11/2026 e salvati in `data/raw/anac_*`:
+
+1. **Abbinamento CIG-CUP**: dataset `cup` di [dati.anticorruzione.it](https://dati.anticorruzione.it/opendata)
+   (7,2 milioni di righe): 12 dei 65 CUP hanno almeno un CIG, 16 in tutto.
+2. **Avvisi**: [Piattaforma di pubblicità a valore legale](https://pubblicitalegale.anticorruzione.it)
+   (dal 2024), cercati per CIG: oggetto, tipo di procedura, aggiudicatario, link ai documenti.
+3. **Ciclo del contratto**: dataset `aggiudicazioni`, `aggiudicatari`, `avvio-contratto`,
+   `stati-avanzamento`, `sospensioni`, `varianti`, `fine-contratto`, `collaudo` (file completi e
+   aggiornamenti mensili fino a novembre 2026). Agli aggiudicatari è tolto il codice fiscale.
+
+I file ANAC sono zip da 40-150 MB: sono stati letti in streaming e filtrati per CIG/CUP, tenendo
+solo le righe pertinenti. Se un CUP è condiviso da più interventi, `anac_assegnazioni.json` dice a
+quale lotto va ciascun CIG.
+
+**Limiti**: lavori eseguiti dentro un accordo quadro con un altro CUP, o procedure in cui il CUP non è
+stato indicato, non risultano. "Nessuna procedura" significa nessuna traccia pubblica collegata al
+CUP, non per forza che nulla sia stato fatto.
+
 ## Prossimi passi
 
-1. **Gara e lavori**: collegare i CUP alla banca dati dei contratti pubblici ANAC (CIG, aggiudicazioni,
-   stati di avanzamento). Il portale open data ANAC non era raggiungibile dall'ambiente di sviluppo.
+1. **Aggiornamento automatico**: rileggere ogni mese i file ANAC (escono aggiornamenti mensili) e le
+   variazioni del programma, e pubblicare cosa è cambiato.
 2. **Mappa**: 49 interventi collocati (27/11/2026). Mancano Caserma Rossani, Palazzo Erbisti, piscina
    Castagnetti e impianto Avesani, che Nominatim non trova: si possono aggiungere a mano in
    `data/raw/geocache.json`. Una correzione manuale è già lì: "Corso Castelvecchio" restituiva Corso Cavour.
@@ -90,7 +123,7 @@ pagina principale sia in `citta.html` (a tutto schermo, con pannello delle circo
 
 - Codice: MIT (vedi `LICENSE`).
 - Dati: elaborazione di dati pubblici del Comune di Verona (programmi triennali dei lavori pubblici)
-  e di OpenCUP; citare le fonti originali in caso di riuso. Mappa: © OpenStreetMap contributors.
+  di OpenCUP e dell'ANAC (open data, CC BY 4.0); citare le fonti originali in caso di riuso. Mappa: © OpenStreetMap contributors.
 
 ## Pubblicazione
 
