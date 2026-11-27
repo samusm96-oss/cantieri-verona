@@ -11,7 +11,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #e2d6c1; }
   #viewer { position: absolute; inset: 0; }
-  #strati { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  #strati { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
   #strati .hit { pointer-events: auto; cursor: pointer; }
   .glass { background: var(--glass); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
     border-radius: 16px; box-shadow: 0 8px 30px rgba(40, 30, 20, .18); }
@@ -88,7 +88,7 @@
     animationTime: 0.9, springStiffness: 8, gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
     background: "#e2d6c1", immediateRender: false, blendTime: 0.15,
   });
-  viewer.addOnceHandler("tile-drawn", () => $("wait").remove());
+  viewer.addOnceHandler("tile-loaded", () => setTimeout(() => $("wait")?.remove(), 300));
   setTimeout(() => $("wait")?.remove(), 12000);
   $("zin").onclick = () => viewer.viewport.zoomBy(1.6); $("zout").onclick = () => viewer.viewport.zoomBy(1 / 1.6);
   $("tutto").onclick = () => viewer.viewport.goHome();
