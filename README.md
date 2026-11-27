@@ -78,6 +78,25 @@ pagina principale sia in `citta.html` (a tutto schermo, con pannello delle circo
 - **Velocità**: stile, indice delle tile e territorio arrivano in parallelo; tutti gli strati sono nello
   stile fin dal primo disegno e le tile si scaricano solo dentro il riquadro del Comune.
 
+## Il plastico del centro (pilota)
+
+`web/plastico.html` mostra il centro storico come un plastico visto in obliquo, con i cantieri sopra.
+È un'unica immagine grande (8000 px) disegnata in anticipo e tagliata in tessere zoomabili, come le
+mappe di [Mini Cidades](https://miniworld.marceloeduardo.com), ma solo con dati aperti.
+
+1. `data/raw/osm_centro.json.gz`: estratto Overpass di OpenStreetMap (edifici, strade, acqua, verde,
+   alberi) del centro; `scripts/plastico/prepara.py` lo trasforma in `scena.geojson` (altezze da
+   `height`/`building:levels`, altrimenti stimate; strade allargate secondo la classe; alberi nei parchi).
+2. `scripts/plastico/render.py`: Blender 5.3 come modulo Python (`pip install bpy`), motore Cycles su
+   CPU, camera ortografica inclinata di 45°, palette calda (coppi, pietra, Adige, verde). `tasselli.sh`
+   disegna a 12 tasselli sovrapposti (la memoria non basta per 40 megapixel in un colpo) e
+   `unisci.py` li unisce.
+3. `scripts/plastico/tessere.py`: piramide Deep Zoom (DZI) in WebP; il sito la mostra con
+   [OpenSeadragon](https://openseadragon.github.io) (in `web/vendor/`, licenza BSD).
+4. `scripts/plastico/strati.py`: la camera è ortografica, quindi ogni punto (lon, lat, quota) va in un
+   pixel con una trasformazione affine (`plastico/proiezione.json`); così cerchi dei cantieri e tetti
+   degli edifici evidenziati cadono esattamente sul disegno.
+
 ## A che punto sono davvero (fasi ANAC)
 
 Per ogni intervento con CUP, `build_data.py` cerca le procedure collegate nella banca dati dei contratti
