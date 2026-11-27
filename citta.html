@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verona in 3D – i cantieri del Comune</title>
+<title>La mappa dei cantieri – Comune di Verona</title>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preconnect" href="https://tiles.mapterhorn.com" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
@@ -11,7 +11,7 @@
   :root { --ink: #1d2433; --muted: #5d6778; --accent: #8c1c2b; --glass: rgba(255, 255, 255, .86);
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #eef2f6; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f5f3ef; }
   #map { position: absolute; inset: 0; }
   .glass { background: var(--glass); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
     border-radius: 16px; box-shadow: 0 8px 30px rgba(20, 30, 50, .16); }
@@ -59,6 +59,14 @@
   .pop li b { display: block; }
   .pop .m { color: var(--muted); }
   .pop button { margin-top: 8px; font: inherit; font-size: 12px; border: 0; background: var(--accent); color: #fff; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+  .maplibregl-popup.tip .maplibregl-popup-content { padding: 7px 10px; font-size: 12px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.14); pointer-events: none; }
+  .maplibregl-popup.tip .maplibregl-popup-tip { display: none; }
+  .maplibregl-popup.tip span { color: #5d6778; white-space: nowrap; }
+  .pop .fase { display: inline-block; margin: 3px 0 2px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #eceff3; color: #3a4456; }
+  .pop .fase-ok { background: #e3f2e6; color: #1d6b33; }
+  .pop .fase-attesa { background: #fdf0d8; color: #8a5a00; }
+  .pop .fase-ritardo { background: #fbe3df; color: #9b2a1a; }
+  .pop li .m { display: block; }
   [hidden] { display: none !important; }
   @media (max-width: 1150px) { .note { display: none; } }
   @media (max-width: 700px) {
@@ -72,12 +80,12 @@
 </style>
 </head>
 <body>
-  <div id="map" aria-label="Verona in 3D con i cantieri del Comune"></div>
+  <div id="map" aria-label="Mappa dei cantieri del Comune di Verona"></div>
 
   <aside class="panel glass">
     <a class="back" href="./">← Cantieri Verona</a>
-    <h1>Verona in 3D</h1>
-    <p>Le opere del Programma triennale 2026-2028 nel Comune di Verona, circoscrizione per circoscrizione. Scegli una circoscrizione per entrarci; da vicino edifici colorati e colonne alte quanto il costo mostrano i singoli cantieri.</p>
+    <h1>La mappa dei cantieri</h1>
+    <p>Le opere del Programma triennale 2026-2028 nel Comune di Verona, circoscrizione per circoscrizione. Scegli una circoscrizione per entrarci; da vicino ogni cerchio è un cantiere, grande quanto costa, e gli edifici colorati sono quelli su cui si lavora.</p>
     <div class="stats" id="stats"></div>
 
     <h2>Le 8 circoscrizioni</h2>
@@ -99,25 +107,17 @@
       </span>
     </div>
     <div class="row">
-      <span class="seg" id="segLuce" role="group" aria-label="Luce">
-        <button type="button" data-v="mattina" aria-pressed="false">Mattina</button>
-        <button type="button" data-v="giorno" aria-pressed="true">Mezzogiorno</button>
-        <button type="button" data-v="tramonto" aria-pressed="false">Tramonto</button>
-      </span>
-    </div>
-    <div class="row">
       <button class="btn" id="tour" type="button">▶ Tour dei cantieri</button>
-      <button class="btn ghost" id="vista" type="button">Vista 2D</button>
       <button class="btn ghost" id="tutto" type="button">Tutto il comune</button>
     </div>
   </aside>
 
   <div class="caption glass" id="caption" hidden aria-live="polite"><small id="capStep"></small><b id="capTitle"></b><span id="capSub"></span></div>
   <div class="legend glass" id="legend"></div>
-  <div class="note glass">Città e circoscrizioni: © OpenStreetMap, OpenFreeMap. Rilievo: Mapterhorn. Confine comunale: ISTAT. Altezze degli edifici colorati indicative.</div>
+  <div class="note glass">Mappa e circoscrizioni: © OpenStreetMap, OpenFreeMap. Rilievo: Mapterhorn. Confine comunale: ISTAT.</div>
 
 <script src="vendor/maplibre-gl.js"></script>
-<script src="mappa3d.js"></script>
+<script src="mappa.js"></script>
 <script>
 (async function () {
   "use strict";
@@ -168,7 +168,8 @@
   $("dBack").addEventListener("click", () => ctl.comune());
   $("tutto").addEventListener("click", () => ctl.comune());
 
-  const legend = m => { $("legend").innerHTML = ctl.legend(m).map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join(""); };
+  const legend = m => { $("legend").innerHTML = ctl.legend(m).map(([c, t]) => `<span><i style="background:${c};border-radius:50%"></i>${t}</span>`).join("") +
+    `<span style="flex-basis:100%">● cerchio: area proporzionale al costo · ▬ edificio colorato: cantiere su quell'edificio · tinta delle circoscrizioni: più scura = più euro</span>`; };
   legend("cat");
   const seg = (id, fn) => $(id).addEventListener("click", e => {
     const b = e.target.closest("button[data-v]"); if (!b) return;
@@ -176,10 +177,7 @@
     fn(b.dataset.v);
   });
   seg("segColor", v => { ctl.setColorMode(v); legend(v); });
-  seg("segLuce", v => ctl.setLuce(v));
   $("tour").addEventListener("click", () => ctl.tour(10));
-  $("vista").textContent = ctl.map.getPitch() < 5 ? "Vista 3D" : "Vista 2D";
-  $("vista").addEventListener("click", () => { $("vista").textContent = ctl.toggle3d() ? "Vista 3D" : "Vista 2D"; });
 })();
 </script>
 </body>

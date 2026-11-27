@@ -87,7 +87,7 @@
   .b-late { background: #fdecea; color: #8c1c2b; }
   .b-cost { background: #fff4e0; color: #7a4a0c; }
   .oc { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
-  #map { height: 540px; border-radius: 10px; border: 1px solid var(--line); background: #ecebe6; }
+  #map { height: 560px; border-radius: 10px; border: 1px solid var(--line); background: #f5f3ef; }
   .map-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 13px; }
   .map-tools select, .map-tools button { font: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
   .map-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
@@ -110,6 +110,14 @@
     .bar-row { grid-template-columns: 1fr auto; }
     .bar-track { grid-column: 1 / -1; grid-row: 2; }
   }
+  .maplibregl-popup.tip .maplibregl-popup-content { padding: 7px 10px; font-size: 12px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.14); pointer-events: none; }
+  .maplibregl-popup.tip .maplibregl-popup-tip { display: none; }
+  .maplibregl-popup.tip span { color: #5d6778; white-space: nowrap; }
+  .pop .fase { display: inline-block; margin: 3px 0 2px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #eceff3; color: #3a4456; }
+  .pop .fase-ok { background: #e3f2e6; color: #1d6b33; }
+  .pop .fase-attesa { background: #fdf0d8; color: #8a5a00; }
+  .pop .fase-ritardo { background: #fbe3df; color: #9b2a1a; }
+  .pop li .m { display: block; }
 </style>
 </head>
 <body>
@@ -155,12 +163,10 @@
       <div class="map-tools">
         <label for="mapColor">Colora per</label>
         <select id="mapColor"><option value="cat">Tipo di opera</option><option value="rinvio">Fondi rinviati</option></select>
-        <label for="mapLuce">Luce</label>
-        <select id="mapLuce"><option value="mattina">Mattina</option><option value="giorno" selected>Mezzogiorno</option><option value="tramonto">Tramonto</option></select>
-        <button id="map3d" type="button">Vista 2D</button>
-        <a href="citta.html" style="margin-left:auto;color:var(--accent);font-weight:600;text-decoration:none">Apri la città 3D a tutto schermo →</a>
+        <button id="mapTutto" type="button">Tutto il comune</button>
+        <a href="citta.html" style="margin-left:auto;color:var(--accent);font-weight:600;text-decoration:none">Apri la mappa a tutto schermo →</a>
       </div>
-      <div id="map" aria-label="Mappa 3D dei cantieri"></div>
+      <div id="map" aria-label="Mappa dei cantieri"></div>
       <div class="map-legend" id="map-legend"></div>
       <p class="sub" style="margin-top:8px" id="map-note"></p>
     </div>
@@ -289,15 +295,15 @@
     render(); $("q").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  // --- Mappa 3D: edifici evidenziati + colonne ---------------------------------
+  // --- Mappa: edifici evidenziati + cerchi proporzionali ---------------------------------
   const edif = D.edifici || [];
   const colRows = rows.filter(r => r.geo && !r.edificio);
   if (colRows.length || edif.length) {
     $("map-todo").hidden = true; $("map-box").hidden = false;
     const nOnBld = sum(edif, e => e.interventi.length);
-    $("map-note").textContent = `${nOnBld + colRows.length} interventi su ${rows.length} sulla mappa: ${nOnBld} colorando l'edificio interessato (sagome OpenStreetMap, altezze indicative), ${colRows.length} come colonne alte in proporzione al costo (15 m + 60 m per milione di euro), sulla città 3D del solo Comune di Verona, divisa nelle 8 circoscrizioni (tinta più scura = più euro; clicca per entrarci). Le opere diffuse e le piste ciclabili non hanno un punto preciso e restano solo nell'elenco.`;
+    $("map-note").textContent = `${nOnBld + colRows.length} interventi su ${rows.length} sulla mappa: ${nOnBld} colorando l'edificio interessato (sagome OpenStreetMap), ${colRows.length} come cerchi con l'area proporzionale al costo, sul solo Comune di Verona diviso nelle 8 circoscrizioni (tinta più scura = più euro; clicca per entrarci). Le opere diffuse e le piste ciclabili non hanno un punto preciso e restano solo nell'elenco.`;
     const load = src => new Promise((ok, ko) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => ko(new Error(src)); document.head.appendChild(el); });
-    load("vendor/maplibre-gl.js").then(() => load("mappa3d.js")).then(initMap)
+    load("vendor/maplibre-gl.js").then(() => load("mappa.js")).then(initMap)
       .catch(err => { $("map-note").textContent = "La mappa non si è caricata: " + err.message; });
   }
 
@@ -313,13 +319,11 @@
     window.__map = ctl.map;
     const legend = () => {
       $("map-legend").innerHTML = ctl.legend($("mapColor").value).map(([c, t]) => `<span><i style="background:${c}"></i>${esc(t)}</span>`).join("") +
-        `<span>▮ colonna: altezza proporzionale al costo · ▭ edificio colorato: intervento su quell'edificio</span>`;
+        `<span>● cerchio: area proporzionale al costo · ▬ edificio colorato: intervento su quell'edificio</span>`;
     };
     legend();
-    $("map3d").textContent = ctl.map.getPitch() < 5 ? "Vista 3D" : "Vista 2D";
-    $("map3d").addEventListener("click", () => { $("map3d").textContent = ctl.toggle3d() ? "Vista 3D" : "Vista 2D"; });
+    $("mapTutto").addEventListener("click", () => ctl.comune());
     $("mapColor").addEventListener("change", e => { ctl.setColorMode(e.target.value); legend(); });
-    $("mapLuce").addEventListener("change", e => ctl.setLuce(e.target.value));
     $("fCirc").addEventListener("change", e => e.target.value ? ctl.circoscrizione(e.target.value) : ctl.comune());
   }
 
@@ -408,7 +412,7 @@
     Dati estratti automaticamente dai PDF: le somme per anno di entrambi i programmi coincidono al centesimo con i totali ufficiali delle rispettive Schede A, ma descrizioni abbreviate e categorie
     (assegnate da noi in base alla descrizione) vanno verificate. Progetto civico indipendente, non affiliato al Comune di Verona.`;
 
-  // ?n=1,2 apre l'elenco filtrato su quegli interventi (usato dalla pagina della città 3D)
+  // ?n=1,2 apre l'elenco filtrato su quegli interventi (usato dalla mappa a tutto schermo)
   const qn = new URLSearchParams(location.search).get("n");
   if (qn && /^\d+(,\d+)*$/.test(qn)) focusN = qn.split(",").map(Number);
   render();
