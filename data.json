@@ -72,7 +72,13 @@
    "delta_costo": null,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "nuovo nel 2026"
+   "stato_programma": "nuovo nel 2026",
+   "geo": {
+    "lat": 45.439021,
+    "lon": 10.994932,
+    "query": "Arena di Verona",
+    "luogo": "Arena di Verona, Piazza Bra, Cittadella, Centro storico, Verona"
+   }
   },
   {
    "n": 3,
@@ -131,7 +137,13 @@
    },
    "circ_fonte": "OpenCUP",
    "delta_cup": 1000000.0,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.439954,
+    "lon": 10.987865,
+    "query": "Museo di Castelvecchio, Verona",
+    "luogo": "Museo di Castelvecchio, 2, Corso Castelvecchio, Cittadella, Centro storico, Verona"
+   }
   },
   {
    "n": 5,
@@ -168,7 +180,13 @@
     "titolo_cup": "Sostituzione vetri illuminazione naturale Scavi Scaligeri"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.443188,
+    "lon": 10.998825,
+    "query": "Cortile del Tribunale, Verona",
+    "luogo": "Cortile del Tribunale, Città antica, Centro storico, Verona"
+   }
   },
   {
    "n": 6,
@@ -205,7 +223,13 @@
     "titolo_cup": "Restauro conservativo di Torre Mozza tramite sponsorizzazione"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.442931,
+    "lon": 10.998035,
+    "query": "Cortile del Mercato Vecchio, Verona",
+    "luogo": "Cortile del Mercato Vecchio, Città antica, Centro storico, Verona"
+   }
   },
   {
    "n": 7,
@@ -270,7 +294,13 @@
     "titolo_cup": "Adeguamento antincendio nido Filastrocca"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.421783,
+    "lon": 10.96171,
+    "query": "Salita Santa Lucia, Verona",
+    "luogo": "Salita Santa Lucia, Santa Lucia, Sud-Ovest, Verona"
+   }
   },
   {
    "n": 9,
@@ -304,7 +334,13 @@
     "localizzazione": "Via Centro 207, Verona",
     "titolo_cup": "Adeguamento antincendio La Coccinella"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.407543,
+    "lon": 10.985856,
+    "query": "Via Centro 207, Verona",
+    "luogo": "207, Via Centro, Borgo Roma, Sud, Verona"
+   }
   },
   {
    "n": 10,
@@ -338,7 +374,13 @@
     "localizzazione": "Via Teodolinda 3, Verona",
     "titolo_cup": "Adeguamento antincendio nido Maggiociondolo"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.40599,
+    "lon": 10.997224,
+    "query": "Via Teodolinda 3, Verona",
+    "luogo": "3, Via di Teodolinda, Borgo Roma, Sud, Palazzina, Verona"
+   }
   },
   {
    "n": 11,
@@ -373,7 +415,13 @@
     "localizzazione": "Via Emo 3, Verona",
     "titolo_cup": "Riqualificazione energetica Scuola dell'infanzia Aquilone"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.450057,
+    "lon": 10.969204,
+    "query": "Via Emo 3, Verona",
+    "luogo": "Via Angelo Emo, Saval, Ovest, Verona"
+   }
   },
   {
    "n": 12,
@@ -435,7 +483,13 @@
     "localizzazione": "Via F. da Levanto, Verona",
     "titolo_cup": "Forte Procolo: restauro traverse con caponiera, fase 3"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.45095,
+    "lon": 10.975204,
+    "query": "Forte Procolo, Verona",
+    "luogo": "Forte San Procolo, Via Francesco da Levanto, Ovest, Verona"
+   }
   },
   {
    "n": 14,
@@ -518,7 +572,13 @@
     "localizzazione": "Via Sogare, Verona",
     "titolo_cup": "Finiture esterne del Parco Polisportivo della Spianà"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.43764,
+    "lon": 10.960625,
+    "query": "Via Sogare, Verona",
+    "luogo": "Via Sogare, Borgo Milano, Ovest, Verona"
+   }
   },
   {
    "n": 17,
@@ -545,7 +605,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 700000.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.43658,
+    "lon": 10.96404,
+    "query": "Piazzale Atleti Azzurri d'Italia, Verona",
+    "luogo": "Piazzale Atleti Azzurri d'Italia, Borgo Milano, Ovest, Verona"
+   }
   },
   {
    "n": 18,
@@ -579,7 +645,13 @@
     "localizzazione": "Via Montorio, Verona",
     "titolo_cup": "Gavagnin Softball - nuovi spogliatoi e servizi"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.446228,
+    "lon": 11.02493,
+    "query": "Via Montorio, Verona",
+    "luogo": "Via Montorio, Borgo Venezia, Est, San Felice Extra, Verona"
+   }
   },
   {
    "n": 19,
@@ -811,7 +883,13 @@
     "localizzazione": "Varie",
     "titolo_cup": "Riqualificazione del percorso delle mura di Verona (POR FESR 2021-2027)"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.435328,
+    "lon": 10.98008,
+    "query": "Porta Palio, Verona",
+    "luogo": "Porta Palio, Viale Luciano Dal Cero, San Zeno, Centro storico, Verona"
+   }
   },
   {
    "n": 26,
@@ -876,7 +954,13 @@
     "titolo_cup": "Continuità elettrica Arena di Verona - Stralcio B"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.439021,
+    "lon": 10.994932,
+    "query": "Arena di Verona",
+    "luogo": "Arena di Verona, Piazza Bra, Cittadella, Centro storico, Verona"
+   }
   },
   {
    "n": 28,
@@ -913,7 +997,13 @@
     "titolo_cup": "Riqualificazione di via Boscomantico"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.463807,
+    "lon": 10.938818,
+    "query": "Via Boscomantico, Verona",
+    "luogo": "Via Boscomantico, Bionde, Ovest, Parona, Verona"
+   }
   },
   {
    "n": 29,
@@ -1008,7 +1098,13 @@
     "titolo_cup": "Percorso protetto per l'utenza debole in via Campagnole"
    },
    "circ_fonte": "descrizione",
-   "stato_programma": "nuovo nel 2026"
+   "stato_programma": "nuovo nel 2026",
+   "geo": {
+    "lat": 45.426641,
+    "lon": 11.048996,
+    "query": "Via Campagnole, Verona",
+    "luogo": "Via Campagnole, Molini, Sud-Est, Verona"
+   }
   },
   {
    "n": 32,
@@ -1075,7 +1171,13 @@
     "titolo_cup": "Sottoservizi e allacciamenti su via Sogare per il parco Spianà"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.43764,
+    "lon": 10.960625,
+    "query": "Via Sogare, Verona",
+    "luogo": "Via Sogare, Borgo Milano, Ovest, Verona"
+   }
   },
   {
    "n": 34,
@@ -1113,7 +1215,13 @@
     "titolo_cup": "Rotatorie su via Albere Nord e Sud"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.428924,
+    "lon": 10.958952,
+    "query": "Via Albere, Verona",
+    "luogo": "Via Albere, San Massimo, Ovest, Verona"
+   }
   },
   {
    "n": 35,
@@ -1150,7 +1258,13 @@
     "titolo_cup": "Sistemazione intersezione nodo Porta Vescovo con linea filoviaria"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.439596,
+    "lon": 11.014674,
+    "query": "Porta Vescovo, Verona",
+    "luogo": "Porta Vescovo, Salita Santo Sepolcro, Veronetta, Centro storico, Verona"
+   }
   },
   {
    "n": 36,
@@ -1181,7 +1295,13 @@
     "titolo_cup": "Restauro strada romana e deflusso acque meteoriche in via Dante"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "nuovo nel 2026"
+   "stato_programma": "nuovo nel 2026",
+   "geo": {
+    "lat": 45.443059,
+    "lon": 10.998407,
+    "query": "Via Dante, Verona",
+    "luogo": "Via Dante Alighieri, Città antica, Centro storico, Verona"
+   }
   },
   {
    "n": 37,
@@ -1218,7 +1338,13 @@
     "titolo_cup": "Adeguamento e rifacimento marciapiede in via Valdonega"
    },
    "circ_fonte": "descrizione",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.45322,
+    "lon": 11.002039,
+    "query": "Via Valdonega, Verona",
+    "luogo": "Via Valdonega, Valdonega, Nord-Ovest, Poiano, Verona"
+   }
   },
   {
    "n": 38,
@@ -1379,7 +1505,13 @@
     "titolo_cup": "Palazzo Barbieri: interventi per certificato prevenzione incendi"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.437921,
+    "lon": 10.993731,
+    "query": "Palazzo Barbieri, Verona",
+    "luogo": "Palazzo Barbieri, Largo Divisione Pasubio, Cittadella, Centro storico, Verona"
+   }
   },
   {
    "n": 43,
@@ -1453,7 +1585,13 @@
     "titolo_cup": "Casa di Giulietta - interventi per certificato prevenzione incendi"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.441923,
+    "lon": 10.998371,
+    "query": "Via Cappello, Verona",
+    "luogo": "Via Cappello, Città antica, Centro storico, Verona"
+   }
   },
   {
    "n": 45,
@@ -1490,7 +1628,13 @@
     "titolo_cup": "Restauro del Ponte Scaligero di Castelvecchio"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.439597,
+    "lon": 10.987395,
+    "query": "Castelvecchio, Verona",
+    "luogo": "Castelvecchio, Corso Cavour, Cittadella, Centro storico, Verona"
+   }
   },
   {
    "n": 46,
@@ -1521,7 +1665,13 @@
     "titolo_cup": "Nuovi servizi igienici e abbattimento barriere architettoniche, Castelvecchio"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "nuovo nel 2026"
+   "stato_programma": "nuovo nel 2026",
+   "geo": {
+    "lat": 45.439597,
+    "lon": 10.987395,
+    "query": "Castelvecchio, Verona",
+    "luogo": "Castelvecchio, Corso Cavour, Cittadella, Centro storico, Verona"
+   }
   },
   {
    "n": 47,
@@ -1558,7 +1708,13 @@
     "titolo_cup": "Restauro Arca di Mastino"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.44352,
+    "lon": 10.999277,
+    "query": "Via Arche Scaligere, Verona",
+    "luogo": "Via Arche Scaligere, Città antica, Centro storico, Verona"
+   }
   },
   {
    "n": 48,
@@ -1595,7 +1751,13 @@
     "titolo_cup": "Adeguamento statico e funzionale cavalcaferrovia di Strada dell'Alpo"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.404561,
+    "lon": 10.954712,
+    "query": "Strada dell'Alpo, Verona",
+    "luogo": "Strada dell'Alpo, Monsuà, Sud-Ovest, Madonna di Dossobuono, Verona"
+   }
   },
   {
    "n": 49,
@@ -1763,7 +1925,13 @@
     "localizzazione": "Via Gran Sasso",
     "titolo_cup": "Riqualificazione impianto sportivo De Stefani"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.427527,
+    "lon": 11.05218,
+    "query": "Via Gran Sasso, Verona",
+    "luogo": "Via Gran Sasso, Molini, Sud-Est, Verona"
+   }
   },
   {
    "n": 55,
@@ -1923,7 +2091,13 @@
     "titolo_cup": "Recupero, forestazione e percorso naturale ex Forte Chievo"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "nuovo nel 2026"
+   "stato_programma": "nuovo nel 2026",
+   "geo": {
+    "lat": 45.460035,
+    "lon": 10.937693,
+    "query": "Forte Chievo, Verona",
+    "luogo": "Forte Chievo, Via Turbina, Bionde, Ovest, Parona, Verona"
+   }
   },
   {
    "n": 60,
@@ -1985,7 +2159,13 @@
     "localizzazione": "Via Marin Faliero, Verona",
     "titolo_cup": "Rifacimento copertura e adeguamenti Centro polifunzionale del Saval"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.454244,
+    "lon": 10.966022,
+    "query": "Via Marin Faliero, Verona",
+    "luogo": "Via Marin Faliero, Saval, Ovest, Quinzano, Verona"
+   }
   },
   {
    "n": 62,
@@ -2092,7 +2272,13 @@
     "localizzazione": "Piazzale Atleti Azzurri d'Italia, Verona",
     "titolo_cup": "Riqualificazione generale del Palaforum"
    },
-   "stato_programma": "nuovo nel 2026"
+   "stato_programma": "nuovo nel 2026",
+   "geo": {
+    "lat": 45.43658,
+    "lon": 10.96404,
+    "query": "Piazzale Atleti Azzurri d'Italia, Verona",
+    "luogo": "Piazzale Atleti Azzurri d'Italia, Borgo Milano, Ovest, Verona"
+   }
   },
   {
    "n": 65,
@@ -2126,7 +2312,13 @@
     "localizzazione": "Via Taormina, Verona",
     "titolo_cup": "Ristrutturazione ex Cinema Teatro di Borgo Nuovo"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.451369,
+    "lon": 10.95954,
+    "query": "Via Taormina, Verona",
+    "luogo": "Via Taormina, Borgo Nuovo, Ovest, Verona"
+   }
   },
   {
    "n": 66,
@@ -2153,7 +2345,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.442606,
+    "lon": 10.988812,
+    "query": "Arsenale, Verona",
+    "luogo": "Arsenale, Via Alfredo Cappellini, Borgo Trento, Nord-Ovest, Verona"
+   }
   },
   {
    "n": 67,
@@ -2174,7 +2372,13 @@
    "delta_costo": null,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "nuovo nel 2026"
+   "stato_programma": "nuovo nel 2026",
+   "geo": {
+    "lat": 45.442606,
+    "lon": 10.988812,
+    "query": "Arsenale, Verona",
+    "luogo": "Arsenale, Via Alfredo Cappellini, Borgo Trento, Nord-Ovest, Verona"
+   }
   },
   {
    "n": 68,
@@ -2195,7 +2399,13 @@
    "delta_costo": null,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "nuovo nel 2026"
+   "stato_programma": "nuovo nel 2026",
+   "geo": {
+    "lat": 45.458171,
+    "lon": 11.063589,
+    "query": "Montorio, Verona",
+    "luogo": "Montorio, Verona, Veneto, 37141"
+   }
   },
   {
    "n": 69,
@@ -2384,7 +2594,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 800000.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.445367,
+    "lon": 11.036937,
+    "query": "Via Montelungo, Verona",
+    "luogo": "Via Montelungo, Borgo Trieste, Est, San Felice Extra, Verona"
+   }
   },
   {
    "n": 76,
@@ -2495,7 +2711,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 1620000.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.437974,
+    "lon": 10.974502,
+    "query": "Via Camuzzoni, Verona",
+    "luogo": "Via Giulio Camuzzoni, Borgo Milano, Ovest, Verona"
+   }
   },
   {
    "n": 80,
@@ -2559,7 +2781,13 @@
     "localizzazione": "Intersezione via Ligabò, via Dal Vino e via Campo Marzo, Verona",
     "titolo_cup": "Realizzazione rotatoria"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.432634,
+    "lon": 11.010485,
+    "query": "via Ligabò, Verona",
+    "luogo": "Via Luciano Ligabò, Porto San Pancrazio, Sud-Est, Verona"
+   }
   },
   {
    "n": 82,
@@ -2710,7 +2938,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.45095,
+    "lon": 10.975204,
+    "query": "Forte Procolo, Verona",
+    "luogo": "Forte San Procolo, Via Francesco da Levanto, Ovest, Verona"
+   }
   },
   {
    "n": 87,
@@ -2744,7 +2978,13 @@
     "localizzazione": "Piazza Arsenale, Verona",
     "titolo_cup": "Arsenale del Gusto - Lotto 4"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.442606,
+    "lon": 10.988812,
+    "query": "Arsenale, Verona",
+    "luogo": "Arsenale, Via Alfredo Cappellini, Borgo Trento, Nord-Ovest, Verona"
+   }
   },
   {
    "n": 88,
@@ -2975,7 +3215,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.459079,
+    "lon": 11.065625,
+    "query": "Via Lanificio, Montorio, Verona",
+    "luogo": "Via Lanificio, Nord-Est, Montorio, Verona"
+   }
   },
   {
    "n": 97,
@@ -3002,7 +3248,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.471485,
+    "lon": 11.015498,
+    "query": "Poiano, Verona",
+    "luogo": "Poiano, Verona, Veneto, 37142"
+   }
   },
   {
    "n": 98,
@@ -3036,7 +3288,13 @@
     "localizzazione": "Lungadige Attiraglio",
     "titolo_cup": "Riqualificazione palestra ex Scuola Americana"
    },
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.473348,
+    "lon": 10.950288,
+    "query": "Lungadige Attiraglio, Verona",
+    "luogo": "Lungadige Attiraglio, Santa Cristina, Nord-Ovest, Parona, Verona"
+   }
   },
   {
    "n": 99,
@@ -3063,7 +3321,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.446228,
+    "lon": 11.02493,
+    "query": "Via Montorio, Verona",
+    "luogo": "Via Montorio, Borgo Venezia, Est, San Felice Extra, Verona"
+   }
   },
   {
    "n": 100,
@@ -3172,7 +3436,13 @@
    "delta_costo": 0.0,
    "rinvio_2026": 1080000.0,
    "opencup": null,
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.462963,
+    "lon": 11.00752,
+    "query": "Villa Are, Verona",
+    "luogo": "Villa Are, Via Torricelle, Valdonega, Nord-Ovest, Poiano, Verona"
+   }
   },
   {
    "n": 104,
@@ -3224,7 +3494,13 @@
     "titolo_cup": "Teatro Romano: restauro e consolidamento statico"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "non trovato nel 2025-27"
+   "stato_programma": "non trovato nel 2025-27",
+   "geo": {
+    "lat": 45.447684,
+    "lon": 11.00101,
+    "query": "Regaste Redentore, Verona",
+    "luogo": "Regaste Redentore, Città antica, Centro storico, Verona"
+   }
   },
   {
    "n": 106,
@@ -3683,7 +3959,13 @@
     "titolo_cup": "Torre del Gardello: restauro conservativo e consolidamento statico"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.442787,
+    "lon": 10.997013,
+    "query": "Piazza Erbe, Verona",
+    "luogo": "Piazza Erbe, Via Pellicciai, Città antica, Centro storico, Verona"
+   }
   },
   {
    "n": 125,
@@ -3731,7 +4013,13 @@
    "delta_costo": null,
    "rinvio_2026": 0.0,
    "opencup": null,
-   "stato_programma": "non trovato nel 2025-27"
+   "stato_programma": "non trovato nel 2025-27",
+   "geo": {
+    "lat": 45.437921,
+    "lon": 10.993731,
+    "query": "Palazzo Barbieri, Verona",
+    "luogo": "Palazzo Barbieri, Largo Divisione Pasubio, Cittadella, Centro storico, Verona"
+   }
   },
   {
    "n": 127,
@@ -3789,7 +4077,13 @@
     "titolo_cup": "Adeguamento statico e funzionale cavalcaferrovia di Ca' Brusà"
    },
    "circ_fonte": "OpenCUP",
-   "stato_programma": "già nel programma precedente"
+   "stato_programma": "già nel programma precedente",
+   "geo": {
+    "lat": 45.389414,
+    "lon": 10.953969,
+    "query": "Strada Ca' Brusà, Verona",
+    "luogo": "Strada La Rizza, Strada di Ca' Brusà, Terminon dell'Olmo, Sud, Madonna di Dossobuono, Verona"
+   }
   },
   {
    "n": 129,
